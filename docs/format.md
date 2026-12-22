@@ -21,7 +21,8 @@ The SoundFont (owner, name, author, license, `sourceSha256` of the original file
 `url` and `metadataUrl`. Bundlers find the files through `import.meta.url`.
 
 The files depend only on the original SoundFont and on `splitterVersion`, not on what the
-submitter wrote. Splitting it yourself with `sf1 split` gives the same hashes. An original with
+submitter wrote. Splitting it yourself with `sf1 split` gives the same hashes. A new
+splitter version can give others: submit the SoundFont again to publish them next to the old ones. An original with
 another name or copyright inside gives another `sha256` and the same `sound`.
 
 ## instruments/*.sf2 and *.sf3
@@ -56,6 +57,13 @@ What the SoundFont contains, for JavaScript:
   browsers cut the end of a stream.
 
 Modulators are only in the SoundFont.
+
+## @sf1/index
+
+- `index.json`: the SoundFonts, with the files submitted under each name, and the official names.
+- `hashes/<first two digits>.json`: what is known about a file, by its `sha256`: `name`, `font`, and
+  `file` as `<package>@<version>/<path>`. Files that were removed have `substitutes` instead: up to
+  five others with the same sound or at least half of its samples.
 
 ## Why the audio is a separate file
 

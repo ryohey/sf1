@@ -1,7 +1,7 @@
 import type { SubmittedFont } from "./font.ts"
 import { limits } from "./font.ts"
-import { type FontRecord, fontName, shortName } from "./records.ts"
-import type { SplitInstrument } from "./split.ts"
+import { type FontRecord, fontName, samplesOf, shortName } from "./records.ts"
+import { type SplitInstrument, splitterVersion } from "./split.ts"
 
 export interface Submitter {
   login: string
@@ -33,12 +33,16 @@ export function checkOwnership(
   if (records.some((r) => r.owner === owner && r.ownerId !== submitter.id)) {
     throw new RejectedError(`"${owner}" belongs to another account`)
   }
+  const isSame = (r: FontRecord) =>
+    r.owner === owner &&
+    r.id === font.id &&
+    r.sourceSha256 === font.sourceSha256
+  // Another splitter makes other files, which are published next to the old ones
   if (
     records.some(
       (r) =>
-        r.owner === owner &&
-        r.id === font.id &&
-        r.sourceSha256 === font.sourceSha256,
+        isSame(r) &&
+        (r.removed !== undefined || r.splitterVersion >= splitterVersion),
     )
   ) {
     throw new RejectedError(`this file is in ${owner}/${font.id} already`)
@@ -82,13 +86,14 @@ export function compareWithRecords(
         `every instrument is already in ${shortName(other)}. If you made this SoundFont and the other one is a copy, please open an issue.`,
       )
     }
-    const shared = other.samples.filter((s) => samples.has(s)).length
+    const otherSamples = samplesOf(other)
+    const shared = [...otherSamples].filter((s) => samples.has(s)).length
     if (shared === 0) {
       continue
     }
     // Of both, so that a copy cannot hide among other samples
     const part = shared / samples.size
-    const overlap = Math.max(part, shared / other.samples.length)
+    const overlap = Math.max(part, shared / otherSamples.size)
     if (
       overlap >= suspiciousOverlap &&
       other.license !== font.license &&

@@ -8,7 +8,7 @@ const fingerprintSchema = z.string().regex(/^[0-9a-f]{32}$/)
 
 /**
  * What the registry keeps about an accepted SoundFont, in
- * records/<owner>/<id>/<sha256 of the original>.json. The files themselves are only on npm.
+ * records/<owner>/<id>/<package version>.json. The files themselves are only on npm.
  */
 export const recordSchema = z.strictObject({
   formatVersion: z.literal(1),
@@ -37,20 +37,25 @@ export const recordSchema = z.strictObject({
   instruments: z.array(
     z.strictObject({
       id: z.string(),
+      name: z.string(),
       format: z.enum(["sf2", "sf3"]),
       /** Of the file */
       sha256: sha256Schema,
       /** Same for all files that sound the same */
       sound: fingerprintSchema,
+      /** Of its samples. Finds substitutes even when the SoundFont is gone. */
+      samples: z.array(fingerprintSchema),
     }),
   ),
-  samples: z.array(fingerprintSchema),
 })
 export type FontRecord = z.infer<typeof recordSchema>
 
 export const recordPath = (
-  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
-) => `records/${fontName(record)}/${record.sourceSha256}.json`
+  record: Pick<FontRecord, "owner" | "id" | "packageVersion">,
+) => `records/${fontName(record)}/${record.packageVersion}.json`
+
+export const samplesOf = (record: Pick<FontRecord, "instruments">) =>
+  new Set(record.instruments.flatMap((i) => i.samples))
 
 export const fontName = (record: Pick<FontRecord, "owner" | "id">) =>
   `${record.owner}/${record.id}`

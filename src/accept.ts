@@ -70,7 +70,6 @@ export async function acceptSubmission(
       packageVersion,
     ),
   )
-  const samples = new Set(instruments.flatMap((i) => i.fingerprint.samples))
   return {
     font,
     instruments,
@@ -88,11 +87,12 @@ export async function acceptSubmission(
       related,
       instruments: instruments.map((i) => ({
         id: i.id,
+        name: i.name,
         format: i.format,
         sha256: sha256(i.data),
         sound: i.fingerprint.sound,
+        samples: i.fingerprint.samples,
       })),
-      samples: [...samples].sort(),
     },
   }
 }

@@ -154,6 +154,7 @@ export interface FontIndex {
     /** The files that were submitted under this name, oldest first */
     files: {
       sourceSha256: string
+      splitterVersion: number
       edition?: string | undefined
       acceptedAt: string
       /** Version of @sf1/soundfonts */
@@ -185,6 +186,7 @@ export function createFontIndex(
         license: latest.license,
         files: files.map((r) => ({
           sourceSha256: r.sourceSha256,
+          splitterVersion: r.splitterVersion,
           edition: r.edition,
           acceptedAt: r.acceptedAt,
           packageVersion: r.packageVersion,
@@ -194,23 +196,92 @@ export function createFontIndex(
   }
 }
 
+/** What the registry knows about the file with a hash */
+export interface HashIndexEntry {
+  name: string
+  /** `<owner>/<id>` */
+  font: string
+  /** `<package>@<version>/<path>`. Missing if the SoundFont was removed. */
+  file?: string
+  /** Instruments to offer instead of a removed one, most similar first */
+  substitutes?: Substitute[]
+}
+
+export interface Substitute {
+  sha256: string
+  /** Part of the samples of the removed instrument. 1 can still sound different. */
+  sharedSamples: number
+  /** Only names, credits or the splitting differ */
+  isSameSound: boolean
+}
+
 /**
  * Finds the file of an instrument by its sha256, for songs that name one.
- * Split by the first two digits, so that programs load little.
+ * Split by the first two digits, so that programs load little. Removed
+ * instruments stay in it: a song that has one still needs its name.
  */
 export function createHashIndex(records: readonly FontRecord[]) {
-  const index = new Map<string, Record<string, string>>()
+  const index = new Map<string, Record<string, HashIndexEntry>>()
   for (let i = 0; i < 256; i++) {
     index.set(i.toString(16).padStart(2, "0"), {})
   }
-  for (const record of records.filter((r) => r.removed === undefined)) {
-    for (const { sha256, id, format } of record.instruments) {
-      const part = index.get(sha256.slice(0, 2)) as Record<string, string>
-      part[sha256] =
-        `${record.package}@${record.packageVersion}/${instrumentPath(id, format)}`
+  const available = records
+    .filter((r) => r.removed === undefined)
+    .flatMap((r) => r.instruments)
+  // The files that are available come last, and win
+  const removedFirst = [...records].sort(
+    (a, b) => Number(b.removed !== undefined) - Number(a.removed !== undefined),
+  )
+  for (const record of removedFirst) {
+    for (const instrument of record.instruments) {
+      const { sha256, id, name, format } = instrument
+      const part = index.get(sha256.slice(0, 2)) as Record<
+        string,
+        HashIndexEntry
+      >
+      part[sha256] = {
+        name,
+        font: fontName(record),
+        ...(record.removed === undefined
+          ? {
+              file: `${record.package}@${record.packageVersion}/${instrumentPath(id, format)}`,
+            }
+          : { substitutes: findSubstitutes(instrument, available) }),
+      }
     }
   }
   return index
+}
+
+type InstrumentRecord = FontRecord["instruments"][number]
+
+/** Below this part of shared samples, instruments have little in common */
+const minSharedSamples = 0.5
+const maxSubstitutes = 5
+
+function findSubstitutes(
+  wanted: InstrumentRecord,
+  available: readonly InstrumentRecord[],
+): Substitute[] {
+  const samples = new Set(wanted.samples)
+  return available
+    .map(({ sha256, sound, samples: others }) => {
+      const isSameSound = sound === wanted.sound
+      const shared = others.filter((s) => samples.has(s)).length
+      const sharedSamples = isSameSound ? 1 : shared / Math.max(samples.size, 1)
+      return {
+        sha256,
+        sharedSamples: Math.round(sharedSamples * 1000) / 1000,
+        isSameSound,
+      }
+    })
+    .filter((s) => s.sharedSamples >= minSharedSamples)
+    .sort(
+      (a, b) =>
+        Number(b.isSameSound) - Number(a.isSameSound) ||
+        b.sharedSamples - a.sharedSamples,
+    )
+    .slice(0, maxSubstitutes)
 }
 
 const instrumentPath = (id: string, format: "sf2" | "sf3") =>

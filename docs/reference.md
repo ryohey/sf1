@@ -6,14 +6,25 @@ misunderstand needs another prefix than `sf1:`.
 
 ```
 sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e4…0b93
-sf1:@sha256:3d1418e4…0b93?title=Minecraft%20Harp
+sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
 ```
 
+The two halves have different jobs. **The hash tells a program whether it has the same file.
+The names let people find the sound when that file is gone**: hosts disappear, SoundFonts are
+taken down and come back in a collection, and nobody can look for a hash.
+
 - `sha256`, required: the hash of the SoundFont file with this one instrument, as 64
-  lower-case hexadecimal digits. **It alone identifies the instrument.**
-- The path, optional: what the sf1 registry calls it, as `<owner>/<font>/<instrument>`. It
-  tells people where the sound came from.
-- `title`, optional: what to call the instrument when the file is missing.
+  lower-case hexadecimal digits.
+- The path: what the sf1 registry calls it, as `<owner>/<font>/<instrument>`.
+- `title`: the name of the instrument. **Writers must add it if there is no path**, and should
+  add it if the instrument has a name that the path cannot spell, such as a Japanese one.
+- `font`: the name of the SoundFont or pack, as people would ask for it. Writers should add it
+  if there is no path. The file name is better than nothing.
+
+The hash is of the split file, not of the original SoundFont. There is more than one way to
+split a SoundFont, and another version of the splitter can make other files. Those are other
+instruments with other hashes, published next to the old ones, which stay. So the splitter can
+improve without changing a song.
 
 There is no version number. See [below](#why-there-is-no-version-number).
 
@@ -21,7 +32,7 @@ There is no version number. See [below](#why-there-is-no-version-number).
 
 ```abnf
 reference  = "sf1:" [path] "@sha256:" 64hexdigit ["?" parameter *("&" parameter)]
-                                                            ; at most 1024 characters
+                                                            ; at most 4096 characters
 path       = slug "/" slug "/" slug
 slug       = 1*alnum *("-" 1*alnum)                         ; owner: at most 39, font: at most 50
 parameter  = key "=" 1*(ALPHA / DIGIT / "." / "_" / "~" / "-" / "%" 2upperhex)
@@ -38,7 +49,7 @@ reference:
 - **Refuses what does not match exactly.** It does not trim, change case, or repair anything.
 - Refuses a parameter that occurs twice, and invalid UTF-8.
 - Ignores parameters it does not know, so that new ones can be added.
-- Never refuses a reference because of its `title`.
+- Never refuses a reference because of its `title` or `font`, or because it has none.
 
 `src/reference.ts` is an implementation without dependencies.
 `test/reference-vectors.json` has valid and invalid examples for tests in other languages.
@@ -65,23 +76,45 @@ not have. The drawback is that some players show it: TiMidity++ prints text even
 
 ## Finding the file
 
-Songs come from strangers. A program that follows these rules cannot be made to play another
-sound, or to contact a server that the song chose.
-
 1. Look for the hash in the local collection.
 2. Look for it in the registry that the *program* is configured with: `hashes/<first two
    digits>.json` of `@sf1/index` has the path of the file in the npm packages. A reference never
    contains an address, and a program must not accept one.
-3. **Compute the SHA-256 of every downloaded or received file, and only use it if it is the one
-   in the reference.** There is no "use it anyway" for a different file under the same reference.
-4. Otherwise play the General MIDI sound, and show what is missing.
+3. Otherwise the instrument is missing. Play the General MIDI sound and
+   [help to find a substitute](#when-it-is-missing).
 
-Also:
+Compute the SHA-256 of every file from steps 1 and 2. Another file is not the one that the song
+means, and can only be used as a substitute.
 
-- Two references are the same instrument if and only if their `sha256` is the same.
+## When it is missing
+
+This is normal, not an error, and a slightly different sound is much better than none. Do not
+stop at "not found":
+
+- **Say the names**, not only the hash, in a form that can be copied: "Harp from Minecraft Pack
+  is missing". That is what people can search for or ask others.
+- **Offer candidates**, best first:
+  1. `substitutes` of the hash in the index. The registry knows the samples of SoundFonts it had to
+     remove, and lists others with the same ones.
+  2. Instruments in the collection with a similar `title`, `font` or path.
+  3. Any other instrument or file that the user picks.
+- **Let the user listen and choose.** A program may only choose by itself if the index says
+  `isSameSound`, and shows that it did.
+- **Remember the choice** in the settings of the user, for this hash, so that it works in every
+  song. When somebody adds a SoundFont to the collection, look again for what is missing.
+- **Keep the reference in the song** as it is, unless the user replaces it. The next person may
+  have the original.
+
+## Safety
+
+Songs come from strangers. These rules keep a song from contacting a server that it chose, or
+from passing off another sound as the original.
+
+- The song never chooses a substitute. The index or the user does.
+- A substitute is always shown as one.
 - A matching hash means that the file is the one the author of the song used. It does not mean
   that it is harmless: read SoundFonts with limits of size and memory.
-- `title` and the path are claims of whoever wrote the song. Show the title as text, without
+- `title`, `font` and the path are claims of whoever wrote the song. Show them as text, without
   control and direction characters, and not as a sign of origin.
 - Downloading tells the CDN who opened the song. Let people turn it off.
 - Shortened hashes are fine to show, and to search in a collection. They never replace the
@@ -92,8 +125,9 @@ Also:
 | Decision | Learned from |
 | --- | --- |
 | No addresses, only registry names | Deno moved from [URL imports to `jsr:` names](https://deno.com/blog/http-imports), because the least reliable host decides whether a program runs. npm 12 [refuses git and URL dependencies](https://web-hub.aliz.ai/blog/npm-v12-breaking-changes) by default. Changed addresses in [lockfiles](https://snyk.io/blog/why-npm-lockfiles-can-be-a-security-blindspot-for-injecting-malicious-modules/) are easy to miss. |
+| Names are required too | SoundFonts vanish and come back in other collections, where only their names or samples can be found. |
 | The hash is required | [Subresource Integrity](https://www.w3.org/TR/SRI-2/) loads a resource without a check if the hash is missing or unknown. Here that is an invalid reference. |
-| The hash alone is the identity | [RFC 6920](https://www.rfc-editor.org/rfc/rfc6920.html) compares names by hash and ignores the location, which anyone can write. |
+| Only the hash decides if a file is the same | [RFC 6920](https://www.rfc-editor.org/rfc/rfc6920.html) compares names by hash and ignores the location, which anyone can write. |
 | Full hash | RFC 6920: names below about 100 bits are rarely secure. |
 | Name and hash in one, no tags or official short names | Container images use the same form, `name@sha256:…`. A song has to mean the same later, and short names can point to another file. |
 | Owner is always part of the name | [Flat names](https://nesbitt.io/2026/02/14/package-management-namespaces) invite squatting. An owner's login [can be registered again](https://github.blog/security/supply-chain-security/how-to-stay-safe-from-repo-jacking/) by someone else, which the registry stops with account ids, and the hash for everybody else. |

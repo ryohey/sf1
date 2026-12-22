@@ -18,7 +18,7 @@ The registry never downloads anything from an address in a submission.
 | --- | --- | --- |
 | `verify` | read | Picks the oldest submission, downloads it through the GitHub API, splits it in a sandbox |
 | `publish` | publish to npm | Publishes the finished package. Never sees the submission. |
-| `record` | write to the repository | Commits `records/<login>/<id>/<sha256>.json`, comments, closes the pull request |
+| `record` | write to the repository | Commits `records/<login>/<id>/<package version>.json`, comments, closes the pull request |
 | `build-index`, `publish-index` | read; publish to npm | Publishes `@sf1/index` |
 
 Pull requests that change anything outside `submissions/` are left to people. Submissions are

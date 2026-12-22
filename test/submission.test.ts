@@ -15,7 +15,12 @@ import {
   createHashIndex,
   escapeMarkdown,
 } from "../src/package.ts"
-import { type FontRecord, loadRecords, sourceName } from "../src/records.ts"
+import {
+  type FontRecord,
+  loadRecords,
+  samplesOf,
+  sourceName,
+} from "../src/records.ts"
 import { isOverDailyLimit, NeedsReviewError } from "../src/review.ts"
 import { createSubmission } from "../src/submission.ts"
 import { createTestBank } from "./test-bank.ts"
@@ -85,7 +90,7 @@ test("accepts a submission and records what is in it", () => {
     related: [],
   })
   expect(accepted.instruments).toHaveLength(3)
-  expect(accepted.samples).toHaveLength(1)
+  expect(samplesOf(accepted).size).toBe(1)
 })
 
 describe("copies and forks", () => {
@@ -303,7 +308,7 @@ describe("index", () => {
     const hashes = createHashIndex([accepted])
     expect(hashes.size).toBe(256)
     for (const { sha256: hash } of accepted.instruments) {
-      const path = hashes.get(hash.slice(0, 2))?.[hash] ?? ""
+      const path = hashes.get(hash.slice(0, 2))?.[hash]?.file ?? ""
       const prefix = "@sf1/soundfonts@1.7.0/"
       expect(path.startsWith(prefix)).toBe(true)
       const data = packageFiles.get(path.slice(prefix.length)) as Uint8Array
@@ -317,6 +322,56 @@ describe("index", () => {
     await expect(accept({}, source, context(bob, [removed]))).rejects.toThrow(
       "already in",
     )
+  })
+})
+
+test("a new splitter can publish the same SoundFont again", async () => {
+  const old = { ...accepted, splitterVersion: 0 }
+  const { record } = await accept({}, source, context(alice, [old]))
+  expect(record.sourceSha256).toBe(old.sourceSha256)
+  await expect(
+    accept({}, source, context(alice, [{ ...old, removed: "Copyright" }])),
+  ).rejects.toThrow("already")
+})
+
+test("a removed instrument keeps its name and leads to similar ones", () => {
+  const [wanted, ...rest] = accepted.instruments
+  if (wanted === undefined) {
+    throw new Error("no instrument")
+  }
+  const removed = {
+    ...accepted,
+    removed: "Copyright",
+    instruments: [{ ...wanted, samples: ["a", "b", "c", "d"] }],
+  }
+  const instrument = (
+    digit: string,
+    sound: string,
+    samples: string[],
+  ): FontRecord["instruments"][number] => ({
+    ...wanted,
+    sha256: digit.repeat(64),
+    sound,
+    samples,
+  })
+  const pack = {
+    ...accepted,
+    id: "pack",
+    instruments: [
+      instrument("1", "other", ["a"]),
+      instrument("2", "other", ["a", "b", "c", "x"]),
+      instrument("3", wanted.sound, ["a", "b", "c", "d"]),
+      ...rest.map((i) => ({ ...i, sound: "other", samples: [] })),
+    ],
+  }
+  const entry = createHashIndex([removed, pack]).get(wanted.sha256.slice(0, 2))
+  expect(entry?.[wanted.sha256]).toEqual({
+    name: wanted.name,
+    font: "alice/test",
+    substitutes: [
+      { sha256: "3".repeat(64), sharedSamples: 1, isSameSound: true },
+      { sha256: "2".repeat(64), sharedSamples: 0.75, isSameSound: false },
+    ],
   })
 })
 

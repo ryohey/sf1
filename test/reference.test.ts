@@ -11,8 +11,13 @@ import vectors from "./reference-vectors.json" with { type: "json" }
 const { references, midiTexts } = vectors
 const sha256 = "0".repeat(64)
 
-test.each(references.valid)("reads: $name", ({ text, value }) => {
+test.each(references.valid)("reads: $name", ({ text, value, readOnly }) => {
   expect(parseReference(text)).toEqual(value)
+  if (readOnly) {
+    // Nobody could look for it, so programs must not write it
+    expect(() => formatReference(value)).toThrow("needs a title")
+    return
+  }
   // What it writes may be shorter, but means the same
   const written = formatReference(value)
   expect(written).toMatch(/^[\x21-\x7e]+$/)
@@ -41,10 +46,10 @@ test("writes titles of any text, and nothing else that is not allowed", () => {
     "\ud800",
     "é".repeat(300),
   ]) {
-    const text = formatReference({ sha256, title: toTitle(title) ?? "" })
+    const text = formatReference({ sha256, title: toTitle(title) ?? "?" })
     expect(parseReference(text)?.sha256).toBe(sha256)
   }
-  expect(() => formatReference({ sha256: "x" })).toThrow()
+  expect(() => formatReference({ sha256: "x", title: "A" })).toThrow()
   expect(() =>
     formatReference({
       sha256,

@@ -1,5 +1,5 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises"
-import { basename, join, resolve } from "node:path"
+import { basename, extname, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { acceptSubmission } from "./accept.ts"
 import { acceptedLicenses, type FontInfo } from "./font.ts"
@@ -121,8 +121,10 @@ async function splitLocally(path: string, out: string) {
     await mkdir(out, { recursive: true })
     await writeFile(join(out, basename(file)), data)
   }
+  // What people call it when they ask each other for it
+  const font = basename(path, extname(path))
   for (const { name, sha256 } of entries) {
-    console.log(formatReference({ sha256, title: name }))
+    console.log(formatReference({ sha256, title: name, font }))
   }
 }
 

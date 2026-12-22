@@ -3,22 +3,23 @@
  * specification. This file has no imports, so that others can copy it.
  */
 export interface InstrumentReference {
-  /** Of the SoundFont file with the instrument. The only thing that counts. */
+  /** Of the SoundFont file with the instrument. Tells if a file is the one. */
   sha256: string
-  /** What the registry calls it. For people: the hash finds the file. */
+  /** What the registry calls it. For people who look for it. */
   registry?: {
     owner: string
     font: string
     instrument: string
   }
   /**
-   * What to call the instrument if there is no file to ask. Not verified, but
-   * safe to show on one line.
+   * Names of the instrument and of the SoundFont or pack it is from, to look
+   * for it or for something similar. Not verified, but safe to show on one line.
    */
   title?: string
+  font?: string
 }
 
-const maxLength = 1024
+const maxLength = 4096
 const maxTitleLength = 100
 
 const slug = "[a-z0-9]+(?:-[a-z0-9]+)*"
@@ -52,21 +53,33 @@ export function parseReference(text: string): InstrumentReference | null {
   }
 
   // Never a reason to refuse: what is printable depends on the Unicode version
-  const title = toTitle(parameters.get("title") ?? "")
-  if (title !== undefined) {
-    reference.title = title
+  for (const key of ["title", "font"] as const) {
+    const name = toTitle(parameters.get(key) ?? "")
+    if (name !== undefined) {
+      reference[key] = name
+    }
   }
   return reference
 }
 
+/**
+ * Writes a reference. It has to have a name, because nobody can look for a hash
+ * when the file is gone.
+ */
 export function formatReference(reference: InstrumentReference): string {
   const { sha256, registry } = reference
-  const title = toTitle(reference.title ?? "")
+  const names = (["title", "font"] as const).flatMap((key) => {
+    const name = toTitle(reference[key] ?? "")
+    return name === undefined ? [] : [`${key}=${encode(name)}`]
+  })
+  if (registry === undefined && toTitle(reference.title ?? "") === undefined) {
+    throw new Error("A reference without a registry name needs a title")
+  }
   const path =
     registry === undefined
       ? ""
       : `${registry.owner}/${registry.font}/${registry.instrument}`
-  const query = title === undefined ? "" : `?title=${encode(title)}`
+  const query = names.length === 0 ? "" : `?${names.join("&")}`
   const text = `sf1:${path}@sha256:${sha256}${query}`
   if (parseReference(text) === null) {
     throw new Error("The reference has a value that is not allowed")

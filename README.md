@@ -22,7 +22,7 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
 ## Naming an instrument
 
 - **The sha256 of its file** identifies an instrument, whether it is in the registry or not.
-  Everybody who splits the same SoundFont gets the same files, so a song can store the hash
+  Everybody who splits the same SoundFont with the same version gets the same files, so a song can store the hash
   and find the sound in a local collection. `sound` in the JSON is the same for files that
   sound the same but have other names or credits.
 - **`alice/piano/grand`** is what the registry calls it: GitHub user, SoundFont, instrument.
@@ -30,7 +30,8 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
   it before storing it in a song, because it can point to another file later.
 
 Songs store both of the first two in [one line of text](docs/reference.md):
-`sf1:alice/piano/grand@sha256:…`. There are no version numbers, because SoundFonts
+`sf1:alice/piano/grand@sha256:…`. The hash finds the same file, and the name helps people to find
+[a substitute](docs/reference.md#when-it-is-missing) when it is gone. There are no version numbers, because SoundFonts
 [do not have reliable ones](docs/reference.md#why-there-is-no-version-number).
 
 ## Packages

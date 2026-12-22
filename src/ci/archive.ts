@@ -18,5 +18,5 @@ export function checkArchive(
 }
 
 export const releaseTagOf = (
-  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
-) => `${record.owner}/${record.id}/${record.sourceSha256.slice(0, 12)}`
+  record: Pick<FontRecord, "owner" | "id" | "packageVersion">,
+) => `${record.owner}/${record.id}/${record.packageVersion}`

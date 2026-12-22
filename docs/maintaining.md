@@ -25,8 +25,9 @@ that accepts the commit. To try again without accepting, remove the label. To re
 ## Removing a SoundFont
 
 1. Add `"removed": "<reason>"` to its record and publish the index again with
-   `gh workflow run accept.yml -f publish_index=true`. It leaves the index,
-   and nobody can submit it again. Delete its release if it was official.
+   `gh workflow run accept.yml -f publish_index=true`. Its files leave the index,
+   and nobody can submit it again. Its names stay, with substitutes that share its samples, for
+   songs that use it. Delete its release if it was official.
 2. Delete the package version if npm still allows it: within 72 hours of publishing
    (`npm unpublish @sf1/soundfonts@<version>`). Later, ask npm support. Until then,
    `npm deprecate` shows a warning. CDNs can keep their copies.
