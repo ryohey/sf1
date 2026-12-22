@@ -1,5 +1,6 @@
 import {
   AudioFiles,
+  type BasicPreset,
   type BasicSample,
   BasicSoundBank,
   SoundBankLoader,
@@ -7,6 +8,7 @@ import {
 import { createOggEncoder } from "wasm-media-encoders"
 import { describeInstrument, type InstrumentMetadata } from "./metadata.ts"
 import { assignSlugs } from "./slug.ts"
+import { validateSoundFont } from "./validate.ts"
 
 /**
  * Part of what identifies a build. Raise it when the output for the same
@@ -36,26 +38,28 @@ export interface SplitInstrument {
   bank: number
   program: number
   isDrum: boolean
+  format: "sf2" | "sf3"
   /** A SoundFont with this preset only, at bank 0 program 0 */
   data: Uint8Array
   metadata: InstrumentMetadata
 }
 
 /**
- * Splits a SoundFont into one SF3 file per preset.
+ * Splits a SoundFont into one file per preset.
  * The same input always gives the same bytes.
  */
 export async function splitSoundFont(
   source: Uint8Array,
 ): Promise<SplitInstrument[]> {
   await BasicSoundBank.ready
-  const bank = SoundBankLoader.fromArrayBuffer(
-    source.slice().buffer as ArrayBuffer,
-  )
-  await compressSamples(bank.samples)
+  const load = () =>
+    SoundBankLoader.fromArrayBuffer(source.slice().buffer as ArrayBuffer)
+  const original = load()
+  const compressed = load()
+  await compressSamples(compressed.samples)
 
   const ids = assignSlugs(
-    bank.presets.map((p) => ({
+    original.presets.map((p) => ({
       name: p.name,
       bank: p.bankMSB,
       program: p.program,
@@ -63,61 +67,92 @@ export async function splitSoundFont(
     })),
   )
 
-  return bank.presets.map((preset, i) => {
-    const single = new BasicSoundBank("sf2")
-    single.soundBankInfo = {
-      ...bank.soundBankInfo,
-      name: preset.name,
-      // spessasynth reads a date it can't parse as today, which would change
-      // the bytes on every build
-      creationDate: new Date(0),
+  return original.presets.map((preset, i) => {
+    const sf2 = extractPreset(original, i, "sf2")
+    const sf3 = extractPreset(compressed, i, "sf3")
+    const smallest =
+      sf3 !== null && (sf2 === null || sf3.data.length < sf2.data.length)
+        ? sf3
+        : sf2
+    if (smallest === null) {
+      throw new Error(`${preset.name} cannot be written`)
     }
-    const copy = single.clonePreset(preset)
-    copy.program = 0
-    copy.bankMSB = 0
-    copy.bankLSB = 0
-    const data = new Uint8Array(single.writeSF3())
+    const errors = validateSoundFont(smallest.data, smallest.format)
+    if (errors.length > 0) {
+      throw new Error(
+        `${preset.name} is not a valid SoundFont:\n${errors.join("\n")}`,
+      )
+    }
     return {
       id: ids[i] as string,
       name: preset.name,
       bank: preset.bankMSB,
       program: preset.program,
       isDrum: preset.isDrum,
-      data,
-      metadata: describeInstrument(single, copy, data),
+      ...smallest,
     }
   })
 }
 
 /**
- * Compresses the samples that get smaller by it. Ogg headers take about 4 KB,
- * so short samples stay PCM. SF3 marks the compression per sample.
+ * Writes one preset as a file of its own. A file is either SF2 or has only
+ * compressed samples: FluidSynth 2.3 at times fails to load SF3 files with PCM
+ * samples, because it reads their samples in parallel.
  */
+function extractPreset(
+  bank: BasicSoundBank,
+  index: number,
+  format: "sf2" | "sf3",
+): Pick<SplitInstrument, "format" | "data" | "metadata"> | null {
+  const preset = bank.presets[index] as BasicPreset
+  const single = new BasicSoundBank("sf2")
+  single.soundBankInfo = {
+    ...bank.soundBankInfo,
+    name: preset.name,
+    // spessasynth reads a date it can't parse as today, which would change
+    // the bytes on every build
+    creationDate: new Date(0),
+  }
+  const copy = single.clonePreset(preset)
+  copy.program = 0
+  copy.bankMSB = 0
+  copy.bankLSB = 0
+
+  const wantsCompressed = format === "sf3"
+  if (
+    single.samples.some(
+      (s) => AudioFiles.isCompressed(s.getRawData()) !== wantsCompressed,
+    )
+  ) {
+    return null
+  }
+  const data = new Uint8Array(
+    wantsCompressed ? single.writeSF3() : single.writeSF2(),
+  )
+  return { format, data, metadata: describeInstrument(single, copy, data) }
+}
+
+/** Compresses every sample that keeps its level. The others stay PCM. */
 async function compressSamples(samples: readonly BasicSample[]) {
   const encoder = await createOggEncoder()
   for (const sample of samples) {
-    if (AudioFiles.isCompressed(sample.getRawData())) {
-      continue
-    }
+    const raw = sample.getRawData()
     const length = sample.sampleLength
-    if (length === 0) {
+    if (AudioFiles.isCompressed(raw) || length === 0) {
       continue
     }
     const pcm = sample.getAudioData()
-    const raw = sample.getRawData()
     const padded = new Float32Array(length + paddingFrames)
     padded.set(pcm)
-    const isCompressed = vorbisQualities.some((quality) => {
+    const keepsLevel = vorbisQualities.some((quality) => {
       const ogg = encodeOgg(encoder, padded, sample.sampleRate, quality)
-      if (ogg === null || ogg.length >= length * 2) {
+      if (ogg === null) {
         return false
       }
       sample.setRawData(ogg, length)
       return Math.abs(levelChange(pcm, sample.getAudioData())) <= maxLevelChange
     })
-    if (!isCompressed && raw instanceof Int16Array) {
-      sample.setRawData(raw)
-    } else if (!isCompressed) {
+    if (!keepsLevel) {
       sample.setAudioData(pcm, sample.sampleRate)
     }
   }

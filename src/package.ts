@@ -46,7 +46,8 @@ export async function writeFontPackage(
       id: entry.id,
       name: entry.name,
       isDrum: entry.isDrum,
-      file: `${entry.id}.sf3`,
+      format: entry.format,
+      file: `${entry.id}.${entry.format}`,
       ...metadata,
     })}\n`
   })
@@ -105,12 +106,13 @@ function createIndexJs(manifest: FontManifest) {
 
 const indexDts = `type Range = [low: number, high: number]
 
-/** Content of the JSON file next to each SF3 file */
+/** Content of the JSON file next to each SoundFont */
 export interface InstrumentMetadata {
   id: string
   name: string
   isDrum: boolean
-  /** Name of the SF3 file, in the same directory */
+  format: "sf2" | "sf3"
+  /** Name of the SoundFont, in the same directory */
   file: string
   zones: {
     keyRange: Range
@@ -127,7 +129,7 @@ export interface InstrumentMetadata {
     name: string
     /** \`ogg\` is a complete Ogg Vorbis file, \`s16le\` is mono 16-bit PCM */
     format: "ogg" | "s16le"
-    /** Position in the SF3 file, in bytes */
+    /** Position in the SoundFont, in bytes */
     offset: number
     length: number
     sampleRate: number
@@ -143,7 +145,9 @@ export interface InstrumentMetadata {
 export interface Instrument {
   id: string
   name: string
-  /** Paths of the SF3 file and its description in the package */
+  /** SoundFont 2, or the same with Ogg Vorbis samples */
+  format: "sf2" | "sf3"
+  /** Paths of the SoundFont and its description in the package */
   file: string
   metadata: string
   /** Addresses of the same files, next to this module */
@@ -184,7 +188,7 @@ function createReadme(manifest: FontManifest) {
 ${manifest.description}
 
 The SoundFont "${manifest.name}" by ${manifest.author}, split by
-[sf1](https://github.com/ryohey/sf1) into one SF3 file per instrument.
+[sf1](https://github.com/ryohey/sf1) into one file per instrument.
 
 \`\`\`js
 import { instruments } from "${url}/index.js"
@@ -200,19 +204,20 @@ const audio = file.slice(offset, offset + length)
 
 Every instrument has two files:
 
-- \`${example?.file}\`: a complete SF3 SoundFont, for any synthesizer that reads SF3.
+- \`${example?.file}\`: a complete SoundFont, for any synthesizer. Small instruments are SF2,
+  the others SF3, which is SF2 with Ogg Vorbis samples.
 - \`${example?.metadata}\`: its key and velocity zones, envelopes, loops and the
-  position of every sample, for JavaScript. Modulators are only in the SF3 file.
+  position of every sample, for JavaScript. Modulators are only in the SoundFont.
 
-\`manifest.json\` lists the ${manifest.instruments.length} instruments. Each SF3 file holds one preset at bank 0,
+\`manifest.json\` lists the ${manifest.instruments.length} instruments. Each SoundFont holds one preset at bank 0,
 program 0 (drum kits: the drum bank, program 0).
 
 ## License
 
 ${manifest.license}. ${manifest.copyright}
 
-Changes from the original: split per preset, samples compressed to Ogg Vorbis where that
-makes them smaller, presets moved to program 0. The original file is at
+Changes from the original: split per preset, instruments compressed to Ogg Vorbis where
+that makes them smaller, presets moved to program 0. The original file is at
 <${manifest.source.url}> (sha256 \`${manifest.source.sha256}\`).
 `
 }

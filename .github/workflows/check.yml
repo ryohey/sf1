@@ -23,3 +23,5 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm sf1 build --unpublished
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fluidsynth
+      - run: scripts/check-fluidsynth.sh

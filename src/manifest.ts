@@ -7,9 +7,14 @@ export const packageScope = "@sf1"
 export interface InstrumentEntry {
   id: string
   name: string
-  /** Path of the SF3 file in the package */
+  /**
+   * `sf2` is a SoundFont 2 file, `sf3` the same with Ogg Vorbis samples.
+   * Whichever is smaller.
+   */
+  format: "sf2" | "sf3"
+  /** Path of the SoundFont in the package */
   file: string
-  /** Path of the JSON file that describes the SF3 file */
+  /** Path of the JSON file that describes the SoundFont */
   metadata: string
   size: number
   sha256: string
@@ -48,7 +53,8 @@ export function createManifest(
     instruments: instruments.map(({ data, metadata: _, ...instrument }) => ({
       id: instrument.id,
       name: instrument.name,
-      file: `instruments/${instrument.id}.sf3`,
+      format: instrument.format,
+      file: `instruments/${instrument.id}.${instrument.format}`,
       metadata: `instruments/${instrument.id}.json`,
       size: data.length,
       sha256: sha256(data),

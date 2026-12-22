@@ -6,13 +6,13 @@ import {
   type GeneratorType,
   GeneratorTypes,
 } from "spessasynth_core"
-import { locateSamples, type SampleLocation } from "./sf3-samples.ts"
+import { locateSamples, type SampleLocation } from "./sample-locations.ts"
 
 type Range = [low: number, high: number]
 
 /**
- * What an instrument consists of, so that JavaScript can use the SF3 file next
- * to it without a SoundFont parser.
+ * What an instrument consists of, so that JavaScript can use the SoundFont
+ * next to it without a SoundFont parser.
  */
 export interface InstrumentMetadata {
   zones: ZoneMetadata[]
@@ -86,7 +86,7 @@ export function describeInstrument(
   // Reading the written file back gives the order the samples have in it
   const locations = locateSamples(data)
   if (locations.length !== bank.samples.length) {
-    throw new Error(`${preset.name}: the SF3 file has other samples`)
+    throw new Error(`${preset.name}: the file has other samples`)
   }
   return {
     zones: describeZones(bank, preset),

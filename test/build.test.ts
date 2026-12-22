@@ -7,7 +7,8 @@ import { afterAll, beforeAll, expect, test } from "vitest"
 import { parseDefinition } from "../src/definition.ts"
 import { sha256 } from "../src/hash.ts"
 import { writeFontPackage } from "../src/package.ts"
-import { splitSoundFont } from "../src/split.ts"
+import { type SplitInstrument, splitSoundFont } from "../src/split.ts"
+import { validateSoundFont } from "../src/validate.ts"
 
 let source: Uint8Array
 let dir: string
@@ -59,7 +60,7 @@ test("splits into standalone files at program 0", async () => {
   const instruments = await splitSoundFont(source)
   expect(
     instruments
-      .map(({ data: _, metadata: __, ...rest }) => rest)
+      .map(({ data: _, metadata: __, format: ___, ...rest }) => rest)
       .toSorted((a, b) => a.id.localeCompare(b.id)),
   ).toEqual([
     { id: "kit", name: "Kit", bank: 0, program: 8, isDrum: true },
@@ -137,6 +138,34 @@ test("the metadata describes the SF3 file", async () => {
   }
 })
 
+test("small instruments stay SF2", async () => {
+  const bank = load(source)
+  for (const sample of bank.samples) {
+    sample.setAudioData(new Float32Array(500).fill(0.1), 44100)
+  }
+  const instruments = await splitSoundFont(new Uint8Array(bank.writeSF2()))
+  for (const { format, data } of instruments) {
+    expect(format).toBe("sf2")
+    expect(validateSoundFont(data, "sf2")).toEqual([])
+  }
+})
+
+test("the validation notices broken files", async () => {
+  const [instrument] = await splitSoundFont(source)
+  const { data, format } = instrument as SplitInstrument
+  expect(format).toBe("sf3")
+  expect(validateSoundFont(data, format)).toEqual([])
+  expect(validateSoundFont(data, "sf2")).not.toEqual([])
+  expect(validateSoundFont(new Uint8Array(100), "sf2")).not.toEqual([])
+
+  const ogg = Buffer.from(data).indexOf("OggS")
+  const broken = data.slice()
+  broken[ogg] = 0
+  expect(validateSoundFont(broken, format)).toEqual([
+    "sample 0: not an Ogg stream",
+  ])
+})
+
 test("gives the same bytes every time", async () => {
   const hashes = async () =>
     (await splitSoundFont(source)).map((i) => sha256(i.data))
@@ -174,7 +203,10 @@ test("the package can be imported and matches its manifest", async () => {
     const metadata = JSON.parse(
       await readFile(new URL(instruments[entry.id].metadataUrl), "utf8"),
     )
-    expect(metadata).toMatchObject({ id: entry.id, file: `${entry.id}.sf3` })
+    expect(metadata).toMatchObject({
+      id: entry.id,
+      file: `${entry.id}.${entry.format}`,
+    })
   }
   expect(await readFile(join(dir, "LICENSE"), "utf8")).toBe("license text")
 })

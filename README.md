@@ -12,7 +12,7 @@ import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/a320u@1.0.0/index
 
 const { url, metadataUrl } = instruments["acoustic-piano"]
 const metadata = await (await fetch(metadataUrl)).json() // zones, envelopes, samples
-const soundFont = await (await fetch(url)).arrayBuffer() // a complete SF3 file
+const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
 ```
 
 ## Instrument references
@@ -24,7 +24,7 @@ versions never change, so a song that stores a reference keeps its sound.
 
 | Package | Content |
 | --- | --- |
-| `@sf1/<id>` | One SoundFont: `index.js`, `manifest.json`, `instruments/*.json`, `instruments/*.sf3` |
+| `@sf1/<id>` | One SoundFont: `index.js`, `manifest.json`, `instruments/*.json`, `instruments/*.sf2` or `.sf3` |
 | `@sf1/index` | `index.json`: the SoundFonts in the registry |
 
 [docs/format.md](docs/format.md) describes the files.
