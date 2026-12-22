@@ -2,17 +2,18 @@
 
 ## Official names
 
-Add a line to `official.json` in a pull request, and publish the index after merging it:
+Songs made with an official SoundFont should sound the same in the future, so choose ones that
+never have to be removed: the license and the origin of the samples are clear.
+
+Add a line to `official.json` in a pull request:
 
 ```json
 { "a320u": "ryohey/a320u@1.0.0" }
 ```
 
-```sh
-gh workflow run accept.yml -f publish_index=true
-```
-
-No program changes this file, and tests check that the SoundFont exists.
+Tests check that the SoundFont exists. After the merge, `archive.yml` stores the original
+SoundFont and the npm package in a GitHub release, as a copy that does not depend on npm, and
+starts the publication of the index. No program changes `official.json`.
 
 ## Reviews
 
@@ -21,8 +22,9 @@ that accepts the commit. To try again without accepting, remove the label. To re
 
 ## Removing a SoundFont
 
-1. Add `"removed": "<reason>"` to its record and publish the index again. It leaves the index,
-   and nobody can submit it again.
+1. Add `"removed": "<reason>"` to its record and publish the index again with
+   `gh workflow run accept.yml -f publish_index=true`. It leaves the index,
+   and nobody can submit it again. Delete its release if it was official.
 2. Delete the package version if npm still allows it: within 72 hours of publishing
    (`npm unpublish @sf1/soundfonts@<version>`). Later, ask npm support. Until then,
    `npm deprecate` shows a warning. CDNs can keep their copies.

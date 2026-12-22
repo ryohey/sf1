@@ -86,6 +86,12 @@ export function createGitHub(repository: string, token: string) {
       })
       return new Uint8Array(await response.arrayBuffer())
     },
+    async hasRelease(tag: string) {
+      const refs = await getJson<{ ref: string }[]>(
+        `git/matching-refs/tags/${tag}`,
+      )
+      return refs.some((r) => r.ref === `refs/tags/${tag}`)
+    },
     comment: (number: number, body: string) =>
       request(`issues/${number}/comments`, { method: "POST", body: { body } }),
     addLabel: (number: number, label: string) =>

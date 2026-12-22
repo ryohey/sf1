@@ -5,6 +5,7 @@ import {
 } from "spessasynth_core"
 import { beforeAll, describe, expect, test } from "vitest"
 import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
+import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
 import type { FontInfo } from "../src/font.ts"
 import { loadOfficial, parseOfficial } from "../src/official.ts"
@@ -302,4 +303,15 @@ describe("index", () => {
 
 test("official.json and the records in the repository are valid", async () => {
   await loadOfficial(".", await loadRecords("."))
+})
+
+test("an archive has to match the record", async () => {
+  const { instruments } = await accept({}, source, context(alice))
+  const read = (id: string) =>
+    instruments.find((i) => i.id === id)?.data ?? new Uint8Array()
+  checkArchive(accepted, source, read)
+  expect(() => checkArchive(accepted, source.slice(1), read)).toThrow()
+  expect(() => checkArchive(accepted, source, () => new Uint8Array(1))).toThrow(
+    "does not match",
+  )
 })

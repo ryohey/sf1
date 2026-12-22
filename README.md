@@ -7,6 +7,10 @@ splits SoundFonts into one small file per instrument, describes each one in JSON
 publishes them as npm packages. CDNs that mirror npm, such as jsDelivr and unpkg, serve the
 files, so sf1 runs no server of its own.
 
+The main goal is that a song made with a well-known SoundFont still finds the same sounds years
+later: published files never change, their hash is part of the song, and official SoundFonts have
+a second copy outside npm.
+
 ```js
 import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.12.0/index.js"
 

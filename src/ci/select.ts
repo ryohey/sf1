@@ -129,7 +129,11 @@ async function readPullRequest(
   }
 }
 
-async function listDirectory(github: GitHub, commit: string, path: string[]) {
+export async function listDirectory(
+  github: GitHub,
+  commit: string,
+  path: string[],
+) {
   let entries = await github.getTree(commit)
   for (const name of path) {
     const next = entries.find((e) => e.path === name && e.type === "tree")
