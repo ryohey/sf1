@@ -1,0 +1,54 @@
+# Maintaining the registry
+
+## Official names
+
+Add a line to `official.json` in a pull request, and publish the index after merging it:
+
+```json
+{ "a320u": "ryohey/a320u@1.0.0" }
+```
+
+```sh
+gh workflow run accept.yml -f publish_index=true
+```
+
+No program changes this file, and tests check that the SoundFont exists.
+
+## Reviews
+
+Pull requests with the label `needs-review` wait for a maintainer. The comment has the command
+that accepts the commit. To try again without accepting, remove the label. To refuse, close it.
+
+## Removing a SoundFont
+
+1. Add `"removed": "<reason>"` to its record and publish the index again. It leaves the index,
+   and nobody can submit it again.
+2. Delete the package version if npm still allows it: within 72 hours of publishing
+   (`npm unpublish @sf1/soundfonts@<version>`). Later, ask npm support. Until then,
+   `npm deprecate` shows a warning. CDNs can keep their copies.
+3. Add the account id to `blocked.json` to stop further submissions.
+
+## npm setup, once
+
+CI publishes through [trusted publishing](https://docs.npmjs.com/trusted-publishers/), so there
+is no token. It cannot create packages, so a member of the `@sf1` organization creates both with
+npm 11.15 or later:
+
+```sh
+pnpm install
+node src/ci/main-index.ts dist/index 0.0.1
+npm publish ./dist/index
+node src/ci/main-placeholder.ts dist/soundfonts
+npm publish ./dist/soundfonts
+npm trust github @sf1/index --repo ryohey/sf1 --file accept.yml --allow-publish
+npm trust github @sf1/soundfonts --repo ryohey/sf1 --file accept.yml --allow-publish
+```
+
+npm drops a trusted publisher that is not used within two days, so submit the first SoundFont
+right after.
+
+## Changing how SoundFonts are split
+
+Songs name instruments by the hash of the file, so a change of the output breaks references to
+files that people split themselves. Avoid it. If it has to be, raise `splitterVersion` in
+`src/split.ts`. Published versions stay as they are.

@@ -1,97 +1,274 @@
-import { mkdir, rm, writeFile } from "node:fs/promises"
-import { join } from "node:path"
-import type { FontDefinition } from "./definition.ts"
-import { createManifest, type FontManifest, packageScope } from "./manifest.ts"
-import { buildInfo } from "./registry.ts"
-import type { SplitInstrument } from "./split.ts"
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
+import { dirname, join, resolve } from "node:path"
+import { limits, type SubmittedFont } from "./font.ts"
+import { sha256 } from "./hash.ts"
+import type { OfficialFonts } from "./official.ts"
+import { type FontRecord, fontName, referenceOf } from "./records.ts"
+import { type SplitInstrument, splitterVersion } from "./split.ts"
 
-/** jsDelivr refuses npm packages above 150 MB */
-export const maxPackageSize = 140 * 1024 * 1024
+const packageScope = "@sf1"
+/** Every version of this package holds one version of one SoundFont */
+export const fontPackageName = `${packageScope}/soundfonts`
+export const indexPackageName = `${packageScope}/index`
 
-export const repositoryUrl = "git+https://github.com/ryohey/sf1.git"
+const licensesDir = resolve(import.meta.dirname, "..", "licenses")
 
 const toJson = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`
 
-/** Writes the npm package of a SoundFont into `outDir`, replacing it. */
-export async function writeFontPackage(
-  definition: FontDefinition,
+export interface FontManifest extends Omit<SubmittedFont, "formatVersion"> {
+  formatVersion: 1
+  owner: string
+  splitterVersion: number
+  instruments: {
+    id: string
+    name: string
+    format: "sf2" | "sf3"
+    /** Paths in the package: the SoundFont and the JSON that describes it */
+    file: string
+    metadata: string
+    size: number
+    /** Of the SoundFont. Identifies the instrument, wherever the file is. */
+    sha256: string
+    /** The same for files that sound the same, whatever their names and credits */
+    sound: string
+    isDrum: boolean
+    /** Where it was in the original SoundFont. The file itself uses 0 and 0. */
+    bank: number
+    program: number
+  }[]
+}
+
+export const createEntries = (
   instruments: readonly SplitInstrument[],
-  outDir: string,
-): Promise<FontManifest> {
-  const manifest = createManifest(definition, instruments)
-  const size = manifest.instruments.reduce((sum, i) => sum + i.size, 0)
-  if (size > maxPackageSize) {
+): FontManifest["instruments"] =>
+  instruments.map((i) => ({
+    id: i.id,
+    name: i.name,
+    format: i.format,
+    file: `instruments/${i.id}.${i.format}`,
+    metadata: `instruments/${i.id}.json`,
+    size: i.data.length,
+    sha256: sha256(i.data),
+    sound: i.fingerprint.sound,
+    isDrum: i.isDrum,
+    bank: i.bank,
+    program: i.program,
+  }))
+
+export function createManifest(
+  owner: string,
+  font: SubmittedFont,
+  instruments: readonly SplitInstrument[],
+): FontManifest {
+  return {
+    ...font,
+    owner,
+    splitterVersion,
+    instruments: createEntries(instruments),
+  }
+}
+
+/** The SoundFont and the JSON of every instrument */
+export const createInstrumentFiles = (
+  entries: FontManifest["instruments"],
+  instruments: readonly SplitInstrument[],
+) =>
+  new Map<string, string | Uint8Array>(
+    entries.flatMap((entry, i) => {
+      const { data, metadata } = instruments[i] as SplitInstrument
+      return [
+        [entry.file, data],
+        [entry.metadata, `${JSON.stringify(describeFile(entry, metadata))}\n`],
+      ] as const
+    }),
+  )
+
+/** The files of the npm package of a SoundFont, all made by the registry. */
+export async function createFontPackage(
+  manifest: FontManifest,
+  instruments: readonly SplitInstrument[],
+  packageVersion: string,
+): Promise<Map<string, string | Uint8Array>> {
+  const manifestJson = toJson(manifest)
+  const licenseText = await readFile(
+    join(licensesDir, `${manifest.license}.txt`),
+    "utf8",
+  )
+  const files = new Map<string, string | Uint8Array>([
+    [
+      "package.json",
+      toJson({
+        ...packageJson(fontPackageName, packageVersion),
+        description: `Instruments of the SoundFont ${referenceOf(manifest)}`,
+        license: manifest.license,
+        types: "./index.d.ts",
+        // Finds the package again if a run stops after publishing
+        sf1: {
+          reference: referenceOf(manifest),
+          manifestSha256: sha256(Buffer.from(manifestJson)),
+        },
+      }),
+    ],
+    ["manifest.json", manifestJson],
+    ["index.js", createIndexJs(manifest)],
+    ["index.d.ts", indexDts],
+    ["README.md", createReadme(manifest, packageVersion)],
+    ["LICENSE", `${manifest.name}\n${manifest.copyright}\n\n${licenseText}`],
+    ...createInstrumentFiles(manifest.instruments, instruments),
+  ])
+  const size = [...files.values()].reduce((sum, f) => sum + f.length, 0)
+  if (size > limits.packageBytes) {
     throw new Error(
-      `${definition.id} is ${size} bytes when split, above the limit of ${maxPackageSize}`,
+      `the package is ${size} bytes, above the limit of ${limits.packageBytes}`,
     )
   }
+  return files
+}
 
-  await rm(outDir, { recursive: true, force: true })
-  await mkdir(join(outDir, "instruments"), { recursive: true })
-  const files: Record<string, string | Uint8Array> = {
-    "package.json": toJson({
-      ...createPackageJson(manifest),
-      sf1: buildInfo(definition),
+/** Content of the JSON file next to an instrument */
+const describeFile = (
+  entry: FontManifest["instruments"][number],
+  metadata: SplitInstrument["metadata"],
+) => ({
+  id: entry.id,
+  name: entry.name,
+  isDrum: entry.isDrum,
+  format: entry.format,
+  file: `${entry.id}.${entry.format}`,
+  sha256: entry.sha256,
+  sound: entry.sound,
+  ...metadata,
+})
+
+export interface FontIndex {
+  formatVersion: 1
+  /** Short names of the SoundFonts that maintainers chose */
+  official: OfficialFonts
+  fonts: {
+    owner: string
+    id: string
+    name: string
+    description: string
+    author: string
+    license: string
+    latest: string
+    /** npm package and version of every version, as `name@version` */
+    versions: Record<string, string>
+  }[]
+}
+
+/** Records have to be in the order in which they were accepted, as loaded. */
+export function createFontIndex(
+  records: readonly FontRecord[],
+  official: OfficialFonts,
+): FontIndex {
+  const fonts = Map.groupBy(
+    records.filter((r) => r.removed === undefined),
+    fontName,
+  )
+  return {
+    formatVersion: 1,
+    official,
+    fonts: [...fonts.values()].map((versions) => {
+      const latest = versions.at(-1) as FontRecord
+      return {
+        owner: latest.owner,
+        id: latest.id,
+        name: latest.name,
+        description: latest.description,
+        author: latest.author,
+        license: latest.license,
+        latest: latest.version,
+        versions: Object.fromEntries(
+          versions.map((r) => [r.version, `${r.package}@${r.packageVersion}`]),
+        ),
+      }
     }),
-    "manifest.json": toJson(manifest),
-    "index.js": createIndexJs(manifest),
-    "index.d.ts": indexDts,
-    "README.md": createReadme(manifest),
-    LICENSE: definition.licenseText,
   }
-  manifest.instruments.forEach((entry, i) => {
-    const { data, metadata } = instruments[i] as SplitInstrument
-    files[entry.file] = data
-    files[entry.metadata] = `${JSON.stringify({
-      id: entry.id,
-      name: entry.name,
-      isDrum: entry.isDrum,
-      format: entry.format,
-      file: `${entry.id}.${entry.format}`,
-      ...metadata,
-    })}\n`
-  })
-  for (const [path, data] of Object.entries(files)) {
+}
+
+/** Finds instruments by the sha256 of their file, for songs that name one */
+export const createHashIndex = (records: readonly FontRecord[]) =>
+  Object.fromEntries(
+    records
+      .filter((r) => r.removed === undefined)
+      .flatMap((r) =>
+        r.instruments.map((i) => [i.sha256, `${referenceOf(r)}/${i.id}`]),
+      ),
+  )
+
+export function createIndexPackage(
+  index: FontIndex,
+  hashes: Record<string, string>,
+  packageVersion: string,
+): Map<string, string> {
+  return new Map([
+    [
+      "package.json",
+      toJson({
+        ...packageJson(indexPackageName, packageVersion),
+        description: "List of the SoundFonts in the sf1 registry",
+        license: "CC0-1.0",
+      }),
+    ],
+    ["index.json", toJson(index)],
+    ["hashes.json", `${JSON.stringify(hashes)}\n`],
+    ["index.js", `export default ${JSON.stringify(index)}\n`],
+    [
+      "README.md",
+      `# ${indexPackageName}\n\nThe SoundFonts in the [sf1](https://github.com/ryohey/sf1) registry, as \`index.json\`. \`hashes.json\` finds an instrument by the sha256 of its file.\n`,
+    ],
+  ])
+}
+
+/** Holds the name of the package until the first SoundFont is published */
+export const createPlaceholderPackage = (): Map<string, string> =>
+  new Map([
+    [
+      "package.json",
+      toJson({
+        ...packageJson(fontPackageName, "0.0.1"),
+        description: "SoundFonts of the sf1 registry, one in every version",
+        license: "CC0-1.0",
+      }),
+    ],
+    ["index.js", "export const instruments = {}\n"],
+    [
+      "README.md",
+      `# ${fontPackageName}\n\nEvery version from 1.0.0 on holds one SoundFont of the [sf1](https://github.com/ryohey/sf1) registry.\n`,
+    ],
+  ])
+
+export async function writePackage(
+  files: ReadonlyMap<string, string | Uint8Array>,
+  outDir: string,
+) {
+  await rm(outDir, { recursive: true, force: true })
+  for (const [path, data] of files) {
+    await mkdir(dirname(join(outDir, path)), { recursive: true })
     await writeFile(join(outDir, path), data)
   }
-  return manifest
 }
 
-function createPackageJson(manifest: FontManifest) {
-  return {
-    name: `${packageScope}/${manifest.id}`,
-    version: manifest.version,
-    description: `${manifest.name} SoundFont, one file per instrument`,
-    keywords: ["soundfont", "sf2", "sf3", "midi", "instrument"],
-    license: manifest.license,
-    author: manifest.author,
-    homepage: manifest.homepage,
-    repository: {
-      type: "git",
-      url: repositoryUrl,
-      directory: `fonts/${manifest.id}`,
-    },
-    type: "module",
-    sideEffects: false,
-    exports: {
-      ".": { types: "./index.d.ts", default: "./index.js" },
-      "./manifest.json": "./manifest.json",
-      "./instruments/*": "./instruments/*",
-      "./package.json": "./package.json",
-    },
-    files: ["index.js", "index.d.ts", "manifest.json", "instruments"],
-    publishConfig: { access: "public" },
-  }
-}
+const packageJson = (name: string, version: string) => ({
+  name,
+  version,
+  keywords: ["soundfont", "sf2", "sf3", "midi", "instrument"],
+  repository: { type: "git", url: "git+https://github.com/ryohey/sf1.git" },
+  type: "module",
+  main: "./index.js",
+  sideEffects: false,
+  publishConfig: { access: "public" },
+})
 
 // The URLs are spelled out one by one because bundlers only find assets in
 // `new URL("literal", import.meta.url)`.
 function createIndexJs(manifest: FontManifest) {
   const { instruments, ...font } = manifest
+  const url = (path: string) =>
+    `new URL(${JSON.stringify(`./${path}`)}, import.meta.url).href`
   const entries = instruments.map((instrument) => {
     const fields = JSON.stringify(instrument).slice(1, -1)
-    const url = (path: string) =>
-      `new URL(${JSON.stringify(`./${path}`)}, import.meta.url).href`
     return `  ${JSON.stringify(instrument.id)}: { ${fields}, url: ${url(instrument.file)}, metadataUrl: ${url(instrument.metadata)} },`
   })
   return [
@@ -114,6 +291,10 @@ export interface InstrumentMetadata {
   format: "sf2" | "sf3"
   /** Name of the SoundFont, in the same directory */
   file: string
+  /** Of the SoundFont. Identifies the instrument, wherever the file is. */
+  sha256: string
+  /** The same for files that sound the same, whatever their names and credits */
+  sound: string
   zones: {
     keyRange: Range
     velocityRange: Range
@@ -133,7 +314,7 @@ export interface InstrumentMetadata {
     offset: number
     length: number
     sampleRate: number
-    /** Length and loop in sample points. Compressed audio has silence after it. */
+    /** Length and loop in sample points */
     frames: number
     loopStart: number
     loopEnd: number
@@ -155,6 +336,7 @@ export interface Instrument {
   metadataUrl: string
   size: number
   sha256: string
+  sound: string
   isDrum: boolean
   /** Bank and program in the original SoundFont. The file itself uses 0 and 0. */
   bank: number
@@ -163,15 +345,16 @@ export interface Instrument {
 
 export interface Font {
   formatVersion: 1
+  owner: string
   id: string
   version: string
   name: string
   description: string
   author: string
-  homepage?: string
   license: string
   copyright: string
-  source: { url: string; sha256: string }
+  sourceSha256: string
+  /** Files are only the same if they were split by the same version */
   splitterVersion: number
 }
 
@@ -179,16 +362,19 @@ export declare const font: Font
 export declare const instruments: Record<string, Instrument>
 `
 
-function createReadme(manifest: FontManifest) {
-  const name = `${packageScope}/${manifest.id}`
+/** Keeps text of a submitter from becoming Markdown or HTML */
+export const escapeMarkdown = (text: string) =>
+  text.replace(/[\\`*_{}[\]()<>#+\-.!|~&@:/]/g, (c) => `&#${c.charCodeAt(0)};`)
+
+function createReadme(manifest: FontManifest, packageVersion: string) {
   const example = manifest.instruments[0]
-  const url = `https://cdn.jsdelivr.net/npm/${name}@${manifest.version}`
-  return `# ${name}
+  const url = `https://cdn.jsdelivr.net/npm/${fontPackageName}@${packageVersion}`
+  return `# ${referenceOf(manifest)}
 
-${manifest.description}
+${escapeMarkdown(manifest.name)} by ${escapeMarkdown(manifest.author)}: ${escapeMarkdown(manifest.description)}
 
-The SoundFont "${manifest.name}" by ${manifest.author}, split by
-[sf1](https://github.com/ryohey/sf1) into one file per instrument.
+This version of the package holds one SoundFont of the [sf1](https://github.com/ryohey/sf1)
+registry, split into ${manifest.instruments.length} instruments. Other versions hold other SoundFonts.
 
 \`\`\`js
 import { instruments } from "${url}/index.js"
@@ -202,22 +388,14 @@ const { offset, length, format } = samples[zones[0].sample]
 const audio = file.slice(offset, offset + length)
 \`\`\`
 
-Every instrument has two files:
-
-- \`${example?.file}\`: a complete SoundFont, for any synthesizer. Small instruments are SF2,
-  the others SF3, which is SF2 with Ogg Vorbis samples.
-- \`${example?.metadata}\`: its key and velocity zones, envelopes, loops and the
-  position of every sample, for JavaScript. Modulators are only in the SoundFont.
-
-\`manifest.json\` lists the ${manifest.instruments.length} instruments. Each SoundFont holds one preset at bank 0,
-program 0 (drum kits: the drum bank, program 0).
+The format is described in the [documentation](https://github.com/ryohey/sf1/blob/main/docs/format.md).
 
 ## License
 
-${manifest.license}. ${manifest.copyright}
+${manifest.license}. ${escapeMarkdown(manifest.copyright)}
 
-Changes from the original: split per preset, instruments compressed to Ogg Vorbis where
-that makes them smaller, presets moved to program 0. The original file is at
-<${manifest.source.url}> (sha256 \`${manifest.source.sha256}\`).
+Changes from the original: split per preset, instruments compressed to Ogg Vorbis where that
+makes them smaller, presets moved to program 0. The original file has the sha256
+\`${manifest.sourceSha256}\`.
 `
 }

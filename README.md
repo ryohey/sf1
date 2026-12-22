@@ -4,41 +4,57 @@ A public registry of SoundFont instruments for JavaScript and MIDI software.
 
 A SoundFont is usually one large file, even when a song needs three of its sounds. sf1
 splits SoundFonts into one small file per instrument, describes each one in JSON, and
-publishes them as npm packages. CDNs that mirror npm, such as jsDelivr, serve the files, so
-sf1 runs no server of its own.
+publishes them as npm packages. CDNs that mirror npm, such as jsDelivr and unpkg, serve the
+files, so sf1 runs no server of its own.
 
 ```js
-import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/a320u@1.0.0/index.js"
+import { instruments } from "https://cdn.jsdelivr.net/npm/@sf1/soundfonts@1.12.0/index.js"
 
 const { url, metadataUrl } = instruments["acoustic-piano"]
 const metadata = await (await fetch(metadataUrl)).json() // zones, envelopes, samples
 const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
 ```
 
-## Instrument references
+## Naming an instrument
 
-`a320u@1.0.0/acoustic-piano` names an instrument: SoundFont, version, instrument. Published
-versions never change, so a song that stores a reference keeps its sound.
+- **The sha256 of its file** identifies an instrument, whether it is in the registry or not.
+  Everybody who splits the same SoundFont gets the same files, so a song can store the hash
+  and find the sound in a local collection. `sound` in the JSON is the same for files that
+  sound the same but have other names or credits.
+- **`alice/piano@1.0.0/grand`** names an instrument in the registry: GitHub user, SoundFont,
+  version, instrument. Published versions never change.
+- **`piano`** is an official short name. Maintainers choose them in `official.json`. Resolve
+  it before storing it in a song, because it can point to another version later.
 
 ## Packages
 
 | Package | Content |
 | --- | --- |
-| `@sf1/<id>` | One SoundFont: `index.js`, `manifest.json`, `instruments/*.json`, `instruments/*.sf2` or `.sf3` |
-| `@sf1/index` | `index.json`: the SoundFonts in the registry |
+| `@sf1/soundfonts` | Every version is one SoundFont: `index.js`, `manifest.json`, `instruments/` |
+| `@sf1/index` | `index.json`: SoundFonts, their package versions and official names. `hashes.json`: sha256 to name |
 
 [docs/format.md](docs/format.md) describes the files.
 
-## Adding a SoundFont
+## Splitting a SoundFont for yourself
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Every SoundFont is reviewed: sf1 is a collection of
-instruments, not a place to host files.
+```sh
+pnpm install
+pnpm sf1 split my.sf2 --out my-collection
+```
+
+Nothing is sent anywhere.
+
+## Adding a SoundFont to the registry
+
+`pnpm sf1 submit` opens a pull request, and a program accepts or rejects it. See
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Development
 
-- `pnpm sf1 build a320u`: build a package into `dist/`
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`
+- [docs/acceptance.md](docs/acceptance.md): how submissions are processed, and why it is safe
+- [docs/maintaining.md](docs/maintaining.md): official names, reviews, removals, npm setup
 
 ## License
 
-The code is MIT. Each SoundFont keeps its own license, in `fonts/<id>/LICENSE`.
+The code is MIT. Each SoundFont keeps its own license, which is in its package.

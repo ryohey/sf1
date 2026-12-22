@@ -1,0 +1,305 @@
+import {
+  type BasicPreset,
+  BasicSoundBank,
+  SoundBankLoader,
+} from "spessasynth_core"
+import { beforeAll, describe, expect, test } from "vitest"
+import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
+import { commentOnRejected } from "../src/ci/comments.ts"
+import type { FontInfo } from "../src/font.ts"
+import { loadOfficial, parseOfficial } from "../src/official.ts"
+import {
+  createFontIndex,
+  createHashIndex,
+  escapeMarkdown,
+} from "../src/package.ts"
+import { type FontRecord, loadRecords } from "../src/records.ts"
+import { isOverDailyLimit, NeedsReviewError } from "../src/review.ts"
+import { createSubmission } from "../src/submission.ts"
+import { createTestBank } from "./test-bank.ts"
+
+const info: FontInfo = {
+  id: "test",
+  version: "1.0.0",
+  name: "Test",
+  description: "A test",
+  author: "Someone",
+  license: "MIT",
+  copyright: "Copyright Someone",
+}
+const alice = { login: "Alice", id: 1 }
+const bob = { login: "bob", id: 2 }
+
+let source: Uint8Array
+let accepted: FontRecord
+
+const context = (
+  submitter: SubmissionContext["submitter"],
+  records: FontRecord[] = [],
+): SubmissionContext => ({
+  owner: submitter.login.toLowerCase(),
+  submitter,
+  pullRequest: 7,
+  commit: "a".repeat(40),
+  records,
+  isReviewed: false,
+  now: new Date("2026-01-01T00:00:00Z"),
+})
+
+const accept = (
+  font: Partial<FontInfo>,
+  data: Uint8Array,
+  ctx: SubmissionContext,
+) => acceptSubmission(createSubmission({ ...info, ...font }, data), ctx)
+
+type Bank = ReturnType<typeof SoundBankLoader.fromArrayBuffer>
+
+function edit(data: Uint8Array, change: (bank: Bank) => void) {
+  const bank = SoundBankLoader.fromArrayBuffer(
+    data.slice().buffer as ArrayBuffer,
+  )
+  change(bank)
+  return new Uint8Array(bank.writeSF2())
+}
+
+const noise = (length: number) => {
+  let seed = 1
+  return Float32Array.from({ length }, () => {
+    seed = (seed * 16807) % 2147483647
+    return seed / 2147483647 - 0.5
+  })
+}
+
+beforeAll(async () => {
+  await BasicSoundBank.ready
+  source = await createTestBank()
+  accepted = (await accept({}, source, context(alice))).record
+})
+
+test("accepts a submission and records what is in it", () => {
+  expect(accepted).toMatchObject({
+    owner: "alice",
+    ownerId: 1,
+    packageVersion: "1.7.0",
+    related: [],
+  })
+  expect(accepted.instruments).toHaveLength(3)
+  expect(accepted.samples).toHaveLength(1)
+})
+
+describe("copies and forks", () => {
+  test("a copy with other names and credits is rejected", async () => {
+    const copy = edit(source, (bank) => {
+      bank.soundBankInfo.name = "Mine"
+      for (const preset of bank.presets) {
+        preset.name = `My ${preset.name}`
+        preset.program += 20
+      }
+      for (const sample of bank.samples) {
+        sample.name = "x"
+      }
+    })
+    expect(copy).not.toEqual(source)
+    await expect(
+      accept({ id: "mine" }, copy, context(bob, [accepted])),
+    ).rejects.toThrow("already in alice/test@1.0.0")
+  })
+
+  /** The same SoundFont with one more instrument */
+  const fork = () =>
+    edit(source, (bank) => {
+      const other = SoundBankLoader.fromArrayBuffer(
+        BasicSoundBank.getSampleSoundBankFile(),
+      )
+      other.samples[0]?.setAudioData(noise(5000), 44100)
+      for (const item of [...other.samples, ...other.instruments]) {
+        item.name = "Noise"
+      }
+      const preset = bank.clonePreset(other.presets[0] as BasicPreset)
+      preset.name = "Noise"
+      preset.program = 90
+    })
+
+  test("a fork is accepted and names the original", async () => {
+    const { record } = await accept({}, fork(), context(bob, [accepted]))
+    expect(record.owner).toBe("bob")
+    expect(record.related).toEqual([{ font: "alice/test", sharedSamples: 0.5 }])
+  })
+
+  test("a fork with another license waits for a person", async () => {
+    const ctx = context(bob, [accepted])
+    await expect(accept({ license: "CC0-1.0" }, fork(), ctx)).rejects.toThrow(
+      NeedsReviewError,
+    )
+    await accept({ license: "CC0-1.0" }, fork(), { ...ctx, isReviewed: true })
+  })
+
+  test("the owner can publish a new version", async () => {
+    const ctx = context(alice, [accepted])
+    await accept({ version: "1.0.1" }, source, ctx)
+    await expect(accept({}, source, ctx)).rejects.toThrow("exists already")
+  })
+})
+
+describe("ownership", () => {
+  test("nobody can use the name of someone else", async () => {
+    await expect(
+      accept({}, source, { ...context(bob), owner: "alice" }),
+    ).rejects.toThrow('the pull request is from "bob"')
+  })
+
+  test("a login that changed hands does not get the name", async () => {
+    await expect(
+      accept({ id: "b" }, source, context({ ...alice, id: 9 }, [accepted])),
+    ).rejects.toThrow("belongs to another account")
+  })
+
+  test("the daily limit counts the last 24 hours", () => {
+    const records = Array.from({ length: 10 }, () => accepted)
+    const at = (time: string) =>
+      isOverDailyLimit(alice, records, new Date(time))
+    expect(at("2026-01-01T12:00:00Z")).toBe(true)
+    expect(at("2026-01-02T12:00:00Z")).toBe(false)
+    expect(isOverDailyLimit(bob, records, new Date("2026-01-01"))).toBe(false)
+  })
+})
+
+describe("malicious input", () => {
+  const submit = (files: Map<string, Uint8Array>) =>
+    acceptSubmission(files, context(alice))
+  const withJson = (change: object) => {
+    const files = createSubmission(info, source)
+    const json = JSON.parse(
+      Buffer.from(files.get("font.json") ?? "").toString(),
+    )
+    return files.set(
+      "font.json",
+      Buffer.from(JSON.stringify({ ...json, ...change })),
+    )
+  }
+
+  test.each([
+    ["path in the id", { id: "../../x" }],
+    ["unknown fields", { scripts: { install: "x" } }],
+    ["direction characters", { name: "a\u202eb" }],
+    ["line breaks", { copyright: "a\nb" }],
+    ["a license that is not on the list", { license: "Proprietary" }],
+    ["version with a tag", { version: "1.0.0-x" }],
+    ["another hash", { sourceSha256: "0".repeat(64) }],
+  ])("font.json: %s", async (_, change) => {
+    await expect(submit(withJson(change))).rejects.toThrow()
+  })
+
+  test("extra, missing and broken files", async () => {
+    const extra = createSubmission(info, source).set("a.js", Buffer.from("x"))
+    await expect(submit(extra)).rejects.toThrow("do not belong")
+    const missing = createSubmission(info, source)
+    missing.delete("source.sf2.000")
+    await expect(submit(missing)).rejects.toThrow("missing")
+    await expect(submit(new Map())).rejects.toThrow("font.json is missing")
+    for (const text of ["", "[]", "null", "{"]) {
+      await expect(
+        submit(new Map([["font.json", Buffer.from(text)]])),
+      ).rejects.toThrow("font.json")
+    }
+  })
+
+  test("other file types", async () => {
+    for (const data of [Buffer.from("<html>"), Buffer.from("RIFF    WAVE")]) {
+      await expect(accept({}, data, context(alice))).rejects.toThrow(
+        "not a SoundFont",
+      )
+    }
+  })
+
+  test("damaged SoundFonts are rejected or split into valid files", async () => {
+    // Also keeps ids safe as file names, whatever the names in the file are
+    let seed = 42
+    const random = (max: number) => {
+      seed = (seed * 16807) % 2147483647
+      return seed % max
+    }
+    const pdta = Buffer.from(source).indexOf("pdta")
+    let rejected = 0
+    for (let i = 0; i < 60; i++) {
+      const data = source.slice()
+      for (let n = 0; n < 4; n++) {
+        data[pdta + random(data.length - pdta)] = random(256)
+      }
+      try {
+        const { record, packageFiles } = await accept({}, data, context(alice))
+        for (const { id } of record.instruments) {
+          expect(id).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+        }
+        for (const path of packageFiles.keys()) {
+          expect(path).not.toContain("..")
+        }
+      } catch (e) {
+        expect((e as Error).constructor.name).toBe("RejectedError")
+        rejected++
+      }
+    }
+    expect(rejected).toBeGreaterThan(0)
+  }, 120_000)
+
+  test("hidden data in the SoundFont does not reach the package", async () => {
+    const secret = "HIDDEN-PAYLOAD"
+    const hidden = edit(source, (bank) => {
+      bank.soundBankInfo.comment = secret
+      bank.soundBankInfo.software = secret
+    })
+    const data = Buffer.concat([hidden, Buffer.from(secret)])
+    const { packageFiles } = await accept({}, data, context(alice))
+    for (const content of packageFiles.values()) {
+      expect(Buffer.from(content as string).includes(secret)).toBe(false)
+    }
+  })
+
+  test("text cannot leave its place in comments and READMEs", () => {
+    const comment = commentOnRejected("```\n@everyone <img> `x`")
+    expect(comment.match(/```/g)).toHaveLength(2)
+    expect(escapeMarkdown("[a](https://x) <b>")).not.toMatch(/[[\]()<>]/)
+  })
+})
+
+test("the files do not depend on what the submitter says", async () => {
+  const { record } = await accept(
+    { author: "Bob", copyright: "Copyright Bob", license: "CC0-1.0" },
+    source,
+    context(bob),
+  )
+  expect(record.instruments).toEqual(accepted.instruments)
+})
+
+describe("index", () => {
+  test("official names point to accepted versions only", () => {
+    const official = parseOfficial('{"test":"alice/test@1.0.0"}', [accepted])
+    expect(createFontIndex([accepted], official)).toMatchObject({
+      official: { test: "alice/test@1.0.0" },
+      fonts: [
+        {
+          owner: "alice",
+          id: "test",
+          versions: { "1.0.0": "@sf1/soundfonts@1.7.0" },
+        },
+      ],
+    })
+    const { sha256 = "" } = accepted.instruments[0] ?? {}
+    expect(createHashIndex([accepted])[sha256]).toMatch("alice/test@1.0.0/")
+    expect(() => parseOfficial('{"x":"eve/test@1.0.0"}', [accepted])).toThrow(
+      "not in the registry",
+    )
+  })
+
+  test("removed versions are not listed, but still known", async () => {
+    const removed = { ...accepted, removed: "Copyright" }
+    expect(createFontIndex([removed], {}).fonts).toEqual([])
+    await expect(accept({}, source, context(bob, [removed]))).rejects.toThrow(
+      "already in",
+    )
+  })
+})
+
+test("official.json and the records in the repository are valid", async () => {
+  await loadOfficial(".", await loadRecords("."))
+})

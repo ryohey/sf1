@@ -4,18 +4,25 @@
 
 ## manifest.json
 
-The SoundFont (name, author, license, source with sha256) and its `instruments`:
+The SoundFont (owner, name, author, license, `sourceSha256` of the original file) and its
+`instruments`:
 
 | Field | Meaning |
 | --- | --- |
 | `id` | Unique in the SoundFont. Made from the preset name. |
 | `file`, `metadata` | Paths of the SoundFont and the JSON file |
 | `format` | `sf2` or `sf3` |
-| `size`, `sha256` | Of the SoundFont |
+| `size` | Of the SoundFont |
+| `sha256` | Of the SoundFont. Identifies the instrument, wherever the file comes from. |
+| `sound` | The same for files that sound the same, whatever their names and credits |
 | `isDrum`, `bank`, `program` | Where the preset was in the original SoundFont |
 
 `index.js` exports the same data as `font` and `instruments`, with absolute addresses in
 `url` and `metadataUrl`. Bundlers find the files through `import.meta.url`.
+
+The files depend only on the original SoundFont and on `splitterVersion`, not on what the
+submitter wrote. Splitting it yourself with `sf1 split` gives the same hashes. An original with
+another name or copyright inside gives another `sha256` and the same `sound`.
 
 ## instruments/*.sf2 and *.sf3
 
@@ -29,8 +36,8 @@ at program 0. Each instrument uses the smaller of two formats:
 
 An instrument stays SF2 when Vorbis would change the level of one of its samples.
 
-The build checks the structure of every file against the SoundFont 2.04 specification
-(`src/validate.ts`), and CI loads every file in FluidSynth. Properties of the samples
+The registry checks the structure of every file against the SoundFont 2.04 specification
+(`src/validate.ts`), and tests load files in FluidSynth. Properties of the samples
 themselves, such as loops shorter than the 32 points the specification asks for, are kept
 from the original.
 
@@ -38,6 +45,7 @@ from the original.
 
 What the SoundFont contains, for JavaScript:
 
+- `sha256`, `sound`: as in the manifest.
 - `zones`: which sample plays for which keys and velocities, its root key, its loop, and the
   SoundFont generators (envelopes, filter, LFOs, tuning) that differ from their default.
   Preset and instrument levels are already combined. Values are in the units of the

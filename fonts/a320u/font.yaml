@@ -1,9 +1,0 @@
-name: A320U
-version: 1.0.0
-description: A General MIDI and GS SoundFont. The default sounds of signal.
-author: Milton Paredes
-license: GPL-2.0-or-later
-copyright: Copyright 2005 by Milton Paredes
-source:
-  url: https://raw.githubusercontent.com/ryohey/signal/4569a31bf91aaa3be2b6f976c5659c0a45d2b753/public/A320U.sf2
-  sha256: c3455f5ce7425e5ec737b4c6e8dd2ea2bd4ad407908853413ce7c44480bf89c8
