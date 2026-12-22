@@ -61,6 +61,7 @@ Nothing is sent anywhere.
 
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`
 - [docs/acceptance.md](docs/acceptance.md): how submissions are processed, and why it is safe
+- [docs/registries.md](docs/registries.md): using other registries, and running one
 - [docs/maintaining.md](docs/maintaining.md): official names, reviews, removals, npm setup
 
 ## License

@@ -13,6 +13,7 @@ import { loadOfficial, parseOfficial } from "../src/official.ts"
 import {
   createFontIndex,
   createHashIndex,
+  createIndexPackage,
   escapeMarkdown,
 } from "../src/package.ts"
 import {
@@ -313,6 +314,24 @@ describe("index", () => {
       expect(path.startsWith(prefix)).toBe(true)
       const data = packageFiles.get(path.slice(prefix.length)) as Uint8Array
       expect(sha256(data)).toBe(hash)
+    }
+  })
+
+  test("the addresses in registry.json lead to the files", () => {
+    const files = createIndexPackage(
+      createFontIndex([accepted], {}),
+      createHashIndex([accepted]),
+      "1.0.0",
+    )
+    const { files: bases } = JSON.parse(files.get("registry.json") ?? "")
+    const hash = accepted.instruments[0]?.sha256 ?? ""
+    const { file } = JSON.parse(
+      files.get(`hashes/${hash.slice(0, 2)}.json`) ?? "",
+    )[hash]
+    expect(bases.length).toBeGreaterThan(1)
+    for (const base of bases) {
+      expect(new URL(file, base).href).toBe(base + file)
+      expect(base).toMatch(/^https:.*\/$/)
     }
   })
 

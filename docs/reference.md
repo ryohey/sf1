@@ -15,16 +15,23 @@ taken down and come back in a collection, and nobody can look for a hash.
 
 - `sha256`, required: the hash of the SoundFont file with this one instrument, as 64
   lower-case hexadecimal digits.
-- The path: what the sf1 registry calls it, as `<owner>/<font>/<instrument>`.
+- The path: what a registry calls it, as `<owner>/<font>/<instrument>`.
 - `title`: the name of the instrument. **Writers must add it if there is no path**, and should
   add it if the instrument has a name that the path cannot spell, such as a Japanese one.
 - `font`: the name of the SoundFont or pack, as people would ask for it. Writers should add it
   if there is no path. The file name is better than nothing.
 
+- `from`: the name of the registry that the path is from, if it is not sf1. It is for people: a
+  program shows it, and never contacts or adds a registry because of it.
+
 The hash is of the split file, not of the original SoundFont. There is more than one way to
 split a SoundFont, and another version of the splitter can make other files. Those are other
 instruments with other hashes, published next to the old ones, which stay. So the splitter can
 improve without changing a song.
+
+`sf1:` is the name of this format, not of a place. The path is from the sf1 registry unless
+`from` names another one. Every program and every user decides
+[which registries to ask](registries.md).
 
 There is no version number. See [below](#why-there-is-no-version-number).
 
@@ -49,7 +56,7 @@ reference:
 - **Refuses what does not match exactly.** It does not trim, change case, or repair anything.
 - Refuses a parameter that occurs twice, and invalid UTF-8.
 - Ignores parameters it does not know, so that new ones can be added.
-- Never refuses a reference because of its `title` or `font`, or because it has none.
+- Never refuses a reference because of its `title`, `font` or `from`, or because it has none.
 
 `src/reference.ts` is an implementation without dependencies.
 `test/reference-vectors.json` has valid and invalid examples for tests in other languages.
@@ -77,9 +84,9 @@ not have. The drawback is that some players show it: TiMidity++ prints text even
 ## Finding the file
 
 1. Look for the hash in the local collection.
-2. Look for it in the registry that the *program* is configured with: `hashes/<first two
-   digits>.json` of `@sf1/index` has the path of the file in the npm packages. A reference never
-   contains an address, and a program must not accept one.
+2. Look for it in the [registries](registries.md) that the *user* has, in their order. It does not
+   matter which one has the file, because the hash is the same. A reference never contains an
+   address, and a program must not accept one.
 3. Otherwise the instrument is missing. Play the General MIDI sound and
    [help to find a substitute](#when-it-is-missing).
 
@@ -114,7 +121,7 @@ from passing off another sound as the original.
 - A substitute is always shown as one.
 - A matching hash means that the file is the one the author of the song used. It does not mean
   that it is harmless: read SoundFonts with limits of size and memory.
-- `title`, `font` and the path are claims of whoever wrote the song. Show them as text, without
+- `title`, `font`, `from` and the path are claims of whoever wrote the song. Show them as text, without
   control and direction characters, and not as a sign of origin.
 - Downloading tells the CDN who opened the song. Let people turn it off.
 - Shortened hashes are fine to show, and to search in a collection. They never replace the

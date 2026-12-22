@@ -201,7 +201,7 @@ export interface HashIndexEntry {
   name: string
   /** `<owner>/<id>` */
   font: string
-  /** `<package>@<version>/<path>`. Missing if the SoundFont was removed. */
+  /** Path below the addresses in registry.json. Missing if it was removed. */
   file?: string
   /** Instruments to offer instead of a removed one, most similar first */
   substitutes?: Substitute[]
@@ -287,6 +287,17 @@ function findSubstitutes(
 const instrumentPath = (id: string, format: "sf2" | "sf3") =>
   `instruments/${id}.${format}`
 
+/**
+ * What a program needs to use a registry. Nothing in it is special to npm, so
+ * that others can run a registry on any web server.
+ */
+const registryInfo = {
+  formatVersion: 1,
+  name: "sf1",
+  /** In front of `file` in hashes/, to be tried in this order */
+  files: ["https://cdn.jsdelivr.net/npm/", "https://unpkg.com/"],
+}
+
 export function createIndexPackage(
   index: FontIndex,
   hashes: ReturnType<typeof createHashIndex>,
@@ -301,6 +312,7 @@ export function createIndexPackage(
         license: "CC0-1.0",
       }),
     ],
+    ["registry.json", toJson(registryInfo)],
     ["index.json", toJson(index)],
     ...[...hashes].map(
       ([prefix, part]) =>

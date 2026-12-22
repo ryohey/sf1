@@ -87,6 +87,19 @@
           "title": "Harp",
           "font": "Minecraft Pack"
         }
+      },
+      {
+        "name": "another registry",
+        "text": "sf1:alice/pack/harp@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?from=Example%20Sounds",
+        "value": {
+          "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
+          "registry": {
+            "owner": "alice",
+            "font": "pack",
+            "instrument": "harp"
+          },
+          "from": "Example Sounds"
+        }
       }
     ],
     "invalid": [

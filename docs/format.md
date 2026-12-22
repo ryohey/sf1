@@ -60,9 +60,12 @@ Modulators are only in the SoundFont.
 
 ## @sf1/index
 
+This is a [registry](registries.md) that programs can read.
+
+- `registry.json`: its name, and the addresses to put in front of `file`.
 - `index.json`: the SoundFonts, with the files submitted under each name, and the official names.
 - `hashes/<first two digits>.json`: what is known about a file, by its `sha256`: `name`, `font`, and
-  `file` as `<package>@<version>/<path>`. Files that were removed have `substitutes` instead: up to
+  `file`, which here is `<package>@<version>/<path>`. Files that were removed have `substitutes` instead: up to
   five others with the same sound or at least half of its samples.
 
 ## Why the audio is a separate file

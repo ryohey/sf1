@@ -5,7 +5,7 @@
 export interface InstrumentReference {
   /** Of the SoundFont file with the instrument. Tells if a file is the one. */
   sha256: string
-  /** What the registry calls it. For people who look for it. */
+  /** What a registry calls it. For people who look for it. */
   registry?: {
     owner: string
     font: string
@@ -17,10 +17,13 @@ export interface InstrumentReference {
    */
   title?: string
   font?: string
+  /** Name of the registry that the path is from, if it is not sf1 itself */
+  from?: string
 }
 
 const maxLength = 4096
 const maxTitleLength = 100
+const nameKeys = ["title", "font", "from"] as const
 
 const slug = "[a-z0-9]+(?:-[a-z0-9]+)*"
 const pattern = new RegExp(
@@ -53,7 +56,7 @@ export function parseReference(text: string): InstrumentReference | null {
   }
 
   // Never a reason to refuse: what is printable depends on the Unicode version
-  for (const key of ["title", "font"] as const) {
+  for (const key of nameKeys) {
     const name = toTitle(parameters.get(key) ?? "")
     if (name !== undefined) {
       reference[key] = name
@@ -68,7 +71,7 @@ export function parseReference(text: string): InstrumentReference | null {
  */
 export function formatReference(reference: InstrumentReference): string {
   const { sha256, registry } = reference
-  const names = (["title", "font"] as const).flatMap((key) => {
+  const names = nameKeys.flatMap((key) => {
     const name = toTitle(reference[key] ?? "")
     return name === undefined ? [] : [`${key}=${encode(name)}`]
   })
