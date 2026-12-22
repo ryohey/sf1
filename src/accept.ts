@@ -88,6 +88,7 @@ export async function acceptSubmission(
       related,
       instruments: instruments.map((i) => ({
         id: i.id,
+        format: i.format,
         sha256: sha256(i.data),
         sound: i.fingerprint.sound,
       })),

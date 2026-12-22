@@ -48,7 +48,7 @@ test("writes titles of any text, and nothing else that is not allowed", () => {
   expect(() =>
     formatReference({
       sha256,
-      registry: { owner: "a", font: "b?c", version: "1.0.0", instrument: "d" },
+      registry: { owner: "a", font: "b?c", instrument: "d" },
     }),
   ).toThrow()
 })

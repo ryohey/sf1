@@ -3,11 +3,11 @@ import { dirname, join, resolve } from "node:path"
 import { limits, type SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
 import type { OfficialFonts } from "./official.ts"
-import { type FontRecord, fontName, referenceOf } from "./records.ts"
+import { type FontRecord, fontName, sourceName } from "./records.ts"
 import { type SplitInstrument, splitterVersion } from "./split.ts"
 
 const packageScope = "@sf1"
-/** Every version of this package holds one version of one SoundFont */
+/** Every version of this package holds one SoundFont */
 export const fontPackageName = `${packageScope}/soundfonts`
 export const indexPackageName = `${packageScope}/index`
 
@@ -45,7 +45,7 @@ export const createEntries = (
     id: i.id,
     name: i.name,
     format: i.format,
-    file: `instruments/${i.id}.${i.format}`,
+    file: instrumentPath(i.id, i.format),
     metadata: `instruments/${i.id}.json`,
     size: i.data.length,
     sha256: sha256(i.data),
@@ -99,12 +99,12 @@ export async function createFontPackage(
       "package.json",
       toJson({
         ...packageJson(fontPackageName, packageVersion),
-        description: `Instruments of the SoundFont ${referenceOf(manifest)}`,
+        description: `Instruments of the SoundFont ${fontName(manifest)}`,
         license: manifest.license,
         types: "./index.d.ts",
         // Finds the package again if a run stops after publishing
         sf1: {
-          reference: referenceOf(manifest),
+          source: sourceName(manifest),
           manifestSha256: sha256(Buffer.from(manifestJson)),
         },
       }),
@@ -151,9 +151,14 @@ export interface FontIndex {
     description: string
     author: string
     license: string
-    latest: string
-    /** npm package and version of every version, as `name@version` */
-    versions: Record<string, string>
+    /** The files that were submitted under this name, oldest first */
+    files: {
+      sourceSha256: string
+      edition?: string | undefined
+      acceptedAt: string
+      /** Version of @sf1/soundfonts */
+      packageVersion: string
+    }[]
   }[]
 }
 
@@ -169,8 +174,8 @@ export function createFontIndex(
   return {
     formatVersion: 1,
     official,
-    fonts: [...fonts.values()].map((versions) => {
-      const latest = versions.at(-1) as FontRecord
+    fonts: [...fonts.values()].map((files) => {
+      const latest = files.at(-1) as FontRecord
       return {
         owner: latest.owner,
         id: latest.id,
@@ -178,28 +183,42 @@ export function createFontIndex(
         description: latest.description,
         author: latest.author,
         license: latest.license,
-        latest: latest.version,
-        versions: Object.fromEntries(
-          versions.map((r) => [r.version, `${r.package}@${r.packageVersion}`]),
-        ),
+        files: files.map((r) => ({
+          sourceSha256: r.sourceSha256,
+          edition: r.edition,
+          acceptedAt: r.acceptedAt,
+          packageVersion: r.packageVersion,
+        })),
       }
     }),
   }
 }
 
-/** Finds instruments by the sha256 of their file, for songs that name one */
-export const createHashIndex = (records: readonly FontRecord[]) =>
-  Object.fromEntries(
-    records
-      .filter((r) => r.removed === undefined)
-      .flatMap((r) =>
-        r.instruments.map((i) => [i.sha256, `${referenceOf(r)}/${i.id}`]),
-      ),
-  )
+/**
+ * Finds the file of an instrument by its sha256, for songs that name one.
+ * Split by the first two digits, so that programs load little.
+ */
+export function createHashIndex(records: readonly FontRecord[]) {
+  const index = new Map<string, Record<string, string>>()
+  for (let i = 0; i < 256; i++) {
+    index.set(i.toString(16).padStart(2, "0"), {})
+  }
+  for (const record of records.filter((r) => r.removed === undefined)) {
+    for (const { sha256, id, format } of record.instruments) {
+      const part = index.get(sha256.slice(0, 2)) as Record<string, string>
+      part[sha256] =
+        `${record.package}@${record.packageVersion}/${instrumentPath(id, format)}`
+    }
+  }
+  return index
+}
+
+const instrumentPath = (id: string, format: "sf2" | "sf3") =>
+  `instruments/${id}.${format}`
 
 export function createIndexPackage(
   index: FontIndex,
-  hashes: Record<string, string>,
+  hashes: ReturnType<typeof createHashIndex>,
   packageVersion: string,
 ): Map<string, string> {
   return new Map([
@@ -212,11 +231,14 @@ export function createIndexPackage(
       }),
     ],
     ["index.json", toJson(index)],
-    ["hashes.json", `${JSON.stringify(hashes)}\n`],
+    ...[...hashes].map(
+      ([prefix, part]) =>
+        [`hashes/${prefix}.json`, `${JSON.stringify(part)}\n`] as const,
+    ),
     ["index.js", `export default ${JSON.stringify(index)}\n`],
     [
       "README.md",
-      `# ${indexPackageName}\n\nThe SoundFonts in the [sf1](https://github.com/ryohey/sf1) registry, as \`index.json\`. \`hashes.json\` finds an instrument by the sha256 of its file.\n`,
+      `# ${indexPackageName}\n\nThe SoundFonts in the [sf1](https://github.com/ryohey/sf1) registry, as \`index.json\`. \`hashes/\` finds an instrument by the sha256 of its file.\n`,
     ],
   ])
 }
@@ -347,7 +369,8 @@ export interface Font {
   formatVersion: 1
   owner: string
   id: string
-  version: string
+  /** What the author calls this edition, in any form */
+  edition?: string
   name: string
   description: string
   author: string
@@ -369,7 +392,7 @@ export const escapeMarkdown = (text: string) =>
 function createReadme(manifest: FontManifest, packageVersion: string) {
   const example = manifest.instruments[0]
   const url = `https://cdn.jsdelivr.net/npm/${fontPackageName}@${packageVersion}`
-  return `# ${referenceOf(manifest)}
+  return `# ${fontName(manifest)}
 
 ${escapeMarkdown(manifest.name)} by ${escapeMarkdown(manifest.author)}: ${escapeMarkdown(manifest.description)}
 

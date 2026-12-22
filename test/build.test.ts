@@ -153,7 +153,7 @@ test("the package can be imported and matches its manifest", async () => {
     {
       formatVersion: 1,
       id: "test",
-      version: "1.2.3",
+      edition: "v3 final",
       name: "Test",
       description: "A test",
       license: "MIT",
@@ -168,7 +168,7 @@ test("the package can be imported and matches its manifest", async () => {
   const { font, instruments } = await import(
     /* @vite-ignore */ pathToFileURL(join(dir, "index.js")).href
   )
-  expect(font).toMatchObject({ id: "test", version: "1.2.3" })
+  expect(font).toMatchObject({ id: "test", edition: "v3 final" })
   expect(
     JSON.parse(await readFile(join(dir, "manifest.json"), "utf8")),
   ).toEqual(manifest)

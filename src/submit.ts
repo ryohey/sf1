@@ -29,7 +29,7 @@ export async function submit(
   if (login !== upstreamOwner) {
     run("gh", ["repo", "fork", upstream, "--clone=false"])
   }
-  const branch = `submit-${font.id}-${font.version}`
+  const branch = `submit-${font.id}-${font.sourceSha256.slice(0, 12)}`
   const dir = await mkdtemp(join(tmpdir(), "sf1-submit-"))
   try {
     await commitSubmission(
@@ -55,10 +55,7 @@ export async function submit(
     return run("gh", [
       ...["pr", "create", "--repo", upstream, "--base", "main"],
       ...["--head", `${login}:${branch}`],
-      ...[
-        "--title",
-        `Submit ${login.toLowerCase()}/${font.id}@${font.version}`,
-      ],
+      ...["--title", `Submit ${login.toLowerCase()}/${font.id}`],
       ...["--body", "Created with `sf1 submit`."],
     ])
   } finally {
@@ -71,7 +68,7 @@ export async function commitSubmission(
   upstreamUrl: string,
   branch: string,
   login: string,
-  font: Pick<SubmittedFont, "id" | "version">,
+  font: Pick<SubmittedFont, "id">,
   files: ReadonlyMap<string, Uint8Array>,
 ) {
   const git = (...args: string[]) => run("git", args, dir)
@@ -86,5 +83,5 @@ export async function commitSubmission(
   }
   // The files must arrive as they are, whatever the user configured
   git("-c", "core.autocrlf=false", "add", "--force", "--", path)
-  git("commit", "--quiet", "-m", `Submit ${font.id}@${font.version}`)
+  git("commit", "--quiet", "-m", `Submit ${font.id}`)
 }

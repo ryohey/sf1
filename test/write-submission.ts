@@ -18,7 +18,6 @@ const pullRequest: SelectedPullRequest = {
 const files = createSubmission(
   {
     id: "test",
-    version: "1.0.0",
     name: "Test",
     description: "A test",
     author: "Someone",

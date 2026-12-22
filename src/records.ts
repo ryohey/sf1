@@ -7,8 +7,8 @@ import { fontInfoSchema, ownerSchema, sha256Schema } from "./font.ts"
 const fingerprintSchema = z.string().regex(/^[0-9a-f]{32}$/)
 
 /**
- * What the registry keeps about an accepted version, in
- * records/<owner>/<id>/<version>.json. The files themselves are only on npm.
+ * What the registry keeps about an accepted SoundFont, in
+ * records/<owner>/<id>/<sha256 of the original>.json. The files themselves are only on npm.
  */
 export const recordSchema = z.strictObject({
   formatVersion: z.literal(1),
@@ -24,7 +24,7 @@ export const recordSchema = z.strictObject({
   acceptedAt: z.iso.datetime(),
   package: z.string(),
   packageVersion: z.string(),
-  /** Set by a maintainer to take the version out of the index */
+  /** Set by a maintainer to take the SoundFont out of the index */
   removed: z.string().optional(),
   /** Other SoundFonts with the same samples, most similar first */
   related: z.array(
@@ -37,6 +37,7 @@ export const recordSchema = z.strictObject({
   instruments: z.array(
     z.strictObject({
       id: z.string(),
+      format: z.enum(["sf2", "sf3"]),
       /** Of the file */
       sha256: sha256Schema,
       /** Same for all files that sound the same */
@@ -48,15 +49,24 @@ export const recordSchema = z.strictObject({
 export type FontRecord = z.infer<typeof recordSchema>
 
 export const recordPath = (
-  record: Pick<FontRecord, "owner" | "id" | "version">,
-) => `records/${record.owner}/${record.id}/${record.version}.json`
+  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
+) => `records/${fontName(record)}/${record.sourceSha256}.json`
 
 export const fontName = (record: Pick<FontRecord, "owner" | "id">) =>
   `${record.owner}/${record.id}`
 
-export const referenceOf = (
-  record: Pick<FontRecord, "owner" | "id" | "version">,
-) => `${fontName(record)}@${record.version}`
+/**
+ * Names one file. SoundFonts have no reliable version numbers: files with the
+ * same number differ, and a new number can be something else altogether.
+ */
+export const sourceName = (
+  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
+) => `${fontName(record)}@sha256:${record.sourceSha256}`
+
+/** For people */
+export const shortName = (
+  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
+) => `${fontName(record)}@${record.sourceSha256.slice(0, 12)}`
 
 export async function loadRecords(root: string): Promise<FontRecord[]> {
   const dir = join(root, "records")

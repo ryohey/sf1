@@ -25,20 +25,20 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
   Everybody who splits the same SoundFont gets the same files, so a song can store the hash
   and find the sound in a local collection. `sound` in the JSON is the same for files that
   sound the same but have other names or credits.
-- **`alice/piano@1.0.0/grand`** names an instrument in the registry: GitHub user, SoundFont,
-  version, instrument. Published versions never change.
+- **`alice/piano/grand`** is what the registry calls it: GitHub user, SoundFont, instrument.
 - **`piano`** is an official short name. Maintainers choose them in `official.json`. Resolve
-  it before storing it in a song, because it can point to another version later.
+  it before storing it in a song, because it can point to another file later.
 
 Songs store both of the first two in [one line of text](docs/reference.md):
-`sf1:alice/piano@1.0.0/grand?sha256=…`
+`sf1:alice/piano/grand@sha256:…`. There are no version numbers, because SoundFonts
+[do not have reliable ones](docs/reference.md#why-there-is-no-version-number).
 
 ## Packages
 
 | Package | Content |
 | --- | --- |
 | `@sf1/soundfonts` | Every version is one SoundFont: `index.js`, `manifest.json`, `instruments/` |
-| `@sf1/index` | `index.json`: SoundFonts, their package versions and official names. `hashes.json`: sha256 to name |
+| `@sf1/index` | `index.json`: SoundFonts, their files and official names. `hashes/`: finds a file by its sha256 |
 
 [docs/format.md](docs/format.md) describes the files.
 

@@ -8,7 +8,7 @@ import {
   createInstrumentFiles,
   writePackage,
 } from "./package.ts"
-import { loadRecords, referenceOf } from "./records.ts"
+import { loadRecords, shortName } from "./records.ts"
 import { formatReference } from "./reference.ts"
 import { splitSoundFont } from "./split.ts"
 import { createSubmission, readSubmission } from "./submission.ts"
@@ -20,14 +20,14 @@ const usage = `Usage:
   sf1 check <file.sf2> <options>    Do what the registry will do, without sending anything
   sf1 submit <file.sf2> <options>   Check, then open a pull request with the gh command
 
-Options of check and submit, all required:
+Options of check and submit:
   --id <id>                 Lower-case letters, digits and hyphens
-  --version <x.y.z>
   --name <name>
   --description <text>      What it contains, in one sentence
   --author <name>
   --license <license>       ${acceptedLicenses.join(", ")}
   --copyright <text>
+  --edition <text>          Optional: what the author calls this edition, such as "v3.4 Final"
 
 Options of check:
   --owner <login>           Your GitHub login (default: ask gh)
@@ -41,7 +41,7 @@ const { positionals, values } = parseArgs({
   allowPositionals: true,
   options: {
     id: string,
-    version: string,
+    edition: string,
     name: string,
     description: string,
     author: string,
@@ -93,7 +93,7 @@ async function main() {
   }
   const total = instruments.reduce((sum, i) => sum + i.data.length, 0)
   console.log(
-    `${referenceOf(record)}: ${instruments.length} instruments, ${(total / 1024 / 1024).toFixed(1)} MB`,
+    `${shortName(record)}: ${instruments.length} instruments, ${(total / 1024 / 1024).toFixed(1)} MB`,
   )
   for (const { font: name, sharedSamples } of record.related) {
     console.log(

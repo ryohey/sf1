@@ -35,7 +35,7 @@ export const limits = {
   /** jsDelivr refuses npm packages above 150 MB */
   packageBytes: 120 * 1024 * 1024,
   /** Accepted per user in 24 hours */
-  versionsPerDay: 10,
+  submissionsPerDay: 10,
 }
 
 /** Printable text on one line: no control, invisible or direction characters */
@@ -59,15 +59,13 @@ export const ownerSchema = z
   .string()
   .max(39)
   .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
-export const versionSchema = z
-  .string()
-  .regex(/^(0|[1-9]\d{0,5})(\.(0|[1-9]\d{0,5})){2}$/)
 export const sha256Schema = z.string().regex(/^[0-9a-f]{64}$/)
 
 /** What the submitter says about a SoundFont */
 export const fontInfoSchema = z.strictObject({
   id: fontIdSchema,
-  version: versionSchema,
+  /** What the author calls this edition, in any form: `v3.4 Final`, `2.01` */
+  edition: text(50).optional(),
   name: text(100),
   description: text(300),
   author: text(100),

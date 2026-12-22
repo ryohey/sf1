@@ -1,4 +1,4 @@
-import { type FontRecord, referenceOf } from "../records.ts"
+import { type FontRecord, shortName } from "../records.ts"
 
 /**
  * Messages can quote a submission. In a code block nothing of it becomes a
@@ -32,7 +32,7 @@ export function commentOnAccepted(record: FontRecord) {
   const related = record.related.map(
     (r) => `- \`${r.font}\` (${Math.round(r.sharedSamples * 100)}%)`,
   )
-  return `Published as \`${referenceOf(record)}\`, with ${record.instruments.length} instruments:
+  return `Published as \`${shortName(record)}\`, with ${record.instruments.length} instruments:
 https://www.npmjs.com/package/${record.package}/v/${record.packageVersion}
 ${
   related.length === 0

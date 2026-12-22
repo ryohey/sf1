@@ -1,6 +1,6 @@
 import type { SubmittedFont } from "./font.ts"
 import { limits } from "./font.ts"
-import { type FontRecord, fontName, referenceOf } from "./records.ts"
+import { type FontRecord, fontName, shortName } from "./records.ts"
 import type { SplitInstrument } from "./split.ts"
 
 export interface Submitter {
@@ -20,7 +20,7 @@ const suspiciousOverlap = 0.1
 /** Checks what can be told before the SoundFont is read. */
 export function checkOwnership(
   owner: string,
-  font: Pick<SubmittedFont, "id" | "version">,
+  font: Pick<SubmittedFont, "id" | "sourceSha256">,
   submitter: Submitter,
   records: readonly FontRecord[],
 ) {
@@ -36,12 +36,12 @@ export function checkOwnership(
   if (
     records.some(
       (r) =>
-        r.owner === owner && r.id === font.id && r.version === font.version,
+        r.owner === owner &&
+        r.id === font.id &&
+        r.sourceSha256 === font.sourceSha256,
     )
   ) {
-    throw new RejectedError(
-      `${owner}/${font.id}@${font.version} exists already. Raise the version.`,
-    )
+    throw new RejectedError(`this file is in ${owner}/${font.id} already`)
   }
 }
 
@@ -54,7 +54,7 @@ export function isOverDailyLimit(
   const recent = records.filter(
     (r) => r.ownerId === submitter.id && Date.parse(r.acceptedAt) > since,
   )
-  return recent.length >= limits.versionsPerDay
+  return recent.length >= limits.submissionsPerDay
 }
 
 /**
@@ -79,7 +79,7 @@ export function compareWithRecords(
     const otherSounds = new Set(other.instruments.map((i) => i.sound))
     if (sounds.every((sound) => otherSounds.has(sound))) {
       throw new RejectedError(
-        `every instrument is already in ${referenceOf(other)}. If you made this SoundFont and the other one is a copy, please open an issue.`,
+        `every instrument is already in ${shortName(other)}. If you made this SoundFont and the other one is a copy, please open an issue.`,
       )
     }
     const shared = other.samples.filter((s) => samples.has(s)).length
@@ -95,7 +95,7 @@ export function compareWithRecords(
       !isReviewed
     ) {
       throw new NeedsReviewError(
-        `${shared} of its ${samples.size} samples are also in ${referenceOf(other)}, which has the license ${other.license} instead of ${font.license}`,
+        `${shared} of its ${samples.size} samples are also in ${shortName(other)}, which has the license ${other.license} instead of ${font.license}`,
       )
     }
     const name = fontName(other)

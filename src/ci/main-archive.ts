@@ -5,7 +5,12 @@ import { mkdtemp, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { loadOfficial } from "../official.ts"
-import { type FontRecord, loadRecords, referenceOf } from "../records.ts"
+import {
+  type FontRecord,
+  loadRecords,
+  shortName,
+  sourceName,
+} from "../records.ts"
 import { readSubmission } from "../submission.ts"
 import { checkArchive, releaseTagOf } from "./archive.ts"
 import { requireEnv } from "./env.ts"
@@ -19,7 +24,7 @@ const github = createGitHub(
 const records = await loadRecords(".")
 const references = new Set(Object.values(await loadOfficial(".", records)))
 for (const record of records) {
-  if (references.has(referenceOf(record))) {
+  if (references.has(sourceName(record))) {
     await archive(record)
   }
 }
@@ -47,12 +52,12 @@ async function archive(record: FontRecord) {
     )
   })
 
-  const sourceName = `${record.id}-${record.version}.original.sf2`
-  await writeFile(join(dir, sourceName), source)
+  const original = `${record.id}.original.sf2`
+  await writeFile(join(dir, original), source)
   run("gh", [
-    ...["release", "create", tag, sourceName, filename],
+    ...["release", "create", tag, original, filename],
     ...["--repo", requireEnv("GITHUB_REPOSITORY"), "--target", "main"],
-    ...["--title", referenceOf(record), "--latest=false"],
+    ...["--title", shortName(record), "--latest=false"],
     ...[
       "--notes",
       `Copy of \`${spec}\` and of the SoundFont it was made from.`,

@@ -8,20 +8,20 @@ import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
 import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
 import type { FontInfo } from "../src/font.ts"
+import { sha256 } from "../src/hash.ts"
 import { loadOfficial, parseOfficial } from "../src/official.ts"
 import {
   createFontIndex,
   createHashIndex,
   escapeMarkdown,
 } from "../src/package.ts"
-import { type FontRecord, loadRecords } from "../src/records.ts"
+import { type FontRecord, loadRecords, sourceName } from "../src/records.ts"
 import { isOverDailyLimit, NeedsReviewError } from "../src/review.ts"
 import { createSubmission } from "../src/submission.ts"
 import { createTestBank } from "./test-bank.ts"
 
 const info: FontInfo = {
   id: "test",
-  version: "1.0.0",
   name: "Test",
   description: "A test",
   author: "Someone",
@@ -103,7 +103,7 @@ describe("copies and forks", () => {
     expect(copy).not.toEqual(source)
     await expect(
       accept({ id: "mine" }, copy, context(bob, [accepted])),
-    ).rejects.toThrow("already in alice/test@1.0.0")
+    ).rejects.toThrow("already in alice/test@")
   })
 
   /** The same SoundFont with one more instrument */
@@ -135,10 +135,10 @@ describe("copies and forks", () => {
     await accept({ license: "CC0-1.0" }, fork(), { ...ctx, isReviewed: true })
   })
 
-  test("the owner can publish a new version", async () => {
+  test("the owner can submit another file under the same name", async () => {
     const ctx = context(alice, [accepted])
-    await accept({ version: "1.0.1" }, source, ctx)
-    await expect(accept({}, source, ctx)).rejects.toThrow("exists already")
+    await accept({ edition: "v9 (remix)" }, fork(), ctx)
+    await expect(accept({}, source, ctx)).rejects.toThrow("already")
   })
 })
 
@@ -185,7 +185,7 @@ describe("malicious input", () => {
     ["direction characters", { name: "a\u202eb" }],
     ["line breaks", { copyright: "a\nb" }],
     ["a license that is not on the list", { license: "Proprietary" }],
-    ["version with a tag", { version: "1.0.0-x" }],
+    ["line breaks in the edition", { edition: "1\n2" }],
     ["another hash", { sourceSha256: "0".repeat(64) }],
   ])("font.json: %s", async (_, change) => {
     await expect(submit(withJson(change))).rejects.toThrow()
@@ -273,23 +273,42 @@ test("the files do not depend on what the submitter says", async () => {
 })
 
 describe("index", () => {
-  test("official names point to accepted versions only", () => {
-    const official = parseOfficial('{"test":"alice/test@1.0.0"}', [accepted])
+  test("official names point to accepted files only", () => {
+    const name = sourceName(accepted)
+    const official = parseOfficial(JSON.stringify({ test: name }), [accepted])
     expect(createFontIndex([accepted], official)).toMatchObject({
-      official: { test: "alice/test@1.0.0" },
+      official: { test: name },
       fonts: [
         {
           owner: "alice",
           id: "test",
-          versions: { "1.0.0": "@sf1/soundfonts@1.7.0" },
+          files: [
+            {
+              sourceSha256: accepted.sourceSha256,
+              packageVersion: "1.7.0",
+            },
+          ],
         },
       ],
     })
-    const { sha256 = "" } = accepted.instruments[0] ?? {}
-    expect(createHashIndex([accepted])[sha256]).toMatch("alice/test@1.0.0/")
-    expect(() => parseOfficial('{"x":"eve/test@1.0.0"}', [accepted])).toThrow(
-      "not in the registry",
-    )
+    for (const other of ["alice/test", name.replace("alice", "eve")]) {
+      expect(() =>
+        parseOfficial(JSON.stringify({ x: other }), [accepted]),
+      ).toThrow("not in the registry")
+    }
+  })
+
+  test("a hash leads to the file in the package", async () => {
+    const { packageFiles } = await accept({}, source, context(alice))
+    const hashes = createHashIndex([accepted])
+    expect(hashes.size).toBe(256)
+    for (const { sha256: hash } of accepted.instruments) {
+      const path = hashes.get(hash.slice(0, 2))?.[hash] ?? ""
+      const prefix = "@sf1/soundfonts@1.7.0/"
+      expect(path.startsWith(prefix)).toBe(true)
+      const data = packageFiles.get(path.slice(prefix.length)) as Uint8Array
+      expect(sha256(data)).toBe(hash)
+    }
   })
 
   test("removed versions are not listed, but still known", async () => {

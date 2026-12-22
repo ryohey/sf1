@@ -3,12 +3,14 @@
 ## Official names
 
 Songs made with an official SoundFont should sound the same in the future, so choose ones that
-never have to be removed: the license and the origin of the samples are clear.
+never have to be removed: the license and the origin of the samples are clear. Fame is not enough.
+The author of SGM, for example, [says](https://www.vogons.org/viewtopic.php?p=1364382) that SGM v2.01
+has sounds from commercial sample libraries.
 
 Add a line to `official.json` in a pull request:
 
 ```json
-{ "a320u": "ryohey/a320u@1.0.0" }
+{ "a320u": "ryohey/a320u@sha256:<of the original SoundFont>" }
 ```
 
 Tests check that the SoundFont exists. After the merge, `archive.yml` stores the original

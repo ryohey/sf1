@@ -7,8 +7,8 @@ import { fontPackageName } from "../package.ts"
 import {
   type FontRecord,
   recordPath,
-  referenceOf,
   saveRecord,
+  shortName,
 } from "../records.ts"
 import {
   commentOnAccepted,
@@ -59,7 +59,7 @@ if (!existsSync(resultPath)) {
     const { record } = result
     checkRecord(record, pullRequest)
     await saveRecord(".", record)
-    commitRecord(recordPath(record), `Add ${referenceOf(record)} (#${number})`)
+    commitRecord(recordPath(record), `Add ${shortName(record)} (#${number})`)
     await appendFile(requireEnv("GITHUB_OUTPUT"), "recorded=true\n")
     await github.comment(number, commentOnAccepted(record))
     await github.close(number)

@@ -5,11 +5,10 @@
 export interface InstrumentReference {
   /** Of the SoundFont file with the instrument. The only thing that counts. */
   sha256: string
-  /** Where the registry has it. Only helps to find the file. */
+  /** What the registry calls it. For people: the hash finds the file. */
   registry?: {
     owner: string
     font: string
-    version: string
     instrument: string
   }
   /**
@@ -23,9 +22,8 @@ const maxLength = 1024
 const maxTitleLength = 100
 
 const slug = "[a-z0-9]+(?:-[a-z0-9]+)*"
-const number = "(?:0|[1-9][0-9]{0,5})"
-const pathPattern = new RegExp(
-  `^(${slug})/(${slug})@(${number}\\.${number}\\.${number})/(${slug})$`,
+const pattern = new RegExp(
+  `^sf1:(?:(${slug})/(${slug})/(${slug}))?@sha256:([0-9a-f]{64})(?:\\?(.+))?$`,
 )
 const parameterPattern =
   /^([a-z][a-z0-9-]*)=((?:[A-Za-z0-9._~-]|%[0-9A-F]{2})+)$/
@@ -36,41 +34,21 @@ const parameterPattern =
  * different ways end up with different instruments.
  */
 export function parseReference(text: string): InstrumentReference | null {
-  if (text.length > maxLength || !text.startsWith("sf1:")) {
+  const match = text.length > maxLength ? null : pattern.exec(text)
+  if (match === null) {
     return null
   }
-  const separator = text.indexOf("?")
-  if (separator < 0) {
-    return null
-  }
-  const path = text.slice("sf1:".length, separator)
-  const parameters = parseParameters(text.slice(separator + 1))
-  const sha256 = parameters?.get("sha256")
-  if (
-    parameters === null ||
-    sha256 === undefined ||
-    !/^[0-9a-f]{64}$/.test(sha256)
-  ) {
+  const [, owner, font, instrument, sha256, query] = match
+  const parameters = parseParameters(query)
+  if (parameters === null || sha256 === undefined) {
     return null
   }
   const reference: InstrumentReference = { sha256 }
-
-  if (path !== "") {
-    const match = pathPattern.exec(path)
-    if (match === null) {
-      return null
-    }
-    const [, owner, font, version, instrument] = match as unknown as [
-      string,
-      string,
-      string,
-      string,
-      string,
-    ]
+  if (owner !== undefined && font !== undefined && instrument !== undefined) {
     if (owner.length > 39 || font.length > 50) {
       return null
     }
-    reference.registry = { owner, font, version, instrument }
+    reference.registry = { owner, font, instrument }
   }
 
   // Never a reason to refuse: what is printable depends on the Unicode version
@@ -87,12 +65,9 @@ export function formatReference(reference: InstrumentReference): string {
   const path =
     registry === undefined
       ? ""
-      : `${registry.owner}/${registry.font}@${registry.version}/${registry.instrument}`
-  const query =
-    title === undefined
-      ? `sha256=${sha256}`
-      : `sha256=${sha256}&title=${encode(title)}`
-  const text = `sf1:${path}?${query}`
+      : `${registry.owner}/${registry.font}/${registry.instrument}`
+  const query = title === undefined ? "" : `?title=${encode(title)}`
+  const text = `sf1:${path}@sha256:${sha256}${query}`
   if (parseReference(text) === null) {
     throw new Error("The reference has a value that is not allowed")
   }
@@ -109,8 +84,11 @@ export function toTitle(text: string): string | undefined {
   return title === "" ? undefined : title
 }
 
-function parseParameters(query: string): Map<string, string> | null {
+function parseParameters(query?: string): Map<string, string> | null {
   const parameters = new Map<string, string>()
+  if (query === undefined) {
+    return parameters
+  }
   for (const item of query.split("&")) {
     const match = parameterPattern.exec(item)
     if (match === null) {
