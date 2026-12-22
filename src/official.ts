@@ -1,29 +1,27 @@
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
 import { z } from "zod"
-import { fontIdSchema } from "./font.ts"
 import { type FontRecord, sourceName } from "./records.ts"
 
 /**
- * Short names of the SoundFonts that maintainers chose, for example
- * `a320u` for `ryohey/a320u@sha256:<of the original>`. Only people change official.json.
+ * Files that maintainers found to be what their name says, for example
+ * `a320u@sha256:<of the original>`. Having a name does not mean that: names go
+ * to whoever is first. Only people change official.json.
  */
-const officialSchema = z.record(fontIdSchema, z.string())
-export type OfficialFonts = z.infer<typeof officialSchema>
+const officialSchema = z.array(z.string())
+export type OfficialFiles = z.infer<typeof officialSchema>
 
 export function parseOfficial(
   json: string,
   records: readonly FontRecord[],
-): OfficialFonts {
+): OfficialFiles {
   const official = officialSchema.parse(JSON.parse(json))
   const known = new Set(
     records.filter((r) => r.removed === undefined).map(sourceName),
   )
-  for (const [name, reference] of Object.entries(official)) {
-    if (!known.has(reference)) {
-      throw new Error(
-        `official.json: "${name}" is "${reference}", which is not in the registry`,
-      )
+  for (const name of official) {
+    if (!known.has(name)) {
+      throw new Error(`official.json: "${name}" is not in the registry`)
     }
   }
   return official

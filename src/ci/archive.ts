@@ -18,5 +18,5 @@ export function checkArchive(
 }
 
 export const releaseTagOf = (
-  record: Pick<FontRecord, "owner" | "id" | "packageVersion">,
-) => `${record.owner}/${record.id}/${record.packageVersion}`
+  record: Pick<FontRecord, "id" | "packageVersion">,
+) => `${record.id}/${record.packageVersion}`

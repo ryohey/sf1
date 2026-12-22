@@ -18,7 +18,7 @@ The registry never downloads anything from an address in a submission.
 | --- | --- | --- |
 | `verify` | read | Picks the oldest submission, downloads it through the GitHub API, splits it in a sandbox |
 | `publish` | publish to npm | Publishes the finished package. Never sees the submission. |
-| `record` | write to the repository | Commits `records/<login>/<id>/<package version>.json`, comments, closes the pull request |
+| `record` | write to the repository | Commits `records/<id>/<package version>.json`, comments, closes the pull request |
 | `build-index`, `publish-index` | read; publish to npm | Publishes `@sf1/index` |
 
 Pull requests that change anything outside `submissions/` are left to people. Submissions are
@@ -33,14 +33,15 @@ closed and not merged, so SoundFonts do not fill the history of the repository.
 | Huge or many files | Sizes are read from the tree before anything is downloaded. |
 | Data hidden in the SoundFont | Output is written from scratch: samples, zones, generators, modulators and names. |
 | Text that becomes HTML, a mention or a path | Names have no control characters and are escaped; ids only have `a-z0-9-`. |
-| Using the name of somebody else | The directory must be the login of the author. The account id is recorded, because logins can be registered again. |
+| Submitting for somebody else | The directory must be the login of the author. |
+| Taking over a name | Only the account that holds it can submit. The account id counts, because logins can be registered again. |
 | Pushing another commit after a review | A review is for one commit hash. |
 | Blocking the queue | A run that fails labels its pull request `needs-review`, and the next one continues. |
 
 ## What a program cannot decide
 
-- **Whether a SoundFont is the original.** `bob/fluidr3` says that bob submitted it, no more.
-  Maintainers give official names.
+- **Whether a SoundFont is the original.** `fluidr3` is what its first submitter calls it, no more.
+  Maintainers mark official files.
 - **Whether the license is true.** Copies of what is in the registry are found, others are not.
 
 ## Copies and forks

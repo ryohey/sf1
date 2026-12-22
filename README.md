@@ -25,12 +25,12 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
   Everybody who splits the same SoundFont with the same version gets the same files, so a song can store the hash
   and find the sound in a local collection. `sound` in the JSON is the same for files that
   sound the same but have other names or credits.
-- **`alice/piano/grand`** is what the registry calls it: GitHub user, SoundFont, instrument.
-- **`piano`** is an official short name. Maintainers choose them in `official.json`. Resolve
-  it before storing it in a song, because it can point to another file later.
+- **`piano/grand`** is what the registry calls it: SoundFont, instrument. Names go to
+  [whoever is first](docs/names.md).
+- **Official** files are the ones that maintainers found to be what their name says.
 
-Songs store both of the first two in [one line of text](docs/reference.md):
-`sf1:alice/piano/grand@sha256:…`. The hash finds the same file, and the name helps people to find
+Songs store the hash and the name in [one line of text](docs/reference.md):
+`sf1:piano/grand@sha256:…`. The hash finds the same file, and the name helps people to find
 [a substitute](docs/reference.md#when-it-is-missing) when it is gone. There are no version numbers, because SoundFonts
 [do not have reliable ones](docs/reference.md#why-there-is-no-version-number).
 
@@ -39,7 +39,7 @@ Songs store both of the first two in [one line of text](docs/reference.md):
 | Package | Content |
 | --- | --- |
 | `@sf1/soundfonts` | Every version is one SoundFont: `index.js`, `manifest.json`, `instruments/` |
-| `@sf1/index` | `index.json`: SoundFonts, their files and official names. `hashes/`: finds a file by its sha256 |
+| `@sf1/index` | `index.json`: SoundFonts, their files, and which ones are official. `hashes/`: finds a file by its sha256 |
 
 [docs/format.md](docs/format.md) describes the files.
 
@@ -62,7 +62,8 @@ Nothing is sent anywhere.
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`
 - [docs/acceptance.md](docs/acceptance.md): how submissions are processed, and why it is safe
 - [docs/registries.md](docs/registries.md): using other registries, and running one
-- [docs/maintaining.md](docs/maintaining.md): official names, reviews, removals, npm setup
+- [docs/names.md](docs/names.md): who gets a name, and what official means
+- [docs/maintaining.md](docs/maintaining.md): official files, names, reviews, removals, npm setup
 
 ## License
 

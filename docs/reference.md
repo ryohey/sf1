@@ -5,7 +5,7 @@ format is version 1 and final once programs use it: a change that old programs w
 misunderstand needs another prefix than `sf1:`.
 
 ```
-sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e4…0b93
+sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93
 sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
 ```
 
@@ -15,7 +15,7 @@ taken down and come back in a collection, and nobody can look for a hash.
 
 - `sha256`, required: the hash of the SoundFont file with this one instrument, as 64
   lower-case hexadecimal digits.
-- The path: what a registry calls it, as `<owner>/<font>/<instrument>`.
+- The path: what a registry calls it, as `<font>/<instrument>`.
 - `title`: the name of the instrument. **Writers must add it if there is no path**, and should
   add it if the instrument has a name that the path cannot spell, such as a Japanese one.
 - `font`: the name of the SoundFont or pack, as people would ask for it. Writers should add it
@@ -40,8 +40,8 @@ There is no version number. See [below](#why-there-is-no-version-number).
 ```abnf
 reference  = "sf1:" [path] "@sha256:" 64hexdigit ["?" parameter *("&" parameter)]
                                                             ; at most 4096 characters
-path       = slug "/" slug "/" slug
-slug       = 1*alnum *("-" 1*alnum)                         ; owner: at most 39, font: at most 50
+path       = slug "/" slug
+slug       = 1*alnum *("-" 1*alnum)                         ; font: at most 50
 parameter  = key "=" 1*(ALPHA / DIGIT / "." / "_" / "~" / "-" / "%" 2upperhex)
 key        = lower *(lower / DIGIT / "-")
 hexdigit   = DIGIT / %x61-66
@@ -66,7 +66,7 @@ reference:
 A text event (`FF 01`) has a reference, one space, and the MIDI channel from 1 to 16:
 
 ```
-sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e4…0b93 channel=1
+sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93 channel=1
 ```
 
 - The event acts like a program change: from its tick on, the channel plays this instrument,
@@ -136,8 +136,8 @@ from passing off another sound as the original.
 | The hash is required | [Subresource Integrity](https://www.w3.org/TR/SRI-2/) loads a resource without a check if the hash is missing or unknown. Here that is an invalid reference. |
 | Only the hash decides if a file is the same | [RFC 6920](https://www.rfc-editor.org/rfc/rfc6920.html) compares names by hash and ignores the location, which anyone can write. |
 | Full hash | RFC 6920: names below about 100 bits are rarely secure. |
-| Name and hash in one, no tags or official short names | Container images use the same form, `name@sha256:…`. A song has to mean the same later, and short names can point to another file. |
-| Owner is always part of the name | [Flat names](https://nesbitt.io/2026/02/14/package-management-namespaces) invite squatting. An owner's login [can be registered again](https://github.blog/security/supply-chain-security/how-to-stay-safe-from-repo-jacking/) by someone else, which the registry stops with account ids, and the hash for everybody else. |
+| Name and hash in one, no tags | Container images use the same form, `name@sha256:…`. A song has to mean the same later, and a name can get other files. |
+| Names without the user in front | They are short to say and ask for, and worth having. Everywhere else that invites attacks, because [a name decides which code runs](https://nesbitt.io/2026/02/14/package-management-namespaces). Here the hash decides, so a name can change hands [without breaking a song](names.md). |
 | Lower-case ASCII names | npm [gave up upper-case letters](https://blog.npmjs.org/post/168978377570/new-package-moniker-rules) after confusion between names. Look-alike letters of other alphabets are not possible. |
 | One spelling, nothing repaired | Implementations of [package URLs](https://github.com/package-url/purl-spec/issues/408) mostly differ in percent-encoding. |
 

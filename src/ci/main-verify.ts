@@ -3,6 +3,7 @@
 import { readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { acceptSubmission } from "../accept.ts"
+import { loadTransfers } from "../names.ts"
 import { writePackage } from "../package.ts"
 import { loadRecords } from "../records.ts"
 import { NeedsReviewError, RejectedError } from "../review.ts"
@@ -14,6 +15,7 @@ const pullRequest = pullRequestSchema.parse(
   JSON.parse(await readFile(join(workDir, "pull-request.json"), "utf8")),
 )
 const records = await loadRecords(".")
+const transfers = await loadTransfers(".")
 const files = new Map<string, Uint8Array>()
 for (const encoded of await readdir(join(workDir, "in"))) {
   files.set(
@@ -33,6 +35,7 @@ const verify = async (): Promise<Result> => {
       commit: pullRequest.commit,
       isReviewed: pullRequest.isReviewed,
       records,
+      transfers,
       now: new Date(),
     })
     await writePackage(packageFiles, join(outDir, "package"))

@@ -3,12 +3,13 @@ import { basename, extname, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { acceptSubmission } from "./accept.ts"
 import { acceptedLicenses, type FontInfo } from "./font.ts"
+import { loadTransfers } from "./names.ts"
 import {
   createEntries,
   createInstrumentFiles,
   writePackage,
 } from "./package.ts"
-import { loadRecords, shortName } from "./records.ts"
+import { type FontRecord, loadRecords, shortName } from "./records.ts"
 import { formatReference } from "./reference.ts"
 import { splitSoundFont } from "./split.ts"
 import { createSubmission, readSubmission } from "./submission.ts"
@@ -70,20 +71,18 @@ async function main() {
   const files = createSubmission(info as FontInfo, await readFile(path))
   const { font } = readSubmission(files)
 
+  const records = await loadRecords(root)
   const account =
     command === "check" && owner !== undefined
-      ? { login: owner, id: 1 }
+      ? { login: owner, id: accountIdOf(owner, records) }
       : getAccount()
-  const records = await loadRecords(root)
   const { instruments, packageFiles, record } = await acceptSubmission(files, {
     owner: account.login.toLowerCase(),
     submitter: account,
     pullRequest: 1,
     commit: "0".repeat(40),
-    records:
-      owner === undefined
-        ? records
-        : records.map((r) => (r.owner === owner ? { ...r, ownerId: 1 } : r)),
+    records,
+    transfers: await loadTransfers(root),
     isReviewed: false,
     now: new Date(),
   })
@@ -127,6 +126,10 @@ async function splitLocally(path: string, out: string) {
     console.log(formatReference({ sha256, title: name, font }))
   }
 }
+
+/** `check` works without gh, so the account can only come from earlier records */
+const accountIdOf = (owner: string, records: readonly FontRecord[]) =>
+  records.findLast((r) => r.owner === owner.toLowerCase())?.ownerId ?? 1
 
 main().catch((e: Error) => {
   console.error(e.message)

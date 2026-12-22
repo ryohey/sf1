@@ -1,6 +1,7 @@
 import type { SubmittedFont } from "./font.ts"
 import { limits } from "./font.ts"
-import { type FontRecord, fontName, samplesOf, shortName } from "./records.ts"
+import { holderOf, type NameTransfers } from "./names.ts"
+import { type FontRecord, samplesOf, shortName } from "./records.ts"
 import { type SplitInstrument, splitterVersion } from "./split.ts"
 
 export interface Submitter {
@@ -23,20 +24,21 @@ export function checkOwnership(
   font: Pick<SubmittedFont, "id" | "sourceSha256">,
   submitter: Submitter,
   records: readonly FontRecord[],
+  transfers: NameTransfers,
 ) {
   if (owner !== submitter.login.toLowerCase()) {
     throw new RejectedError(
       `the directory is "${owner}", but the pull request is from "${submitter.login}"`,
     )
   }
-  // A login can be given up and registered by someone else
-  if (records.some((r) => r.owner === owner && r.ownerId !== submitter.id)) {
-    throw new RejectedError(`"${owner}" belongs to another account`)
+  const holder = holderOf(font.id, records, transfers)
+  if (holder !== undefined && holder.ownerId !== submitter.id) {
+    throw new RejectedError(
+      `the name "${font.id}" is taken by ${holder.owner}. Choose another one, or open an issue if it should be yours.`,
+    )
   }
   const isSame = (r: FontRecord) =>
-    r.owner === owner &&
-    r.id === font.id &&
-    r.sourceSha256 === font.sourceSha256
+    r.id === font.id && r.sourceSha256 === font.sourceSha256
   // Another splitter makes other files, which are published next to the old ones
   if (
     records.some(
@@ -45,7 +47,7 @@ export function checkOwnership(
         (r.removed !== undefined || r.splitterVersion >= splitterVersion),
     )
   ) {
-    throw new RejectedError(`this file is in ${owner}/${font.id} already`)
+    throw new RejectedError(`this file is in ${font.id} already`)
   }
 }
 
@@ -66,7 +68,6 @@ export function isOverDailyLimit(
  * welcome, copies are not.
  */
 export function compareWithRecords(
-  owner: string,
   font: Pick<SubmittedFont, "id" | "license">,
   instruments: readonly SplitInstrument[],
   records: readonly FontRecord[],
@@ -74,9 +75,7 @@ export function compareWithRecords(
 ): FontRecord["related"] {
   const sounds = instruments.map((i) => i.fingerprint.sound)
   const samples = new Set(instruments.flatMap((i) => i.fingerprint.samples))
-  const others = records.filter(
-    (r) => fontName(r) !== fontName({ owner, id: font.id }),
-  )
+  const others = records.filter((r) => r.id !== font.id)
 
   const related = new Map<string, number>()
   for (const other of others) {
@@ -103,8 +102,7 @@ export function compareWithRecords(
         `${shared} of its ${samples.size} samples are also in ${shortName(other)}, which has the license ${other.license} instead of ${font.license}`,
       )
     }
-    const name = fontName(other)
-    related.set(name, Math.max(related.get(name) ?? 0, part))
+    related.set(other.id, Math.max(related.get(other.id) ?? 0, part))
   }
   return [...related]
     .map(([name, part]) => ({

@@ -8,11 +8,11 @@ const fingerprintSchema = z.string().regex(/^[0-9a-f]{32}$/)
 
 /**
  * What the registry keeps about an accepted SoundFont, in
- * records/<owner>/<id>/<package version>.json. The files themselves are only on npm.
+ * records/<id>/<package version>.json. The files themselves are only on npm.
  */
 export const recordSchema = z.strictObject({
   formatVersion: z.literal(1),
-  /** GitHub login at the time, and the account id, which cannot be reused */
+  /** Who submitted it: GitHub login at the time, and account id, which cannot be reused */
   owner: ownerSchema,
   ownerId: z.int().positive(),
   ...fontInfoSchema.shape,
@@ -50,28 +50,22 @@ export const recordSchema = z.strictObject({
 })
 export type FontRecord = z.infer<typeof recordSchema>
 
-export const recordPath = (
-  record: Pick<FontRecord, "owner" | "id" | "packageVersion">,
-) => `records/${fontName(record)}/${record.packageVersion}.json`
+export const recordPath = (record: Pick<FontRecord, "id" | "packageVersion">) =>
+  `records/${record.id}/${record.packageVersion}.json`
 
 export const samplesOf = (record: Pick<FontRecord, "instruments">) =>
   new Set(record.instruments.flatMap((i) => i.samples))
-
-export const fontName = (record: Pick<FontRecord, "owner" | "id">) =>
-  `${record.owner}/${record.id}`
 
 /**
  * Names one file. SoundFonts have no reliable version numbers: files with the
  * same number differ, and a new number can be something else altogether.
  */
-export const sourceName = (
-  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
-) => `${fontName(record)}@sha256:${record.sourceSha256}`
+export const sourceName = (record: Pick<FontRecord, "id" | "sourceSha256">) =>
+  `${record.id}@sha256:${record.sourceSha256}`
 
 /** For people */
-export const shortName = (
-  record: Pick<FontRecord, "owner" | "id" | "sourceSha256">,
-) => `${fontName(record)}@${record.sourceSha256.slice(0, 12)}`
+export const shortName = (record: Pick<FontRecord, "id" | "sourceSha256">) =>
+  `${record.id}@${record.sourceSha256.slice(0, 12)}`
 
 export async function loadRecords(root: string): Promise<FontRecord[]> {
   const dir = join(root, "records")

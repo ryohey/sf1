@@ -9,6 +9,7 @@ import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
 import type { FontInfo } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
+import { loadTransfers } from "../src/names.ts"
 import { loadOfficial, parseOfficial } from "../src/official.ts"
 import {
   createFontIndex,
@@ -49,6 +50,7 @@ const context = (
   pullRequest: 7,
   commit: "a".repeat(40),
   records,
+  transfers: {},
   isReviewed: false,
   now: new Date("2026-01-01T00:00:00Z"),
 })
@@ -76,6 +78,21 @@ const noise = (length: number) => {
     return seed / 2147483647 - 0.5
   })
 }
+
+/** The same SoundFont with one more instrument */
+const fork = () =>
+  edit(source, (bank) => {
+    const other = SoundBankLoader.fromArrayBuffer(
+      BasicSoundBank.getSampleSoundBankFile(),
+    )
+    other.samples[0]?.setAudioData(noise(5000), 44100)
+    for (const item of [...other.samples, ...other.instruments]) {
+      item.name = "Noise"
+    }
+    const preset = bank.clonePreset(other.presets[0] as BasicPreset)
+    preset.name = "Noise"
+    preset.program = 90
+  })
 
 beforeAll(async () => {
   await BasicSoundBank.ready
@@ -109,36 +126,28 @@ describe("copies and forks", () => {
     expect(copy).not.toEqual(source)
     await expect(
       accept({ id: "mine" }, copy, context(bob, [accepted])),
-    ).rejects.toThrow("already in alice/test@")
+    ).rejects.toThrow("already in test@")
   })
 
-  /** The same SoundFont with one more instrument */
-  const fork = () =>
-    edit(source, (bank) => {
-      const other = SoundBankLoader.fromArrayBuffer(
-        BasicSoundBank.getSampleSoundBankFile(),
-      )
-      other.samples[0]?.setAudioData(noise(5000), 44100)
-      for (const item of [...other.samples, ...other.instruments]) {
-        item.name = "Noise"
-      }
-      const preset = bank.clonePreset(other.presets[0] as BasicPreset)
-      preset.name = "Noise"
-      preset.program = 90
-    })
-
   test("a fork is accepted and names the original", async () => {
-    const { record } = await accept({}, fork(), context(bob, [accepted]))
+    const { record } = await accept(
+      { id: "fork" },
+      fork(),
+      context(bob, [accepted]),
+    )
     expect(record.owner).toBe("bob")
-    expect(record.related).toEqual([{ font: "alice/test", sharedSamples: 0.5 }])
+    expect(record.related).toEqual([{ font: "test", sharedSamples: 0.5 }])
   })
 
   test("a fork with another license waits for a person", async () => {
     const ctx = context(bob, [accepted])
-    await expect(accept({ license: "CC0-1.0" }, fork(), ctx)).rejects.toThrow(
-      NeedsReviewError,
-    )
-    await accept({ license: "CC0-1.0" }, fork(), { ...ctx, isReviewed: true })
+    await expect(
+      accept({ id: "fork", license: "CC0-1.0" }, fork(), ctx),
+    ).rejects.toThrow(NeedsReviewError)
+    await accept({ id: "fork", license: "CC0-1.0" }, fork(), {
+      ...ctx,
+      isReviewed: true,
+    })
   })
 
   test("the owner can submit another file under the same name", async () => {
@@ -149,7 +158,35 @@ describe("copies and forks", () => {
 })
 
 describe("ownership", () => {
-  test("nobody can use the name of someone else", async () => {
+  test("a name belongs to whoever is first", async () => {
+    await expect(accept({}, fork(), context(bob, [accepted]))).rejects.toThrow(
+      'the name "test" is taken by alice',
+    )
+  })
+
+  test("maintainers can give a name to someone else", async () => {
+    const transfers = { test: { owner: "bob", ownerId: 2 } }
+    const ctx = { ...context(bob, [accepted]), transfers }
+    const { record } = await accept({}, fork(), ctx)
+    await expect(
+      accept({}, fork(), { ...context(alice, [accepted]), transfers }),
+    ).rejects.toThrow("taken by bob")
+    // The file of the previous holder stays, so songs do not change
+    const index = createFontIndex([accepted, record], [], transfers)
+    expect(index.fonts).toMatchObject([
+      { owner: "bob", files: [{ owner: "alice" }, { owner: "bob" }] },
+    ])
+  })
+
+  test("a name is free again when its files were removed", async () => {
+    const removed = { ...accepted, removed: "Not a SoundFont of that name" }
+    const { record } = await accept({}, fork(), context(bob, [removed]))
+    expect(createFontIndex([removed, record], [], {}).fonts).toMatchObject([
+      { owner: "bob", files: [{ owner: "bob" }] },
+    ])
+  })
+
+  test("nobody can submit for someone else", async () => {
     await expect(
       accept({}, source, { ...context(bob), owner: "alice" }),
     ).rejects.toThrow('the pull request is from "bob"')
@@ -157,8 +194,8 @@ describe("ownership", () => {
 
   test("a login that changed hands does not get the name", async () => {
     await expect(
-      accept({ id: "b" }, source, context({ ...alice, id: 9 }, [accepted])),
-    ).rejects.toThrow("belongs to another account")
+      accept({}, fork(), context({ ...alice, id: 9 }, [accepted])),
+    ).rejects.toThrow("is taken")
   })
 
   test("the daily limit counts the last 24 hours", () => {
@@ -279,11 +316,10 @@ test("the files do not depend on what the submitter says", async () => {
 })
 
 describe("index", () => {
-  test("official names point to accepted files only", () => {
+  test("only accepted files can be official", () => {
     const name = sourceName(accepted)
-    const official = parseOfficial(JSON.stringify({ test: name }), [accepted])
-    expect(createFontIndex([accepted], official)).toMatchObject({
-      official: { test: name },
+    const official = parseOfficial(JSON.stringify([name]), [accepted])
+    expect(createFontIndex([accepted], official, {})).toMatchObject({
       fonts: [
         {
           owner: "alice",
@@ -291,16 +327,17 @@ describe("index", () => {
           files: [
             {
               sourceSha256: accepted.sourceSha256,
+              isOfficial: true,
               packageVersion: "1.7.0",
             },
           ],
         },
       ],
     })
-    for (const other of ["alice/test", name.replace("alice", "eve")]) {
-      expect(() =>
-        parseOfficial(JSON.stringify({ x: other }), [accepted]),
-      ).toThrow("not in the registry")
+    for (const other of ["test", name.replace("test", "other")]) {
+      expect(() => parseOfficial(JSON.stringify([other]), [accepted])).toThrow(
+        "not in the registry",
+      )
     }
   })
 
@@ -319,7 +356,7 @@ describe("index", () => {
 
   test("the addresses in registry.json lead to the files", () => {
     const files = createIndexPackage(
-      createFontIndex([accepted], {}),
+      createFontIndex([accepted], [], {}),
       createHashIndex([accepted]),
       "1.0.0",
     )
@@ -337,9 +374,9 @@ describe("index", () => {
 
   test("removed versions are not listed, but still known", async () => {
     const removed = { ...accepted, removed: "Copyright" }
-    expect(createFontIndex([removed], {}).fonts).toEqual([])
+    expect(createFontIndex([removed], [], {}).fonts).toEqual([])
     await expect(accept({}, source, context(bob, [removed]))).rejects.toThrow(
-      "already in",
+      "already",
     )
   })
 })
@@ -386,7 +423,8 @@ test("a removed instrument keeps its name and leads to similar ones", () => {
   const entry = createHashIndex([removed, pack]).get(wanted.sha256.slice(0, 2))
   expect(entry?.[wanted.sha256]).toEqual({
     name: wanted.name,
-    font: "alice/test",
+    font: "test",
+    owner: "alice",
     substitutes: [
       { sha256: "3".repeat(64), sharedSamples: 1, isSameSound: true },
       { sha256: "2".repeat(64), sharedSamples: 0.75, isSameSound: false },
@@ -396,6 +434,7 @@ test("a removed instrument keeps its name and leads to similar ones", () => {
 
 test("official.json and the records in the repository are valid", async () => {
   await loadOfficial(".", await loadRecords("."))
+  await loadTransfers(".")
 })
 
 test("an archive has to match the record", async () => {

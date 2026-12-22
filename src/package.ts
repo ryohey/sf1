@@ -2,8 +2,9 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises"
 import { dirname, join, resolve } from "node:path"
 import { limits, type SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
-import type { OfficialFonts } from "./official.ts"
-import { type FontRecord, fontName, sourceName } from "./records.ts"
+import { holderOf, type NameTransfers } from "./names.ts"
+import type { OfficialFiles } from "./official.ts"
+import { type FontRecord, sourceName } from "./records.ts"
 import { type SplitInstrument, splitterVersion } from "./split.ts"
 
 const packageScope = "@sf1"
@@ -99,7 +100,7 @@ export async function createFontPackage(
       "package.json",
       toJson({
         ...packageJson(fontPackageName, packageVersion),
-        description: `Instruments of the SoundFont ${fontName(manifest)}`,
+        description: `Instruments of the SoundFont ${manifest.id}`,
         license: manifest.license,
         types: "./index.d.ts",
         // Finds the package again if a run stops after publishing
@@ -142,11 +143,11 @@ const describeFile = (
 
 export interface FontIndex {
   formatVersion: 1
-  /** Short names of the SoundFonts that maintainers chose */
-  official: OfficialFonts
   fonts: {
-    owner: string
+    /** The name in the registry */
     id: string
+    /** Who can submit files under this name */
+    owner: string
     name: string
     description: string
     author: string
@@ -154,6 +155,10 @@ export interface FontIndex {
     /** The files that were submitted under this name, oldest first */
     files: {
       sourceSha256: string
+      /** Maintainers found it to be what the name says */
+      isOfficial: boolean
+      /** Who submitted it */
+      owner: string
       splitterVersion: number
       edition?: string | undefined
       acceptedAt: string
@@ -166,26 +171,28 @@ export interface FontIndex {
 /** Records have to be in the order in which they were accepted, as loaded. */
 export function createFontIndex(
   records: readonly FontRecord[],
-  official: OfficialFonts,
+  official: OfficialFiles,
+  transfers: NameTransfers,
 ): FontIndex {
   const fonts = Map.groupBy(
     records.filter((r) => r.removed === undefined),
-    fontName,
+    (r) => r.id,
   )
   return {
     formatVersion: 1,
-    official,
     fonts: [...fonts.values()].map((files) => {
       const latest = files.at(-1) as FontRecord
       return {
-        owner: latest.owner,
         id: latest.id,
+        owner: holderOf(latest.id, records, transfers)?.owner ?? latest.owner,
         name: latest.name,
         description: latest.description,
         author: latest.author,
         license: latest.license,
         files: files.map((r) => ({
           sourceSha256: r.sourceSha256,
+          isOfficial: official.includes(sourceName(r)),
+          owner: r.owner,
           splitterVersion: r.splitterVersion,
           edition: r.edition,
           acceptedAt: r.acceptedAt,
@@ -199,8 +206,9 @@ export function createFontIndex(
 /** What the registry knows about the file with a hash */
 export interface HashIndexEntry {
   name: string
-  /** `<owner>/<id>` */
+  /** Name of the SoundFont, and who submitted this file */
   font: string
+  owner: string
   /** Path below the addresses in registry.json. Missing if it was removed. */
   file?: string
   /** Instruments to offer instead of a removed one, most similar first */
@@ -241,7 +249,8 @@ export function createHashIndex(records: readonly FontRecord[]) {
       >
       part[sha256] = {
         name,
-        font: fontName(record),
+        font: record.id,
+        owner: record.owner,
         ...(record.removed === undefined
           ? {
               file: `${record.package}@${record.packageVersion}/${instrumentPath(id, format)}`,
@@ -475,9 +484,11 @@ export const escapeMarkdown = (text: string) =>
 function createReadme(manifest: FontManifest, packageVersion: string) {
   const example = manifest.instruments[0]
   const url = `https://cdn.jsdelivr.net/npm/${fontPackageName}@${packageVersion}`
-  return `# ${fontName(manifest)}
+  return `# ${manifest.id}
 
 ${escapeMarkdown(manifest.name)} by ${escapeMarkdown(manifest.author)}: ${escapeMarkdown(manifest.description)}
+
+Submitted by the GitHub user \`${manifest.owner}\`.
 
 This version of the package holds one SoundFont of the [sf1](https://github.com/ryohey/sf1)
 registry, split into ${manifest.instruments.length} instruments. Other versions hold other SoundFonts.

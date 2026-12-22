@@ -3,11 +3,10 @@
     "valid": [
       {
         "name": "registry",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
           "registry": {
-            "owner": "ryohey",
             "font": "a320u",
             "instrument": "acoustic-piano"
           }
@@ -31,11 +30,10 @@
       },
       {
         "name": "registry with a title",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Piano%201",
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Piano%201",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
           "registry": {
-            "owner": "ryohey",
             "font": "a320u",
             "instrument": "acoustic-piano"
           },
@@ -52,11 +50,10 @@
       },
       {
         "name": "unknown parameters are ignored",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?x-later=1&title=A",
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?x-later=1&title=A",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
           "registry": {
-            "owner": "ryohey",
             "font": "a320u",
             "instrument": "acoustic-piano"
           },
@@ -90,11 +87,10 @@
       },
       {
         "name": "another registry",
-        "text": "sf1:alice/pack/harp@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?from=Example%20Sounds",
+        "text": "sf1:pack/harp@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?from=Example%20Sounds",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
           "registry": {
-            "owner": "alice",
             "font": "pack",
             "instrument": "harp"
           },
@@ -109,7 +105,7 @@
       },
       {
         "name": "no hash",
-        "text": "sf1:ryohey/a320u/acoustic-piano"
+        "text": "sf1:a320u/acoustic-piano"
       },
       {
         "name": "no hash function",
@@ -145,27 +141,23 @@
       },
       {
         "name": "space in front",
-        "text": " sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": " sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "space at the end",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 "
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 "
       },
       {
         "name": "line break at the end",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93\n"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93\n"
       },
       {
         "name": "version number",
-        "text": "sf1:ryohey/a320u@1.0.0/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:a320u@1.0.0/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
-        "name": "official name",
+        "name": "SoundFont only",
         "text": "sf1:a320u@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
-      },
-      {
-        "name": "no instrument",
-        "text": "sf1:ryohey/a320u@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "address",
@@ -177,47 +169,43 @@
       },
       {
         "name": "parent directory",
-        "text": "sf1:ryohey/a320u/..@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:a320u/..@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "encoded slash",
-        "text": "sf1:ryohey/a320u/a%2Fb@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:a320u/a%2Fb@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "upper-case name",
-        "text": "sf1:Ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:A320U/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "Cyrillic letter",
-        "text": "sf1:ryohey/а320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
-      },
-      {
-        "name": "long owner",
-        "text": "sf1:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa/b/c@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:а320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "long font",
-        "text": "sf1:a/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/c@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb/c@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "fragment",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93#x"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93#x"
       },
       {
         "name": "question mark only",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?"
       },
       {
         "name": "empty parameter",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=a&"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=a&"
       },
       {
         "name": "parameter without a value",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title="
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title="
       },
       {
         "name": "two titles",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=a&title=b"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=a&title=b"
       },
       {
         "name": "plus sign in the title",
@@ -238,6 +226,10 @@
       {
         "name": "too long",
         "text": "sf1:@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "name": "user in front",
+        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       }
     ]
   },
@@ -245,39 +237,39 @@
     "valid": [
       {
         "name": "first channel",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=1",
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=1",
         "channel": 1
       },
       {
         "name": "last channel",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=16",
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=16",
         "channel": 16
       }
     ],
     "invalid": [
       {
         "name": "no channel",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93"
       },
       {
         "name": "channel 0",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=0"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=0"
       },
       {
         "name": "channel 17",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=17"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=17"
       },
       {
         "name": "leading zero",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=01"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=01"
       },
       {
         "name": "two spaces",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93  channel=1"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93  channel=1"
       },
       {
         "name": "text behind",
-        "text": "sf1:ryohey/a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=1 x"
+        "text": "sf1:a320u/acoustic-piano@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93 channel=1 x"
       },
       {
         "name": "lyrics",

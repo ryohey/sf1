@@ -1,5 +1,6 @@
 import type { SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
+import type { NameTransfers } from "./names.ts"
 import {
   createFontPackage,
   createManifest,
@@ -26,6 +27,7 @@ export interface SubmissionContext {
   pullRequest: number
   commit: string
   records: readonly FontRecord[]
+  transfers: NameTransfers
   /** A maintainer looked at this commit */
   isReviewed: boolean
   now: Date
@@ -52,11 +54,10 @@ export async function acceptSubmission(
 ): Promise<AcceptedSubmission> {
   const { owner, submitter, records } = context
   const { font, source } = await rejectOnError(() => readSubmission(files))
-  checkOwnership(owner, font, submitter, records)
+  checkOwnership(owner, font, submitter, records, context.transfers)
 
   const instruments = await rejectOnError(() => splitSoundFont(source))
   const related = compareWithRecords(
-    owner,
     font,
     instruments,
     records,

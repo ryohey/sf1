@@ -22,7 +22,7 @@ const github = createGitHub(
   requireEnv("GITHUB_TOKEN"),
 )
 const records = await loadRecords(".")
-const references = new Set(Object.values(await loadOfficial(".", records)))
+const references = new Set(await loadOfficial(".", records))
 for (const record of records) {
   if (references.has(sourceName(record))) {
     await archive(record)

@@ -7,7 +7,6 @@ export interface InstrumentReference {
   sha256: string
   /** What a registry calls it. For people who look for it. */
   registry?: {
-    owner: string
     font: string
     instrument: string
   }
@@ -27,7 +26,7 @@ const nameKeys = ["title", "font", "from"] as const
 
 const slug = "[a-z0-9]+(?:-[a-z0-9]+)*"
 const pattern = new RegExp(
-  `^sf1:(?:(${slug})/(${slug})/(${slug}))?@sha256:([0-9a-f]{64})(?:\\?(.+))?$`,
+  `^sf1:(?:(${slug})/(${slug}))?@sha256:([0-9a-f]{64})(?:\\?(.+))?$`,
 )
 const parameterPattern =
   /^([a-z][a-z0-9-]*)=((?:[A-Za-z0-9._~-]|%[0-9A-F]{2})+)$/
@@ -42,17 +41,17 @@ export function parseReference(text: string): InstrumentReference | null {
   if (match === null) {
     return null
   }
-  const [, owner, font, instrument, sha256, query] = match
+  const [, font, instrument, sha256, query] = match
   const parameters = parseParameters(query)
   if (parameters === null || sha256 === undefined) {
     return null
   }
   const reference: InstrumentReference = { sha256 }
-  if (owner !== undefined && font !== undefined && instrument !== undefined) {
-    if (owner.length > 39 || font.length > 50) {
+  if (font !== undefined && instrument !== undefined) {
+    if (font.length > 50) {
       return null
     }
-    reference.registry = { owner, font, instrument }
+    reference.registry = { font, instrument }
   }
 
   // Never a reason to refuse: what is printable depends on the Unicode version
@@ -79,9 +78,7 @@ export function formatReference(reference: InstrumentReference): string {
     throw new Error("A reference without a registry name needs a title")
   }
   const path =
-    registry === undefined
-      ? ""
-      : `${registry.owner}/${registry.font}/${registry.instrument}`
+    registry === undefined ? "" : `${registry.font}/${registry.instrument}`
   const query = names.length === 0 ? "" : `?${names.join("&")}`
   const text = `sf1:${path}@sha256:${sha256}${query}`
   if (parseReference(text) === null) {

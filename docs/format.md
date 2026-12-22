@@ -4,7 +4,7 @@
 
 ## manifest.json
 
-The SoundFont (owner, name, author, license, `sourceSha256` of the original file) and its
+The SoundFont (`id`: its name in the registry, `owner`: who submitted it, name, author, license, `sourceSha256` of the original file) and its
 `instruments`:
 
 | Field | Meaning |
@@ -63,9 +63,10 @@ Modulators are only in the SoundFont.
 This is a [registry](registries.md) that programs can read.
 
 - `registry.json`: its name, and the addresses to put in front of `file`.
-- `index.json`: the SoundFonts, with the files submitted under each name, and the official names.
-- `hashes/<first two digits>.json`: what is known about a file, by its `sha256`: `name`, `font`, and
-  `file`, which here is `<package>@<version>/<path>`. Files that were removed have `substitutes` instead: up to
+- `index.json`: the SoundFonts, with the files submitted under each name, by whom, and which are
+  official.
+- `hashes/<first two digits>.json`: what is known about a file, by its `sha256`: `name`, `font`, `owner`,
+  and `file`, which here is `<package>@<version>/<path>`. Files that were removed have `substitutes` instead: up to
   five others with the same sound or at least half of its samples.
 
 ## Why the audio is a separate file
