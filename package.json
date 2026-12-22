@@ -1,0 +1,31 @@
+{
+  "name": "sf1",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Public registry of SoundFont instruments, served from npm through a CDN",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "sf1": "node src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "dependencies": {
+    "spessasynth_core": "4.4.16",
+    "wasm-media-encoders": "0.7.0",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.4",
+    "@types/node": "22.20.8",
+    "typescript": "6.0.3",
+    "vitest": "4.1.5"
+  }
+}
