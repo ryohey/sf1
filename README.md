@@ -30,6 +30,9 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
 - **`piano`** is an official short name. Maintainers choose them in `official.json`. Resolve
   it before storing it in a song, because it can point to another version later.
 
+Songs store both of the first two in [one line of text](docs/reference.md):
+`sf1:alice/piano@1.0.0/grand?sha256=…`
+
 ## Packages
 
 | Package | Content |

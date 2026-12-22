@@ -9,6 +9,7 @@ import {
   writePackage,
 } from "./package.ts"
 import { loadRecords, referenceOf } from "./records.ts"
+import { formatReference } from "./reference.ts"
 import { splitSoundFont } from "./split.ts"
 import { createSubmission, readSubmission } from "./submission.ts"
 import { getAccount, submit } from "./submit.ts"
@@ -120,8 +121,8 @@ async function splitLocally(path: string, out: string) {
     await mkdir(out, { recursive: true })
     await writeFile(join(out, basename(file)), data)
   }
-  for (const { file, sha256 } of entries) {
-    console.log(`${sha256}  ${basename(file)}`)
+  for (const { name, sha256 } of entries) {
+    console.log(formatReference({ sha256, title: name }))
   }
 }
 
