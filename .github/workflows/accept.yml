@@ -24,7 +24,7 @@ concurrency:
 
 jobs:
   verify:
-    if: github.repository == 'sf1-registry/sf1' && github.ref == 'refs/heads/main' && !inputs.publish_index
+    if: github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && !inputs.publish_index
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -126,7 +126,7 @@ jobs:
   build-index:
     needs: record
     # Even if the comment failed after the record was saved
-    if: ${{ !cancelled() && github.repository == 'sf1-registry/sf1' && github.ref == 'refs/heads/main' && (inputs.publish_index || needs.record.outputs.recorded == 'true') }}
+    if: ${{ !cancelled() && github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && (inputs.publish_index || needs.record.outputs.recorded == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:

@@ -1,7 +1,7 @@
 # Registries
 
 A song that names an instrument must outlive this registry. So `sf1:` does not mean
-"at github.com/sf1-registry/sf1": a registry is a directory of files that anybody can publish, and
+"at github.com/sf1-registry/soundfonts": a registry is a directory of files that anybody can publish, and
 programs have a list of them that the user can change.
 
 ## What a registry is

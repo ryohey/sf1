@@ -330,7 +330,7 @@ export function createIndexPackage(
     ["index.js", `export default ${JSON.stringify(index)}\n`],
     [
       "README.md",
-      `# ${indexPackageName}\n\nThe SoundFonts in the [sf1](https://github.com/sf1-registry/sf1) registry, as \`index.json\`. \`hashes/\` finds an instrument by the sha256 of its file.\n`,
+      `# ${indexPackageName}\n\nThe SoundFonts in the [sf1](https://github.com/sf1-registry/soundfonts) registry, as \`index.json\`. \`hashes/\` finds an instrument by the sha256 of its file.\n`,
     ],
   ])
 }
@@ -349,7 +349,7 @@ export const createPlaceholderPackage = (): Map<string, string> =>
     ["index.js", "export const instruments = {}\n"],
     [
       "README.md",
-      `# ${fontPackageName}\n\nEvery version from 1.0.0 on holds one SoundFont of the [sf1](https://github.com/sf1-registry/sf1) registry.\n`,
+      `# ${fontPackageName}\n\nEvery version from 1.0.0 on holds one SoundFont of the [sf1](https://github.com/sf1-registry/soundfonts) registry.\n`,
     ],
   ])
 
@@ -370,7 +370,7 @@ const packageJson = (name: string, version: string) => ({
   keywords: ["soundfont", "sf2", "sf3", "midi", "instrument"],
   repository: {
     type: "git",
-    url: "git+https://github.com/sf1-registry/sf1.git",
+    url: "git+https://github.com/sf1-registry/soundfonts.git",
   },
   type: "module",
   main: "./index.js",
@@ -493,7 +493,7 @@ ${escapeMarkdown(manifest.name)} by ${escapeMarkdown(manifest.author)}: ${escape
 
 Submitted by the GitHub user \`${manifest.owner}\`.
 
-This version of the package holds one SoundFont of the [sf1](https://github.com/sf1-registry/sf1)
+This version of the package holds one SoundFont of the [sf1](https://github.com/sf1-registry/soundfonts)
 registry, split into ${manifest.instruments.length} instruments. Other versions hold other SoundFonts.
 
 \`\`\`js
@@ -508,7 +508,7 @@ const { offset, length, format } = samples[zones[0].sample]
 const audio = file.slice(offset, offset + length)
 \`\`\`
 
-The format is described in the [documentation](https://github.com/sf1-registry/sf1/blob/main/docs/format.md).
+The format is described in the [documentation](https://github.com/sf1-registry/soundfonts/blob/main/docs/format.md).
 
 ## License
 
