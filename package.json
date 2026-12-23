@@ -19,7 +19,6 @@
   "dependencies": {
     "spessasynth_core": "4.4.16",
     "wasm-media-encoders": "0.7.0",
-    "yaml": "2.9.1",
     "zod": "4.6.7"
   },
   "devDependencies": {

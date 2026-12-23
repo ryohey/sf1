@@ -1,18 +1,21 @@
 import {
   type BasicPreset,
+  type BasicSample,
   type BasicSoundBank,
   type BasicZone,
   GeneratorLimits,
   type GeneratorType,
   GeneratorTypes,
 } from "spessasynth_core"
-import { locateSamples, type SampleLocation } from "./sf3-samples.ts"
+import { limits } from "./font.ts"
+import { hashRawData } from "./hash.ts"
+import { locateSamples, type SampleLocation } from "./sample-locations.ts"
 
 type Range = [low: number, high: number]
 
 /**
- * What an instrument consists of, so that JavaScript can use the SF3 file next
- * to it without a SoundFont parser.
+ * What an instrument consists of, so that JavaScript can use the SoundFont
+ * next to it without a SoundFont parser.
  */
 export interface InstrumentMetadata {
   zones: ZoneMetadata[]
@@ -77,23 +80,26 @@ const namedGenerators = Object.entries(GeneratorTypes).filter(
     !structuralGenerators.has(type),
 )
 
-/** Describes the only preset of `bank`, which was written as `data`. */
+/** Describes the only preset of `bank`, which was read from `data`. */
 export function describeInstrument(
   bank: BasicSoundBank,
   preset: BasicPreset,
   data: Uint8Array,
+  lengths: ReadonlyMap<string, number>,
 ): InstrumentMetadata {
-  // Reading the written file back gives the order the samples have in it
   const locations = locateSamples(data)
   if (locations.length !== bank.samples.length) {
-    throw new Error(`${preset.name}: the SF3 file has other samples`)
+    throw new Error(`${preset.name}: the file has other samples`)
   }
   return {
-    zones: describeZones(bank, preset),
+    zones: describeZones(preset).map(({ sample, ...zone }) => ({
+      ...zone,
+      sample: bank.samples.indexOf(sample),
+    })),
     samples: bank.samples.map((sample, i) => ({
       ...(locations[i] as SampleLocation),
       sampleRate: sample.sampleRate,
-      frames: sample.sampleLength,
+      frames: lengths.get(hashRawData(sample)) ?? sample.sampleLength,
       loopStart: sample.loopStart,
       loopEnd: sample.loopEnd,
       pitchCorrection: sample.pitchCorrection,
@@ -101,8 +107,16 @@ export function describeInstrument(
   }
 }
 
-function describeZones(bank: BasicSoundBank, preset: BasicPreset) {
-  const zones: ZoneMetadata[] = []
+/** Combines the preset and instrument zones that can sound together. */
+export function describeZones(preset: BasicPreset) {
+  const zoneCount = preset.zones.reduce(
+    (sum, zone) => sum + zone.instrument.zones.length,
+    0,
+  )
+  if (zoneCount > limits.zones) {
+    throw new Error(`${zoneCount} zones are more than ${limits.zones}`)
+  }
+  const zones: (Omit<ZoneMetadata, "sample"> & { sample: BasicSample })[] = []
   for (const presetZone of preset.zones) {
     const { instrument } = presetZone
     for (const zone of instrument.zones) {
@@ -141,7 +155,7 @@ function describeZones(bank: BasicSoundBank, preset: BasicPreset) {
       zones.push({
         keyRange,
         velocityRange,
-        sample: bank.samples.indexOf(zone.sample),
+        sample: zone.sample,
         rootKey: rootKey >= 0 ? rootKey : zone.sample.originalKey,
         loop: loopOf(instrumentValue(GeneratorTypes.sampleModes, 0)),
         generators,

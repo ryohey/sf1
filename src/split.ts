@@ -1,18 +1,26 @@
 import {
   AudioFiles,
+  type BasicPreset,
   type BasicSample,
   BasicSoundBank,
   SoundBankLoader,
 } from "spessasynth_core"
 import { createOggEncoder } from "wasm-media-encoders"
-import { describeInstrument, type InstrumentMetadata } from "./metadata.ts"
+import {
+  fingerprintPreset,
+  hashSamples,
+  type InstrumentFingerprint,
+} from "./fingerprint.ts"
+import { limits, toPrintable } from "./font.ts"
+import { hashRawData } from "./hash.ts"
+import {
+  type Credits,
+  type InstrumentFile,
+  readInstrumentFile,
+  type SoundFontFormat,
+  writeInstrumentFile,
+} from "./instrument-file.ts"
 import { assignSlugs } from "./slug.ts"
-
-/**
- * Part of what identifies a build. Raise it when the output for the same
- * SoundFont changes: the splitting, the encoder or its quality.
- */
-export const splitterVersion = 1
 
 /** Tried in this order, until the sample keeps its level */
 const vorbisQualities = [4, 7, 10]
@@ -29,33 +37,56 @@ const maxLevelChange = 0.3 // dB
  */
 const paddingFrames = 256
 
-export interface SplitInstrument {
+export interface SplitInstrument extends InstrumentFile {
   id: string
-  name: string
   /** Where the preset was in the original SoundFont */
   bank: number
   program: number
-  isDrum: boolean
+  format: SoundFontFormat
   /** A SoundFont with this preset only, at bank 0 program 0 */
   data: Uint8Array
-  metadata: InstrumentMetadata
+  fingerprint: InstrumentFingerprint
 }
 
 /**
- * Splits a SoundFont into one SF3 file per preset.
- * The same input always gives the same bytes.
+ * Songs name instruments by the hash of the file, so everybody who splits the
+ * same SoundFont has to get the same bytes. A change of the splitting, the
+ * encoder or its quality breaks that and raises this version.
  */
+export const splitterVersion = 1
+
+/** Splits a SoundFont into one file per preset. Depends on nothing else. */
 export async function splitSoundFont(
   source: Uint8Array,
 ): Promise<SplitInstrument[]> {
   await BasicSoundBank.ready
-  const bank = SoundBankLoader.fromArrayBuffer(
-    source.slice().buffer as ArrayBuffer,
-  )
-  await compressSamples(bank.samples)
+  const load = () =>
+    SoundBankLoader.fromArrayBuffer(source.slice().buffer as ArrayBuffer)
+  if (!isSoundFont(source)) {
+    throw new Error("not a SoundFont 2 file")
+  }
+  const original = load()
+  if (original.presets.length > limits.instruments) {
+    throw new Error(
+      `${original.presets.length} presets are more than ${limits.instruments}`,
+    )
+  }
+  if (original.presets.length === 0) {
+    throw new Error("there are no presets")
+  }
+  for (const sample of original.samples) {
+    if (sample.sampleLength > limits.sampleFrames) {
+      throw new Error(`the sample "${toPrintable(sample.name)}" is too long`)
+    }
+  }
+  const sampleHashes = hashSamples(original.samples)
+  const compressed = load()
+  const lengths = await compressSamples(compressed.samples)
+  const { engineer, copyright } = original.soundBankInfo
+  const credits: Credits = { engineer, copyright }
 
   const ids = assignSlugs(
-    bank.presets.map((p) => ({
+    original.presets.map((p) => ({
       name: p.name,
       bank: p.bankMSB,
       program: p.program,
@@ -63,64 +94,73 @@ export async function splitSoundFont(
     })),
   )
 
-  return bank.presets.map((preset, i) => {
-    const single = new BasicSoundBank("sf2")
-    single.soundBankInfo = {
-      ...bank.soundBankInfo,
-      name: preset.name,
-      // spessasynth reads a date it can't parse as today, which would change
-      // the bytes on every build
-      creationDate: new Date(0),
+  return original.presets.map((preset, i) => {
+    const sf2 = writeInstrumentFile(preset, "sf2", credits)
+    const sf3 = writeInstrumentFile(
+      compressed.presets[i] as BasicPreset,
+      "sf3",
+      credits,
+    )
+    const format =
+      sf3 !== null && (sf2 === null || sf3.length < sf2.length) ? "sf3" : "sf2"
+    const data = format === "sf3" ? sf3 : sf2
+    if (data === null) {
+      throw new Error(
+        `"${toPrintable(preset.name)}" has no samples that can be used`,
+      )
     }
-    const copy = single.clonePreset(preset)
-    copy.program = 0
-    copy.bankMSB = 0
-    copy.bankLSB = 0
-    const data = new Uint8Array(single.writeSF3())
-    return {
-      id: ids[i] as string,
-      name: preset.name,
-      bank: preset.bankMSB,
-      program: preset.program,
-      isDrum: preset.isDrum,
-      data,
-      metadata: describeInstrument(single, copy, data),
+    try {
+      return {
+        id: ids[i] as string,
+        bank: preset.bankMSB,
+        program: preset.program,
+        format,
+        data,
+        fingerprint: fingerprintPreset(preset, sampleHashes),
+        ...readInstrumentFile(data, format, lengths),
+      }
+    } catch (e) {
+      throw new Error(`"${toPrintable(preset.name)}": ${(e as Error).message}`)
     }
   })
 }
 
+/** The loader also reads other formats, which the registry does not take. */
+const isSoundFont = (data: Uint8Array) =>
+  Buffer.from(data.subarray(0, 4)).equals(Buffer.from("RIFF")) &&
+  Buffer.from(data.subarray(8, 12)).equals(Buffer.from("sfbk"))
+
 /**
- * Compresses the samples that get smaller by it. Ogg headers take about 4 KB,
- * so short samples stay PCM. SF3 marks the compression per sample.
+ * Compresses every sample that keeps its level. The others stay PCM. Returns
+ * the lengths without padding, by the hash of the compressed data.
  */
 async function compressSamples(samples: readonly BasicSample[]) {
   const encoder = await createOggEncoder()
+  const lengths = new Map<string, number>()
   for (const sample of samples) {
-    if (AudioFiles.isCompressed(sample.getRawData())) {
-      continue
-    }
+    const raw = sample.getRawData()
     const length = sample.sampleLength
-    if (length === 0) {
+    if (AudioFiles.isCompressed(raw) || length === 0) {
       continue
     }
     const pcm = sample.getAudioData()
-    const raw = sample.getRawData()
     const padded = new Float32Array(length + paddingFrames)
     padded.set(pcm)
-    const isCompressed = vorbisQualities.some((quality) => {
+    const keepsLevel = vorbisQualities.some((quality) => {
       const ogg = encodeOgg(encoder, padded, sample.sampleRate, quality)
-      if (ogg === null || ogg.length >= length * 2) {
+      if (ogg === null) {
         return false
       }
       sample.setRawData(ogg, length)
       return Math.abs(levelChange(pcm, sample.getAudioData())) <= maxLevelChange
     })
-    if (!isCompressed && raw instanceof Int16Array) {
-      sample.setRawData(raw)
-    } else if (!isCompressed) {
+    if (keepsLevel) {
+      lengths.set(hashRawData(sample), length)
+    } else {
       sample.setAudioData(pcm, sample.sampleRate)
     }
   }
+  return lengths
 }
 
 function levelChange(before: Float32Array, after: Float32Array) {
