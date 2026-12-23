@@ -20,6 +20,7 @@ The registry never downloads anything from an address in a submission.
 | `publish` | publish to npm | Publishes the finished package. Never sees the submission. |
 | `record` | write to the repository | Commits `records/<id>/<package version>.json`, comments, closes the pull request |
 | `build-index`, `publish-index` | read; publish to npm | Publishes `@sf1/index` |
+| `delivery` | read | Finds every new instrument by its hash and downloads it from each mirror |
 
 Pull requests that change anything outside `submissions/` are left to people. Submissions are
 closed and not merged, so SoundFonts do not fill the history of the repository.

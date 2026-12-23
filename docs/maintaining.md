@@ -57,12 +57,17 @@ node src/ci/main-index.ts dist/index 0.0.1
 npm publish ./dist/index
 node src/ci/main-placeholder.ts dist/soundfonts
 npm publish ./dist/soundfonts
-npm trust github @sf1/index --repo ryohey/sf1 --file accept.yml --allow-publish
-npm trust github @sf1/soundfonts --repo ryohey/sf1 --file accept.yml --allow-publish
+npm trust github @sf1/index --repo sf1-registry/sf1 --file accept.yml --allow-publish
+npm trust github @sf1/soundfonts --repo sf1-registry/sf1 --file accept.yml --allow-publish
 ```
 
 npm drops a trusted publisher that is not used within two days, so submit the first SoundFont
 right after.
+
+## Checking the mirrors
+
+`accept.yml` downloads every new instrument from each mirror and compares it with its record. To
+do the same for everything that is published, run `gh workflow run delivery.yml`.
 
 ## Changing how SoundFonts are split
 

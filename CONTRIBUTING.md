@@ -4,7 +4,7 @@ You need [git](https://git-scm.com), [Node.js](https://nodejs.org) 22.18 or late
 the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`.
 
 ```sh
-git clone https://github.com/ryohey/sf1 && cd sf1 && pnpm install
+git clone https://github.com/sf1-registry/sf1 && cd sf1 && pnpm install
 pnpm sf1 submit my.sf2 --id my-soundfont --name "My SoundFont" \
   --description "What it contains, in one sentence" --author "Who made it" \
   --license CC-BY-4.0 --copyright "Copyright 2026 Who made it"
