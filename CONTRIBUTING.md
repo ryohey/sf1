@@ -16,7 +16,7 @@ your fork. `check` instead of `submit` only does the first two.
 The description is what the SoundFont says about itself. If that is missing or unreadable, write
 one with `--description`: only what the SoundFont is, not which programs use it.
 
-A program looks at the pull request within about 15 minutes. If it accepts the SoundFont, it
+A program looks at the pull request within a few minutes. If it accepts the SoundFont, it
 publishes it as `my-soundfont` and closes the pull request. Otherwise a comment
 says why.
 

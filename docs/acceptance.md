@@ -12,7 +12,8 @@ The registry never downloads anything from an address in a submission.
 
 ## Steps
 
-`accept.yml` runs every 15 minutes on `main`. One run handles one pull request.
+`submitted.yml` starts `accept.yml` for every submission. One run handles one pull request and starts
+the next one. A schedule finds what was missed, but GitHub delays or drops scheduled runs.
 
 | Job | Permission | What it does |
 | --- | --- | --- |
