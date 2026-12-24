@@ -12,13 +12,13 @@ import { describeSoundFont } from "../src/describe.ts"
 import type { FontInfo } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
 import { loadTransfers } from "../src/names.ts"
-import { loadOfficial, parseOfficial } from "../src/official.ts"
 import {
   createFontIndex,
   createHashIndex,
   createIndexPackage,
   escapeMarkdown,
 } from "../src/package.ts"
+import { loadRecommended, parseRecommended } from "../src/recommended.ts"
 import {
   type FontRecord,
   loadRecords,
@@ -318,10 +318,10 @@ test("the files do not depend on what the submitter says", async () => {
 })
 
 describe("index", () => {
-  test("only accepted files can be official", () => {
+  test("only accepted files can be recommended", () => {
     const name = sourceName(accepted)
-    const official = parseOfficial(JSON.stringify([name]), [accepted])
-    expect(createFontIndex([accepted], official, {})).toMatchObject({
+    const recommended = parseRecommended(JSON.stringify([name]), [accepted])
+    expect(createFontIndex([accepted], recommended, {})).toMatchObject({
       fonts: [
         {
           owner: "alice",
@@ -329,7 +329,7 @@ describe("index", () => {
           files: [
             {
               sourceSha256: accepted.sourceSha256,
-              isOfficial: true,
+              isRecommended: true,
               packageVersion: "1.7.0",
             },
           ],
@@ -337,9 +337,9 @@ describe("index", () => {
       ],
     })
     for (const other of ["test", name.replace("test", "other")]) {
-      expect(() => parseOfficial(JSON.stringify([other]), [accepted])).toThrow(
-        "not in the registry",
-      )
+      expect(() =>
+        parseRecommended(JSON.stringify([other]), [accepted]),
+      ).toThrow("not in the registry")
     }
   })
 
@@ -518,8 +518,8 @@ test("a removed instrument keeps its name and leads to similar ones", () => {
   })
 })
 
-test("official.json and the records in the repository are valid", async () => {
-  await loadOfficial(".", await loadRecords("."))
+test("recommended.json and the records in the repository are valid", async () => {
+  await loadRecommended(".", await loadRecords("."))
   await loadTransfers(".")
 })
 

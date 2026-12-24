@@ -8,7 +8,7 @@ publishes them as npm packages. CDNs that mirror npm, such as jsDelivr and unpkg
 files, so sf1 runs no server of its own.
 
 The main goal is that a song made with a well-known SoundFont still finds the same sounds years
-later: published files never change, their hash is part of the song, and official SoundFonts have
+later: published files never change, their hash is part of the song, and recommended SoundFonts have
 a second copy outside npm.
 
 ```js
@@ -27,7 +27,8 @@ const soundFont = await (await fetch(url)).arrayBuffer() // a complete SoundFont
   sound the same but have other names or credits.
 - **`piano/grand`** is what the registry calls it: SoundFont, instrument. Names go to
   [whoever is first](docs/names.md).
-- **Official** files are the ones that maintainers found to be what their name says.
+- **Recommended** files are the ones that maintainers of this registry found to be what their name
+  says. The authors of the SoundFonts have no part in that.
 
 Songs store the hash and the name in [one line of text](docs/reference.md):
 `sf1:piano/grand@sha256:…`. The hash finds the same file, and the name helps people to find
@@ -39,7 +40,7 @@ Songs store the hash and the name in [one line of text](docs/reference.md):
 | Package | Content |
 | --- | --- |
 | `@sf1/soundfonts` | Every version is one SoundFont: `index.js`, `manifest.json`, `instruments/` |
-| `@sf1/index` | `index.json`: SoundFonts, their files, and which ones are official. `hashes/`: finds a file by its sha256 |
+| `@sf1/index` | `index.json`: SoundFonts, their files, and which ones are recommended. `hashes/`: finds a file by its sha256 |
 
 [docs/format.md](docs/format.md) describes the files.
 
@@ -62,8 +63,8 @@ Nothing is sent anywhere.
 - `pnpm test`, `pnpm typecheck`, `pnpm lint`, `pnpm format`
 - [docs/acceptance.md](docs/acceptance.md): how submissions are processed, and why it is safe
 - [docs/registries.md](docs/registries.md): using other registries, and running one
-- [docs/names.md](docs/names.md): who gets a name, and what official means
-- [docs/maintaining.md](docs/maintaining.md): official files, names, reviews, removals, npm setup
+- [docs/names.md](docs/names.md): who gets a name, and what recommended means
+- [docs/maintaining.md](docs/maintaining.md): recommended files, names, reviews, removals, npm setup
 
 ## License
 

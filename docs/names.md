@@ -8,15 +8,17 @@
   only it can submit more. Everybody else needs another name.
 - **A name needs a SoundFont.** Names cannot be reserved. Ones that are only there to keep others
   out are removed, and then the name is free again.
-- **Having a name does not mean being the original.** That is a separate list, `official.json`:
-  files that maintainers found to be what their name says. Programs show the mark and who
-  submitted a file, and prefer official files in searches.
+- **Having a name does not mean being the original.** That is a separate list, `recommended.json`:
+  files that maintainers found to be what their name says. Programs show who submitted a file, and
+  can put recommended files first in searches.
+- **Recommended does not mean official.** Most SoundFonts here were not submitted by their authors.
+  Programs should not show anything that looks as if the author published or approved the file.
 - **Maintainers can give a name to someone else**, in `names.json`: usually to the author of the
   SoundFont, or when a holder is gone. Whoever wants a name opens an issue.
 - **Files never move.** After a change of hands, the files of the previous holder stay under the
   name with their hashes, and with who submitted them.
 
-Others can publish their own lists of what is good, in the form of `official.json`: names with the
+Others can publish their own lists of what is good, in the form of `recommended.json`: names with the
 hash of the original, as `a320u@sha256:…`. They need nobody's permission.
 
 ## Why this is safe here
