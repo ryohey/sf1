@@ -6,7 +6,7 @@ misunderstand needs another prefix than `sf1:`.
 
 ```
 sf1:a320u/acoustic-piano@sha256:3d1418e4…0b93
-sf1:@sha256:3d1418e4…0b93?title=Harp&font=Minecraft%20Pack
+sf1:@sha256:e2f6e243…0f3d?title=Harp&font=FluidR3_GM
 ```
 
 The two halves have different jobs. **The hash tells a program whether it has the same file.
@@ -98,7 +98,7 @@ means, and can only be used as a substitute.
 This is normal, not an error, and a slightly different sound is much better than none. Do not
 stop at "not found":
 
-- **Say the names**, not only the hash, in a form that can be copied: "Harp from Minecraft Pack
+- **Say the names**, not only the hash, in a form that can be copied: "Harp from FluidR3_GM
   is missing". That is what people can search for or ask others.
 - **Offer candidates**, best first:
   1. `substitutes` of the hash in the index. The registry knows the samples of SoundFonts it had to

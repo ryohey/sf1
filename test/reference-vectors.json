@@ -22,10 +22,10 @@
       },
       {
         "name": "local with a title",
-        "text": "sf1:@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Minecraft%20Harp",
+        "text": "sf1:@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Orchestral%20Harp",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
-          "title": "Minecraft Harp"
+          "title": "Orchestral Harp"
         }
       },
       {
@@ -78,11 +78,11 @@
       },
       {
         "name": "SoundFont and title",
-        "text": "sf1:@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Harp&font=Minecraft%20Pack",
+        "text": "sf1:@sha256:3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93?title=Harp&font=Fluid%20R3%20GM",
         "value": {
           "sha256": "3d1418e425743e30ebdd03134bc3659dd391e460d2d1a39dddce8540d9e30b93",
           "title": "Harp",
-          "font": "Minecraft Pack"
+          "font": "Fluid R3 GM"
         }
       },
       {
