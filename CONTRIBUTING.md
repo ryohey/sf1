@@ -28,7 +28,7 @@ says why.
   so it is your responsibility. SoundFonts that break this rule are removed, and accounts can be
   blocked.
 - For any other SoundFont, use `pnpm sf1 split`: the files work the same without the registry.
-- At most 200 MB, 120 MB after splitting, and 10 submissions per day.
+- At most 250 MB, 150 MB after splitting, and 10 submissions per day.
 
 npm packages can rarely be deleted after three days. Do not submit what you may want to take back.
 
