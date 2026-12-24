@@ -3,7 +3,7 @@ import { dirname, join, resolve } from "node:path"
 import { limits, type SubmittedFont } from "./font.ts"
 import { sha256 } from "./hash.ts"
 import { holderOf, type NameTransfers } from "./names.ts"
-import type { OfficialFiles } from "./official.ts"
+import type { RecommendedFiles } from "./recommended.ts"
 import { type FontRecord, sourceName } from "./records.ts"
 import { type SplitInstrument, splitterVersion } from "./split.ts"
 
@@ -155,8 +155,8 @@ export interface FontIndex {
     /** The files that were submitted under this name, oldest first */
     files: {
       sourceSha256: string
-      /** Maintainers found it to be what the name says */
-      isOfficial: boolean
+      /** Maintainers of the registry recommend it. Its author has no part in that */
+      isRecommended: boolean
       /** Who submitted it */
       owner: string
       splitterVersion: number
@@ -171,7 +171,7 @@ export interface FontIndex {
 /** Records have to be in the order in which they were accepted, as loaded. */
 export function createFontIndex(
   records: readonly FontRecord[],
-  official: OfficialFiles,
+  recommended: RecommendedFiles,
   transfers: NameTransfers,
 ): FontIndex {
   const fonts = Map.groupBy(
@@ -191,7 +191,7 @@ export function createFontIndex(
         license: latest.license,
         files: files.map((r) => ({
           sourceSha256: r.sourceSha256,
-          isOfficial: official.includes(sourceName(r)),
+          isRecommended: recommended.includes(sourceName(r)),
           owner: r.owner,
           splitterVersion: r.splitterVersion,
           edition: r.edition,

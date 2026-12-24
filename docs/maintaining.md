@@ -1,13 +1,13 @@
 # Maintaining the registry
 
-## Official SoundFonts
+## Recommended SoundFonts
 
-Songs made with an official SoundFont should sound the same in the future, so choose ones that
+Songs made with a recommended SoundFont should sound the same in the future, so choose ones that
 never have to be removed: the license and the origin of the samples are clear. Fame is not enough.
 The author of SGM, for example, [says](https://www.vogons.org/viewtopic.php?p=1364382) that SGM v2.01
 has sounds from commercial sample libraries.
 
-Add a line to `official.json` in a pull request:
+Add a line to `recommended.json` in a pull request:
 
 ```json
 ["a320u@sha256:<of the original SoundFont>"]
@@ -15,7 +15,7 @@ Add a line to `official.json` in a pull request:
 
 Tests check that the SoundFont exists. After the merge, `archive.yml` stores the original
 SoundFont and the npm package in a GitHub release, as a copy that does not depend on npm, and
-starts the publication of the index. No program changes `official.json`.
+starts the publication of the index. No program changes `recommended.json`.
 
 ## Giving a name to someone else
 
@@ -44,7 +44,7 @@ keeps the old text.
 1. Add `"removed": "<reason>"` to its record and publish the index again with
    `gh workflow run accept.yml -f publish_index=true`. Its files leave the index,
    and nobody can submit it under that name again. Its names stay, with substitutes that share its samples, for
-   songs that use it. Delete its release if it was official.
+   songs that use it. Delete its release if it was recommended.
 2. Delete the package version if npm still allows it: within 72 hours of publishing
    (`npm unpublish @sf1/soundfonts@<version>`). Later, ask npm support. Until then,
    `npm deprecate` shows a warning. CDNs can keep their copies.

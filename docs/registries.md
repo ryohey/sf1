@@ -30,7 +30,7 @@ and `https://unpkg.com/@sf1/index/`. npm is how this one is hosted, and not part
   file, but it cannot pass off another one, so a mirror needs no more trust than the original.
 - **Names are not looked up across registries.** `piano` can be something else in another one.
   Only hashes mean the same everywhere. Show the registry next to a name.
-- `isOfficial` and `substitutes` are the opinion of the registry. Show whose it is.
+- `isRecommended` and `substitutes` are the opinion of the registry. Show whose it is.
 - Show the name that the user gave the registry, or its address, when it matters who it is: a
   registry can call itself anything.
 - Do not follow `files` to anything but HTTPS, or to the local directory of a local registry.

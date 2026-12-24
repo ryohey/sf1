@@ -43,7 +43,7 @@ closed and not merged, so SoundFonts do not fill the history of the repository.
 ## What a program cannot decide
 
 - **Whether a SoundFont is the original.** `fluidr3` is what its first submitter calls it, no more.
-  Maintainers mark official files.
+  Maintainers recommend files.
 - **Whether the license is true.** Copies of what is in the registry are found, others are not.
 
 ## Copies and forks

@@ -1,10 +1,10 @@
-// Stores official SoundFonts in GitHub releases, next to the copies on npm.
+// Stores recommended SoundFonts in GitHub releases, next to the copies on npm.
 import { execFileSync } from "node:child_process"
 import { existsSync, readFileSync } from "node:fs"
 import { mkdtemp, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
-import { loadOfficial } from "../official.ts"
+import { loadRecommended } from "../recommended.ts"
 import {
   type FontRecord,
   loadRecords,
@@ -22,7 +22,7 @@ const github = createGitHub(
   requireEnv("GITHUB_TOKEN"),
 )
 const records = await loadRecords(".")
-const references = new Set(await loadOfficial(".", records))
+const references = new Set(await loadRecommended(".", records))
 for (const record of records) {
   if (references.has(sourceName(record))) {
     await archive(record)
