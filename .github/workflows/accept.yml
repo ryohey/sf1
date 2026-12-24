@@ -2,8 +2,10 @@
 name: accept
 
 on:
+  # submitted.yml starts most runs. This finds what was missed, away from the
+  # full hour, when GitHub drops the most runs.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       pull_request:
@@ -122,6 +124,20 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ needs.verify.outputs.pull_request }}
           PUBLISH_RESULT: ${{ needs.publish.result }}
+
+  # One run handles one pull request, and only one more run can wait
+  next:
+    needs: record
+    # Not after a failure: the same pull request would come again
+    if: ${{ !cancelled() && needs.record.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - run: gh workflow run accept.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
 
   build-index:
     needs: record
