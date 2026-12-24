@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "generaluser-gs",
+  "edition": "2.0.3",
+  "name": "GeneralUser GS",
+  "description": "A Roland GS and General MIDI (GM) compatible SoundFont bank for composing, playing MIDI files, and retro gaming",
+  "author": "S. Christian Collins",
+  "license": "LicenseRef-GeneralUser-GS-2.0",
+  "copyright": "1997-2025 by S. Christian Collins",
+  "sourceSha256": "9575028c7a1f589f5770fccc8cff2734566af40cd26ed836944e9a5152688cfe"
+}
