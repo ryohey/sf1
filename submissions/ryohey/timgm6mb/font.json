@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "timgm6mb",
+  "name": "TimGM6mb",
+  "description": "General MIDI SoundFont",
+  "author": "Tim Brechbill",
+  "license": "GPL-2.0-only",
+  "copyright": "2004 Tim Brechbill, 2010 David Bolton",
+  "sourceSha256": "c5378b62028c920cb11e4803327983fee2f2cdff5dc89c708e39da417e51c854"
+}
