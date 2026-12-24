@@ -6,12 +6,15 @@ the [GitHub CLI](https://cli.github.com), signed in with `gh auth login`.
 ```sh
 git clone https://github.com/sf1-registry/soundfonts && cd soundfonts && pnpm install
 pnpm sf1 submit my.sf2 --id my-soundfont --name "My SoundFont" \
-  --description "What it contains, in one sentence" --author "Who made it" \
+  --author "Who made it" \
   --license CC-BY-4.0 --copyright "Copyright 2026 Who made it"
 ```
 
 This splits the SoundFont on your computer, reports problems, and opens a pull request from
 your fork. `check` instead of `submit` only does the first two.
+
+The description is what the SoundFont says about itself. If that is missing or unreadable, write
+one with `--description`: only what the SoundFont is, not which programs use it.
 
 A program looks at the pull request within about 15 minutes. If it accepts the SoundFont, it
 publishes it as `my-soundfont` and closes the pull request. Otherwise a comment
