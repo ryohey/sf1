@@ -2,7 +2,12 @@ import { mkdtemp, readFile, rm } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { pathToFileURL } from "node:url"
-import { SoundBankLoader } from "spessasynth_core"
+import {
+  BasicSample,
+  GeneratorTypes,
+  SampleTypes,
+  SoundBankLoader,
+} from "spessasynth_core"
 import { afterAll, beforeAll, expect, test } from "vitest"
 import { sha256 } from "../src/hash.ts"
 import {
@@ -87,6 +92,49 @@ test("compression does not exceed full scale", async () => {
     expect(peak).toBeLessThan(1)
     expect(peak).toBeGreaterThan(0.95)
   }
+})
+
+test("both sides of a stereo sample get equally quieter", async () => {
+  const bank = load(source)
+  const instrument = bank.instruments[0]
+  const left = instrument?.zones[0]
+  if (instrument === undefined || left === undefined) {
+    throw new Error("The test bank has no zones")
+  }
+  // Clipped, so Vorbis overshoots
+  const loud = Float32Array.from({ length: 44100 }, (_, i) =>
+    Math.max(-1, Math.min(0.9999, 2 * Math.sin(i / 20))),
+  )
+  const quiet = loud.map((v) => v / 2)
+  left.sample.setAudioData(loud, 44100)
+  const sample = new BasicSample(
+    "right",
+    44100,
+    60,
+    0,
+    SampleTypes.monoSample,
+    0,
+    500,
+  )
+  sample.setAudioData(quiet, 44100)
+  bank.addSamples(sample)
+  const right = instrument.createZone(sample)
+  right.keyRange = left.keyRange
+  right.velRange = left.velRange
+  left.setGenerator(GeneratorTypes.pan, -500)
+  right.setGenerator(GeneratorTypes.pan, 500)
+
+  const [first] = await splitSoundFont(new Uint8Array(bank.writeSF2()))
+  const samples = load(first?.data ?? new Uint8Array()).samples
+  const gainOf = (name: string, before: Float32Array) => {
+    const energy = (data: Float32Array) =>
+      data.slice(0, before.length).reduce((sum, v) => sum + v * v, 0)
+    const after = samples.find((s) => s.name === name)?.getAudioData()
+    return Math.sqrt(energy(after ?? new Float32Array()) / energy(before))
+  }
+  const gain = gainOf(left.sample.name, loud)
+  expect(gain).toBeLessThan(0.99)
+  expect(gainOf("right", quiet)).toBeCloseTo(gain, 2)
 })
 
 test("compression does not mute high sounds", async () => {

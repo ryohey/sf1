@@ -165,7 +165,7 @@ export function describeZones(preset: BasicPreset) {
   return zones
 }
 
-function rangeOf(
+export function rangeOf(
   kind: "keyRange" | "velRange",
   zone: BasicZone,
   globalZone: BasicZone,
