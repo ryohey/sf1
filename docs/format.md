@@ -36,6 +36,8 @@ at program 0. Each instrument uses the smaller of two formats:
   samples of a file are compressed: FluidSynth 2.3 at times fails to load files that mix both.
 
 An instrument stays SF2 when Vorbis would change the level of one of its samples.
+Samples that Vorbis would push over full scale are made slightly quieter (at most 0.3 dB),
+because players that decode to 16 bits, such as FluidSynth, play them with loud clicks.
 
 The registry checks the structure of every file against the SoundFont 2.04 specification
 (`src/validate.ts`), and tests load files in FluidSynth. Properties of the samples
