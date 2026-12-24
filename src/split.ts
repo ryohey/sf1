@@ -3,6 +3,7 @@ import {
   type BasicPreset,
   type BasicSample,
   BasicSoundBank,
+  GeneratorTypes,
   SoundBankLoader,
 } from "spessasynth_core"
 import { createOggEncoder } from "wasm-media-encoders"
@@ -20,6 +21,7 @@ import {
   type SoundFontFormat,
   writeInstrumentFile,
 } from "./instrument-file.ts"
+import { rangeOf } from "./metadata.ts"
 import { assignSlugs } from "./slug.ts"
 
 /** Tried in this order, until the sample keeps its level */
@@ -91,7 +93,7 @@ export async function splitSoundFont(
   }
   const sampleHashes = hashSamples(original.samples)
   const compressed = load()
-  const lengths = await compressSamples(compressed.samples)
+  const lengths = await compressSamples(compressed)
   const { engineer, copyright } = original.soundBankInfo
   const credits: Credits = { engineer, copyright }
 
@@ -144,50 +146,108 @@ const isSoundFont = (data: Uint8Array) =>
  * Compresses every sample that keeps its level. The others stay PCM. Returns
  * the lengths without padding, by the hash of the compressed data.
  */
-async function compressSamples(samples: readonly BasicSample[]) {
+async function compressSamples(bank: BasicSoundBank) {
   const encoder = await createOggEncoder()
   const lengths = new Map<string, number>()
-  for (const sample of samples) {
-    const raw = sample.getRawData()
-    const length = sample.sampleLength
-    if (AudioFiles.isCompressed(raw) || length === 0) {
-      continue
-    }
-    const pcm = sample.getAudioData()
-    const padded = new Float32Array(length + paddingFrames)
-    padded.set(pcm)
-    const keepsLevel = vorbisQualities.some((quality) => {
-      let gain = 1
-      for (
-        let attempt = 0;
-        attempt < maxPeakAttempts && gain >= minGain;
-        attempt++
-      ) {
-        const input = gain === 1 ? padded : padded.map((v) => v * gain)
-        const ogg = encodeOgg(encoder, input, sample.sampleRate, quality)
-        if (ogg === null) {
-          return false
-        }
-        sample.setRawData(ogg, length)
-        const decoded = sample.getAudioData()
-        if (Math.abs(levelChange(input, decoded)) > maxLevelChange) {
-          return false
-        }
-        const peak = peakOf(decoded)
-        if (peak <= maxPeak) {
-          return true
-        }
-        gain *= (maxPeak / peak) * 0.999
+  for (const group of groupByStereo(bank)) {
+    const waveforms = group
+      .filter(
+        (s) => s.sampleLength > 0 && !AudioFiles.isCompressed(s.getRawData()),
+      )
+      .map((s) => ({ sample: s, pcm: s.getAudioData() }))
+
+    // It only decreases, so this ends
+    let gain = 1
+    let gains: (number | null)[]
+    do {
+      gains = waveforms.map((w) => compress(encoder, w.sample, w.pcm, gain))
+      gain = Math.min(gain, ...gains.filter((g) => g !== null))
+    } while (gains.some((g) => g !== null && g !== gain))
+
+    waveforms.forEach((w, i) => {
+      if (gains[i] !== null) {
+        lengths.set(hashRawData(w.sample), w.pcm.length)
       }
-      return false
     })
-    if (keepsLevel) {
-      lengths.set(hashRawData(sample), length)
-    } else {
-      sample.setAudioData(pcm, sample.sampleRate)
-    }
   }
   return lengths
+}
+
+/**
+ * Samples that have to get the same gain to keep the balance: those that sound
+ * together at opposite sides. The links between left and right samples cannot
+ * be used, because in many SoundFonts, such as Fluid R3, they are missing or
+ * wrong.
+ */
+export function groupByStereo(bank: BasicSoundBank): BasicSample[][] {
+  const groups = new Map(bank.samples.map((s) => [s, [s]]))
+  for (const { zones, globalZone } of bank.instruments) {
+    const sides = Map.groupBy(zones, (zone) => {
+      const pan = zone.getGenerator(
+        GeneratorTypes.pan,
+        globalZone.getGenerator(GeneratorTypes.pan, 0),
+      )
+      const keys = rangeOf("keyRange", zone, globalZone)
+      const velocities = rangeOf("velRange", zone, globalZone)
+      return [Math.sign(pan), Math.abs(pan), ...keys, ...velocities].join()
+    })
+    for (const [key, right] of sides) {
+      // The zones at the other side with the same pan and ranges, in order
+      const left = key.startsWith("1,") ? sides.get(`-${key}`) : undefined
+      left?.slice(0, right.length).forEach((zone, i) => {
+        const a = groups.get(zone.sample)
+        const b = groups.get((right[i] as typeof zone).sample)
+        if (a === undefined || b === undefined || a === b) {
+          return
+        }
+        a.push(...b)
+        for (const sample of b) {
+          groups.set(sample, a)
+        }
+      })
+    }
+  }
+  return [...new Set(groups.values())]
+}
+
+/**
+ * Returns the gain that was needed, at most `maxGain`, or null if the sample
+ * stays PCM because no quality keeps its level.
+ */
+function compress(
+  encoder: OggEncoder,
+  sample: BasicSample,
+  pcm: Float32Array,
+  maxGain: number,
+): number | null {
+  const padded = new Float32Array(pcm.length + paddingFrames)
+  padded.set(pcm)
+  for (const quality of vorbisQualities) {
+    let gain = maxGain
+    for (
+      let attempt = 0;
+      attempt < maxPeakAttempts && gain >= minGain;
+      attempt++
+    ) {
+      const input = gain === 1 ? padded : padded.map((v) => v * gain)
+      const ogg = encodeOgg(encoder, input, sample.sampleRate, quality)
+      if (ogg === null) {
+        break
+      }
+      sample.setRawData(ogg, pcm.length)
+      const decoded = sample.getAudioData()
+      if (Math.abs(levelChange(input, decoded)) > maxLevelChange) {
+        break
+      }
+      const peak = peakOf(decoded)
+      if (peak <= maxPeak) {
+        return gain
+      }
+      gain *= (maxPeak / peak) * 0.999
+    }
+  }
+  sample.setAudioData(pcm, sample.sampleRate)
+  return null
 }
 
 const peakOf = (data: Float32Array) =>
