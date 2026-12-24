@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "fluidr3-gs",
+  "name": "Fluid R3 GS",
+  "description": "Fluid R3 GS+SFX Portion",
+  "author": "Frank Wen",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2000-2002, 2008 Frank Wen",
+  "sourceSha256": "aadb5597fb95ea5f7d336999e3c68ad32aa6357027aed7d4d9ff0ac75f2988e6"
+}
