@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "avl-red-zeppelin",
+  "name": "AVL Drumkits Red Zeppelin",
+  "description": "Red Zeppelin 4pc. drumkit",
+  "author": "Glen MacArthur, Robin Gareus",
+  "license": "CC-BY-SA-3.0",
+  "copyright": "2015 Glen MacArthur",
+  "sourceSha256": "289fc3e30a4859eb74ae14eb08ddef453e8bf8eab3e501772dcf96fd8328a71a"
+}
