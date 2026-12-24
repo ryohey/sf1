@@ -20,6 +20,8 @@ export const acceptedLicenses = [
   "GPL-3.0-or-later",
   "MIT",
   "Unlicense",
+  // Only for GeneralUser GS and what is made from it
+  "LicenseRef-GeneralUser-GS-2.0",
 ] as const
 
 export const limits = {
