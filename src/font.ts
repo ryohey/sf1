@@ -35,9 +35,9 @@ export const limits = {
   description: 300,
   /** GitHub warns above 50 MB and refuses files above 100 MB */
   sourcePartBytes: 45 * 1024 * 1024,
-  sourceBytes: 200 * 1024 * 1024,
+  sourceBytes: 250 * 1024 * 1024,
   /** jsDelivr refuses npm packages above 150 MB */
-  packageBytes: 120 * 1024 * 1024,
+  packageBytes: 150_000_000,
   /** Accepted per user in 24 hours */
   submissionsPerDay: 10,
 }
