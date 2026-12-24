@@ -34,10 +34,12 @@ const maxLevelChange = 0.3 // dB
 /**
  * Vorbis can exceed the peak of the original. Players that decode to 16 bits,
  * such as FluidSynth (at least 2.3 to 2.6), wrap what is above full scale around, which is
- * a loud click. Samples that would do so are made slightly quieter.
+ * a loud click. Samples that would do so are made slightly quieter. That is no
+ * reason for a higher quality, which can double the size, unless it is a lot.
  */
 const maxPeak = 0.999
-const maxPeakAttempts = 4
+const minGain = 10 ** (-1.5 / 20) // -1.5 dB
+const maxPeakAttempts = 8
 
 /**
  * Silence added to the end of compressed samples. Browsers cut the last frames
@@ -156,7 +158,11 @@ async function compressSamples(samples: readonly BasicSample[]) {
     padded.set(pcm)
     const keepsLevel = vorbisQualities.some((quality) => {
       let gain = 1
-      for (let attempt = 0; attempt < maxPeakAttempts; attempt++) {
+      for (
+        let attempt = 0;
+        attempt < maxPeakAttempts && gain >= minGain;
+        attempt++
+      ) {
         const input = gain === 1 ? padded : padded.map((v) => v * gain)
         const ogg = encodeOgg(encoder, input, sample.sampleRate, quality)
         if (ogg === null) {
@@ -164,7 +170,7 @@ async function compressSamples(samples: readonly BasicSample[]) {
         }
         sample.setRawData(ogg, length)
         const decoded = sample.getAudioData()
-        if (Math.abs(levelChange(pcm, decoded)) > maxLevelChange) {
+        if (Math.abs(levelChange(input, decoded)) > maxLevelChange) {
           return false
         }
         const peak = peakOf(decoded)
