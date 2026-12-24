@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "avl-black-pearl",
+  "name": "AVL Drumkits Black Pearl",
+  "description": "Black Pearl 4pc drumkit",
+  "author": "Glen MacArthur, Robin Gareus",
+  "license": "CC-BY-SA-3.0",
+  "copyright": "2015 Glen MacArthur",
+  "sourceSha256": "e0542ec19f2816ef4e0d00aeb087e7aa311e888d6f4805f971688bb267c6d405"
+}
