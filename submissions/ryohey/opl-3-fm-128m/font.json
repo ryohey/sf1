@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "opl-3-fm-128m",
+  "name": "OPL-3 FM 128M",
+  "description": "Yamaha YMF262 FM Operator Type-L V3",
+  "author": "Zandro Reveille",
+  "license": "CC-BY-SA-4.0",
+  "copyright": "2009 Zandro Reveille",
+  "sourceSha256": "39bff96eee3dcfbce9665e3968701b894ca2136c7d0bd580281b2bbf59e80392"
+}
