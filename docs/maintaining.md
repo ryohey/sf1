@@ -34,6 +34,11 @@ remove its files as below.
 Pull requests with the label `needs-review` wait for a maintainer. The comment has the command
 that accepts the commit. To try again without accepting, remove the label. To refuse, close it.
 
+## Correcting a description
+
+Change it in the record, and publish the index again as above. The npm package of that version
+keeps the old text.
+
 ## Removing a SoundFont
 
 1. Add `"removed": "<reason>"` to its record and publish the index again with

@@ -29,6 +29,8 @@ export const limits = {
   /** Length of one sample in frames: ten minutes at 48 kHz */
   sampleFrames: 48000 * 600,
   fontJsonBytes: 16 * 1024,
+  /** Characters */
+  description: 300,
   /** GitHub warns above 50 MB and refuses files above 100 MB */
   sourcePartBytes: 45 * 1024 * 1024,
   sourceBytes: 200 * 1024 * 1024,
@@ -67,7 +69,7 @@ export const fontInfoSchema = z.strictObject({
   /** What the author calls this edition, in any form: `v3.4 Final`, `2.01` */
   edition: text(50).optional(),
   name: text(100),
-  description: text(300),
+  description: text(limits.description),
   author: text(100),
   license: z.enum(acceptedLicenses),
   copyright: text(200),

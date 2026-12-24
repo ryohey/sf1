@@ -8,6 +8,7 @@ import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
 import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
 import { checkDelivery } from "../src/ci/delivery.ts"
+import { describeSoundFont } from "../src/describe.ts"
 import type { FontInfo } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
 import { loadTransfers } from "../src/names.ts"
@@ -449,6 +450,21 @@ describe("index", () => {
       "already",
     )
   })
+})
+
+test("the description comes from the SoundFont", () => {
+  const withInfo = (name: string, comment?: string) =>
+    edit(source, (bank) => {
+      Object.assign(bank.soundBankInfo, { name, comment })
+    })
+  const titled = withInfo("Light GM", "Second update\r\nLicense: …")
+  expect(describeSoundFont(titled, "A320U")).toBe("Light GM")
+  expect(describeSoundFont(titled, "Light GM")).toBe("Second update")
+  expect(describeSoundFont(withInfo("Light GM"), "Light GM")).toBe("Light GM")
+  expect(describeSoundFont(withInfo("A", "x".repeat(400)), "A")).toHaveLength(
+    300,
+  )
+  expect(describeSoundFont(new Uint8Array(20), "A")).toBeUndefined()
 })
 
 test("a new splitter can publish the same SoundFont again", async () => {

@@ -2,6 +2,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises"
 import { basename, extname, join, resolve } from "node:path"
 import { parseArgs } from "node:util"
 import { acceptSubmission } from "./accept.ts"
+import { describeSoundFont } from "./describe.ts"
 import { acceptedLicenses, type FontInfo } from "./font.ts"
 import { loadTransfers } from "./names.ts"
 import {
@@ -24,10 +25,10 @@ const usage = `Usage:
 Options of check and submit:
   --id <id>                 Lower-case letters, digits and hyphens
   --name <name>
-  --description <text>      What it contains, in one sentence
   --author <name>
   --license <license>       ${acceptedLicenses.join(", ")}
   --copyright <text>
+  --description <text>      Optional: what it contains (default: what the SoundFont says)
   --edition <text>          Optional: what the author calls this edition, such as "v3.4 Final"
 
 Options of check:
@@ -68,8 +69,11 @@ async function main() {
   }
   const { owner, out, ...info } = values
   // The schema reports what is missing or wrong
-  const files = createSubmission(info as FontInfo, await readFile(path))
+  const source = await readFile(path)
+  const description = info.description ?? describeSoundFont(source, info.name)
+  const files = createSubmission({ ...info, description } as FontInfo, source)
   const { font } = readSubmission(files)
+  console.log(`Description: ${font.description}`)
 
   const records = await loadRecords(root)
   const account =
