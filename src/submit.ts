@@ -4,7 +4,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import type { SubmittedFont } from "./font.ts"
 
-const upstream = "ryohey/sf1"
+const upstream = "sf1-registry/soundfonts"
 
 const run = (command: string, args: string[], cwd?: string) =>
   execFileSync(command, args, {

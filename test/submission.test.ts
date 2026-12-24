@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, test } from "vitest"
 import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
 import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
+import { checkDelivery } from "../src/ci/delivery.ts"
 import type { FontInfo } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
 import { loadTransfers } from "../src/names.ts"
@@ -370,6 +371,75 @@ describe("index", () => {
       expect(new URL(file, base).href).toBe(base + file)
       expect(base).toMatch(/^https:.*\/$/)
     }
+  })
+
+  describe("delivery", () => {
+    const mirror = "https://mirror.test/npm/"
+    /** Serves the packages like a mirror of npm */
+    const serve = async (
+      change: (path: string, response: Response) => Response = (_, r) => r,
+    ) => {
+      const { packageFiles } = await accept({}, source, context(alice))
+      const index = createIndexPackage(
+        createFontIndex([accepted], [], {}),
+        createHashIndex([accepted]),
+        "1.2.1",
+      )
+      let waits = 0
+      const problems = await checkDelivery(mirror, [accepted], {
+        indexVersion: "1.2.1",
+        fetch: async (url) => {
+          const path = url.replace(mirror, "")
+          const data =
+            index.get(path.replace("@sf1/index@1.2.1/", "")) ??
+            packageFiles.get(path.replace("@sf1/soundfonts@1.7.0/", ""))
+          const headers = { "access-control-allow-origin": "*" }
+          return change(
+            path,
+            data === undefined
+              ? new Response(null, { status: 404, headers })
+              : new Response(data as BodyInit, { headers }),
+          )
+        },
+        wait: async () => {
+          waits++
+        },
+      })
+      return { problems, waits }
+    }
+
+    test("finds and downloads every instrument", async () => {
+      expect(await serve()).toEqual({ problems: [], waits: 0 })
+    })
+
+    test("waits for a version that has not arrived", async () => {
+      let isFirst = true
+      const { problems, waits } = await serve((_, response) => {
+        const result = isFirst ? new Response(null, { status: 404 }) : response
+        isFirst = false
+        return result
+      })
+      expect(problems).toEqual([])
+      expect(waits).toBe(1)
+    })
+
+    test.each([
+      [
+        "other content",
+        () =>
+          new Response("x", {
+            headers: { "access-control-allow-origin": "*" },
+          }),
+      ],
+      ["status 404", () => new Response(null, { status: 404 })],
+      ["no access from other websites", () => new Response("x")],
+    ])("reports %s", async (message, respond) => {
+      const { problems } = await serve((path, response) =>
+        path.startsWith("@sf1/soundfonts") ? respond() : response,
+      )
+      expect(problems).toHaveLength(accepted.instruments.length)
+      expect(problems[0]).toContain(message)
+    })
   })
 
   test("removed versions are not listed, but still known", async () => {

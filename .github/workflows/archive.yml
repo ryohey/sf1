@@ -1,0 +1,37 @@
+# Stores official SoundFonts in GitHub releases. See docs/maintaining.md.
+name: archive
+
+on:
+  push:
+    branches: [main]
+    paths: [official.json]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: archive
+
+jobs:
+  archive:
+    if: github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      actions: write
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: node src/ci/main-archive.ts
+      # The index says which files are official
+      - run: gh workflow run accept.yml --ref main -f publish_index=true

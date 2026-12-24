@@ -1,0 +1,182 @@
+# Accepts submitted SoundFonts without a person. See docs/acceptance.md.
+name: accept
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      pull_request:
+        description: Number of a pull request that a maintainer looked at
+        type: string
+      commit:
+        description: The commit that the maintainer looked at
+        type: string
+      publish_index:
+        description: Only publish the index again
+        type: boolean
+
+permissions: {}
+
+# Two runs could take the same pull request, or the same name
+concurrency:
+  group: accept
+
+jobs:
+  verify:
+    if: github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && !inputs.publish_index
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      pull_request: ${{ steps.select.outputs.pull_request }}
+      status: ${{ steps.result.outputs.status }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - id: select
+        run: node src/ci/main-select.ts work
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REVIEWED_PULL_REQUEST: ${{ inputs.pull_request }}
+          REVIEWED_COMMIT: ${{ inputs.commit }}
+      - if: steps.select.outputs.needs_verification == 'true'
+        run: scripts/verify-in-sandbox.sh work
+      - id: result
+        if: steps.select.outputs.pull_request != ''
+        # The file comes out of the sandbox, so none of its text goes into the output
+        run: |
+          if jq -e '.status == "accepted"' work/out/result.json; then
+            echo "status=accepted" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.select.outputs.pull_request != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: result
+          path: work/out
+
+  publish:
+    needs: verify
+    if: needs.verify.outputs.status == 'accepted'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: result
+          path: result
+      - run: node src/ci/main-publish.ts result/package @sf1/soundfonts "1.$NUMBER.0"
+        env:
+          NUMBER: ${{ fromJSON(needs.verify.outputs.pull_request).number }}
+
+  record:
+    needs: [verify, publish]
+    # Also after a failure, which has to be reported
+    if: ${{ !cancelled() && needs.verify.outputs.pull_request != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    outputs:
+      recorded: ${{ steps.record.outputs.recorded }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        # Missing if verify failed. main-record.ts reports that.
+        continue-on-error: true
+        with:
+          name: result
+          path: result
+      - id: record
+        run: node src/ci/main-record.ts result/result.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PULL_REQUEST: ${{ needs.verify.outputs.pull_request }}
+          PUBLISH_RESULT: ${{ needs.publish.result }}
+
+  build-index:
+    needs: record
+    # Even if the comment failed after the record was saved
+    if: ${{ !cancelled() && github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && (inputs.publish_index || needs.record.outputs.recorded == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # With the record of this run
+          ref: main
+          persist-credentials: false
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: node src/ci/main-index.ts index "1.${{ github.run_number }}.${{ github.run_attempt }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: index
+          path: index
+
+  publish-index:
+    needs: build-index
+    if: ${{ !cancelled() && needs.build-index.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: index
+          path: index
+      - run: node src/ci/main-publish.ts index @sf1/index "1.${{ github.run_number }}.${{ github.run_attempt }}"
+
+  delivery:
+    needs: [verify, record, publish-index]
+    if: ${{ !cancelled() && needs.publish-index.result == 'success' && needs.record.outputs.recorded == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/delivery.yml
+    with:
+      index_version: 1.${{ github.run_number }}.${{ github.run_attempt }}
+      package_version: 1.${{ fromJSON(needs.verify.outputs.pull_request).number }}.0
