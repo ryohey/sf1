@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "fluidr3",
+  "name": "Fluid R3",
+  "description": "Fluid R3 GM",
+  "author": "Frank Wen",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2000-2002, 2008 Frank Wen",
+  "sourceSha256": "74594e8f4250680adf590507a306655a299935343583256f3b722c48a1bc1cb0"
+}
