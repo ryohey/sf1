@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "natural-deep-bass",
+  "name": "Natural Deep Bass",
+  "description": "Plucked acoustic upright bass, deep.",
+  "author": "Gerrod Kottman",
+  "license": "CC0-1.0",
+  "copyright": "Gerrod Kottman",
+  "sourceSha256": "8d2a00d04e889ed8123c2e18ae6b98ccfba56138c0a75ac0ab738fcf6dd2d4b1",
+  "splitterVersion": 2,
+  "pullRequest": 21,
+  "commit": "670252294afef98b247936f9d595525ac048d12d",
+  "acceptedAt": "2026-12-24T16:28:29.450Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.21.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "natural-deep-bass",
+      "name": "Natural Deep Bass",
+      "format": "sf3",
+      "sha256": "399c552ba5b6b879d0edc7faa595154b8618335ec8805a1e4ee5c4450116ed3d",
+      "sound": "56fba9e95dbaf44579e4daa82757ae47",
+      "samples": [
+        "0cb5629964ba5d708335461d1d2e8e2d",
+        "2aa2b0f732392d7f8fe729770bb732c6",
+        "4c120aa5cce01587e128500211b03f9c",
+        "577c0fd3ca70875b4b00f7605593e2f0",
+        "59d9140287880fd805987cd6e8f4229f",
+        "822722d9a1c112301e450109531844e3",
+        "afe32117613f817a2a7a55e01d9a00cf",
+        "b5ce66d306831aa78934df90216d9e44",
+        "ba0dc673d9fb36168c795aeadb74d542",
+        "d84c4ef4c202973b69c8336751364ff1",
+        "dca02add0324d226633e036c92e131d2",
+        "e6906e31afad900e911fecab7339b358",
+        "f2ec01662a94c641662d096ab21147b2"
+      ]
+    }
+  ]
+}
