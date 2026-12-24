@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "natural-deep-bass",
+  "name": "Natural Deep Bass",
+  "description": "Plucked acoustic upright bass, deep.",
+  "author": "Gerrod Kottman",
+  "license": "CC0-1.0",
+  "copyright": "Gerrod Kottman",
+  "sourceSha256": "8d2a00d04e889ed8123c2e18ae6b98ccfba56138c0a75ac0ab738fcf6dd2d4b1"
+}
