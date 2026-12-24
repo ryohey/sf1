@@ -1,0 +1,411 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "fluidr3-gs",
+  "name": "Fluid R3 GS",
+  "description": "Fluid R3 GS+SFX Portion",
+  "author": "Frank Wen",
+  "license": "MIT",
+  "copyright": "Copyright (c) 2000-2002, 2008 Frank Wen",
+  "sourceSha256": "aadb5597fb95ea5f7d336999e3c68ad32aa6357027aed7d4d9ff0ac75f2988e6",
+  "splitterVersion": 2,
+  "pullRequest": 29,
+  "commit": "f191da21775658d93d24420f7e9213168f13f863",
+  "acceptedAt": "2026-12-24T15:12:54.694Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.29.0",
+  "related": [
+    {
+      "font": "fluidr3",
+      "sharedSamples": 0.2
+    },
+    {
+      "font": "musescore-general",
+      "sharedSamples": 0.2
+    }
+  ],
+  "instruments": [
+    {
+      "id": "gtr-cut-noise",
+      "name": "Gtr. Cut Noise",
+      "format": "sf3",
+      "sha256": "b8754331850a61c82afcab2eaf5f438d10fa0f69b347754644db9f77c2ca689e",
+      "sound": "18513b42b7807aac904eada63e418d5d",
+      "samples": [
+        "8edd0a5a8335189df9d97c4f52778afc",
+        "9bce594b1c7971179250136b2e095974"
+      ]
+    },
+    {
+      "id": "string-slap",
+      "name": "String Slap",
+      "format": "sf3",
+      "sha256": "7bf34ff92d7a9250a0853cb4a6834fbab40018f48aa18899fba28c8d8b8fa918",
+      "sound": "070e65eecfa05ba5a50b43951dd00306",
+      "samples": [
+        "c018d8bd324edd6036cbdac48acb7553"
+      ]
+    },
+    {
+      "id": "fl-key-click",
+      "name": "Fl. Key Click",
+      "format": "sf3",
+      "sha256": "7f68e3d61a8fd2229ba774705f21455f629e00ee4572c4c92676dd748de3db2a",
+      "sound": "15348b0111b4126ee890d45bce4b8965",
+      "samples": [
+        "7ec427176d2492cb0812746c6be2c52b"
+      ]
+    },
+    {
+      "id": "rain",
+      "name": "Rain",
+      "format": "sf3",
+      "sha256": "610165538ff0ea17f9708b3826579bb42f5a1bcec7911d13ab6a80c4b327c956",
+      "sound": "0c40175733300f2c6e9779f34e7c01de",
+      "samples": [
+        "8491ef2ee9c59919152a339ae259006c",
+        "c38d23e6f6b16d4cbee672c5ed4dade8"
+      ]
+    },
+    {
+      "id": "thunder",
+      "name": "Thunder",
+      "format": "sf3",
+      "sha256": "d3d8145939cc5094e11f71bb8f2a030f669323466eb9a92ea40104485a2aa306",
+      "sound": "765dec227a3ef295e24592f4e7cad98f",
+      "samples": [
+        "ca5de21dcacd3ea5df8ada0d9aaacc79",
+        "deb4a95c878606b9ddf9c7d12b0d9d3b"
+      ]
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "format": "sf3",
+      "sha256": "5b2eebbac15609d711f99ffdef8b1f339d5a21ee9f449c8a8ca0b35c3fd4be44",
+      "sound": "7741afa40fdc8d5712473b5d99d19f09",
+      "samples": [
+        "5b21ff3d1461af83facd6b4face3f0cd"
+      ]
+    },
+    {
+      "id": "stream-river",
+      "name": "Stream/River",
+      "format": "sf3",
+      "sha256": "67042ef10fc05b07ef30832c77ead52f133cccb555165e2a4d4d1efe860b3d2b",
+      "sound": "93d49a4518ce8bf3619031b9f9e35297",
+      "samples": [
+        "0a67080be39920db6491e13ea9c4bc3e",
+        "cd4dd4f5df93415cea8e1f9e56f4e29d"
+      ]
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble",
+      "format": "sf3",
+      "sha256": "d834c1ab64a19b383d14f179bf72f1503afec88db78405525126ff89d3db6d68",
+      "sound": "981238109dfea8dd441d186911df1aaa",
+      "samples": [
+        "cd4dd4f5df93415cea8e1f9e56f4e29d"
+      ]
+    },
+    {
+      "id": "dog",
+      "name": "Dog",
+      "format": "sf3",
+      "sha256": "3b6105b0a3581cfd2ac306d6ddab3eba92f5de4f3a9babb8bb7763346c4d8c36",
+      "sound": "ef3086dae2ff9c67deed7008caea33d3",
+      "samples": [
+        "4f3c0d09241ba73ebed60f55faccabd5"
+      ]
+    },
+    {
+      "id": "horse-gallop",
+      "name": "Horse Gallop",
+      "format": "sf3",
+      "sha256": "1d9f8c335cd828dbc3dd36c0767fbbb3a882a60204c4721c328cfc32f0d0e789",
+      "sound": "d05d225557aee731cc46dc01f268c03f",
+      "samples": [
+        "4eb4e50ce2a8cd31b539cc1c97e8e452"
+      ]
+    },
+    {
+      "id": "bird-2",
+      "name": "Bird  2",
+      "format": "sf3",
+      "sha256": "0773fbbf6f3f132eb66ace3554f11d76c0d94dc365a169361c6d91f8041be6f2",
+      "sound": "394e90ac1feff28f8788512e8539025b",
+      "samples": [
+        "e086e434b5e127487d7b17f828800342",
+        "e70eaf703b0a32efaa3eb2320ae6135e"
+      ]
+    },
+    {
+      "id": "telephone-2",
+      "name": "Telephone 2",
+      "format": "sf3",
+      "sha256": "364dc7135f604917442917c585b473e919974c4360eba290ca1193ebf4e33dab",
+      "sound": "1af45962e1dad5610410b11018e75821",
+      "samples": [
+        "a7a8e75669016b411bf43ecc406f668a"
+      ]
+    },
+    {
+      "id": "door-creaking",
+      "name": "Door Creaking",
+      "format": "sf3",
+      "sha256": "2da10cb374d2d722ca70c9775e5fd7979627e108ae6ac04321e21a9aefac071b",
+      "sound": "9b8afb9a41331044ac28e7b1e92a54fb",
+      "samples": [
+        "79bac93014fcf1f9b85076ed83549ad7"
+      ]
+    },
+    {
+      "id": "door-slam",
+      "name": "Door Slam",
+      "format": "sf3",
+      "sha256": "77de0fb6e9b4da0164f824a7a5eb5414dc0cae40c03aeb6c8de974b4172fc330",
+      "sound": "fce3b16532222d649f2b8be03322cc85",
+      "samples": [
+        "26226faceb22f0fd0dbf272bae27daaa"
+      ]
+    },
+    {
+      "id": "scratch",
+      "name": "Scratch",
+      "format": "sf3",
+      "sha256": "eb216e3b2d9bcf15567a9ad3e2a9a5b3af4445e521fcc0cfed3bb5623500bca1",
+      "sound": "10eacca5d2dd9de0fec56e62af09eed3",
+      "samples": [
+        "ab2b2f23c119bb704f60d75118e1fb58",
+        "ad15445b91fa50a4e0273ee72e10018b"
+      ]
+    },
+    {
+      "id": "wind-chimes",
+      "name": "Wind Chimes",
+      "format": "sf3",
+      "sha256": "6a84b450720d1f6dcf2ca27c1fbc47fb764014ed55f79f0c8349271424360108",
+      "sound": "4c425654d95799fb120a5bf8b7ad602f",
+      "samples": [
+        "2c4f6441c94f6b504004c3e82c12bf42"
+      ]
+    },
+    {
+      "id": "car-engine",
+      "name": "Car-Engine",
+      "format": "sf3",
+      "sha256": "038b96057f1f67253db647b9f0442c423dc49b960dad5d2c67c5d4e0b54ece24",
+      "sound": "ee83a74feb1dd1223ef33b9b4de63589",
+      "samples": [
+        "b2dec23e286aa0d77a636c00561d59b5"
+      ]
+    },
+    {
+      "id": "car-stop",
+      "name": "Car-Stop",
+      "format": "sf3",
+      "sha256": "18d87beb29ec79fd0f8d1f9c1447a8bbc61e73df57754c09dcbb2be1efb96d0b",
+      "sound": "98eb1032dcef0f79f2d131c02c04f9d8",
+      "samples": [
+        "6c5881ae870a1e66859ddb9b71dce37b"
+      ]
+    },
+    {
+      "id": "car-pass",
+      "name": "Car-Pass",
+      "format": "sf3",
+      "sha256": "9ce738932a294aed9167c986d6911df1fbf3c855391d6ec2a625c440aa94b6e4",
+      "sound": "c1b2a477332bb6af2986115dabaa589b",
+      "samples": [
+        "892b519ff32b52149604525a2bfbcbcb"
+      ]
+    },
+    {
+      "id": "car-crash",
+      "name": "Car-Crash",
+      "format": "sf3",
+      "sha256": "f21e7d38d2f80c5b97ae41619cbe96e648c39ad60018b7ef98db3994cde8d6ad",
+      "sound": "b0cf8d41e91c736d44d5b31548e50336",
+      "samples": [
+        "63951122115d66cc975ed2c0808573a0",
+        "683b61a5bb84fb30d21cfd6b4f78a753"
+      ]
+    },
+    {
+      "id": "siren",
+      "name": "Siren",
+      "format": "sf3",
+      "sha256": "5cc11abd9b5b2831e29a75ef2711dc47316b55efe2c58ccb371041892d9142ad",
+      "sound": "b1c3aafbac7f2590d45154730180e172",
+      "samples": [
+        "20a38d37af05674c98bb02b6d0d527d9"
+      ]
+    },
+    {
+      "id": "train",
+      "name": "Train",
+      "format": "sf3",
+      "sha256": "49fd204af7f869a2ef073f70b42e41dd6d5c9142c99076e31070a1d8db163288",
+      "sound": "fbb9109daccc30c3f3d581e8607171f5",
+      "samples": [
+        "00b8a59a951647ead54362488c865eec"
+      ]
+    },
+    {
+      "id": "jet-plane",
+      "name": "Jet Plane",
+      "format": "sf3",
+      "sha256": "2964bc34ee6fc8c014cf89382fd078f02d00dbb89b6cd36a2a0696d5e58c75b6",
+      "sound": "ca5aea78b7d8e1f4431424b8a0c0c4f9",
+      "samples": [
+        "5b21ff3d1461af83facd6b4face3f0cd"
+      ]
+    },
+    {
+      "id": "starship",
+      "name": "StarShip",
+      "format": "sf3",
+      "sha256": "15e11beb00ad2e432e71ccefd6c6bd6e8b77cc8c527a8e8c591014e758362475",
+      "sound": "7667f3dd0b5557e394a7e40eb9c33026",
+      "samples": [
+        "162f4cf3fe64f0a91913c4b2c1f0a0d9"
+      ]
+    },
+    {
+      "id": "laughs",
+      "name": "Laughs",
+      "format": "sf3",
+      "sha256": "92609b421e89183a8718414ebe052e8534befeb161122d03fe4f84cd2ba26513",
+      "sound": "6abccc4324d69c92f1bdd5ecef16013b",
+      "samples": [
+        "e52291d8001a7a73788ad09ab92f3705"
+      ]
+    },
+    {
+      "id": "screaming",
+      "name": "Screaming",
+      "format": "sf3",
+      "sha256": "8495857a398b9682ec6602a081d905ac241fa8d5252df51d74ffb21fca2429fb",
+      "sound": "6e4d0eeca6334a1d144a6a5b849e3ff1",
+      "samples": [
+        "e5a8831cf621cfc4a15f7c86dc62ef0d"
+      ]
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "format": "sf3",
+      "sha256": "c413c576b998124335625a496efa0411f7671d521071d5311f1430882d862512",
+      "sound": "c7ecb57786590b12f63f14af63410e4a",
+      "samples": [
+        "095e497adcf8ef8b9359cbb99cd355f7"
+      ]
+    },
+    {
+      "id": "heart-beat",
+      "name": "Heart Beat",
+      "format": "sf3",
+      "sha256": "24fb4554e2572d60c66ffeb0f75758cbe172b3a9efa4d5df2d9002304783937f",
+      "sound": "5afd7e8a26145bdb9816dd9d096d3bd3",
+      "samples": [
+        "85aaebca46a61dd18df9dfb64937d50b"
+      ]
+    },
+    {
+      "id": "footsteps",
+      "name": "Footsteps",
+      "format": "sf3",
+      "sha256": "f78b313fc255c6848fa41b0ca82fbcb20250f833c5e1c986c014dafb3c901850",
+      "sound": "5a8efaab5b1826dc61a54d9fab8908b1",
+      "samples": [
+        "6a74c83cc07e49b346338c28b37681be"
+      ]
+    },
+    {
+      "id": "machine-gun",
+      "name": "Machine Gun",
+      "format": "sf3",
+      "sha256": "e5df11e6502f56b7f6d695d5f7f5c7a7fffc53103ce3c6b183052e34d145ee62",
+      "sound": "fdabd92a02f54287f4cea441d918c544",
+      "samples": [
+        "d9b31fd200c4d84ef5592e50a530cac0"
+      ]
+    },
+    {
+      "id": "lazergun",
+      "name": "Lazergun",
+      "format": "sf3",
+      "sha256": "99a0b642ee340b4e063b2fbe82d618f773d2dbdf3f2d03be81be8dc5f8da40ec",
+      "sound": "81c33d64890a35937a4296cd68dbc5a2",
+      "samples": [
+        "5b21ff3d1461af83facd6b4face3f0cd",
+        "f377312d2ecb9f7033645e5313bb7b3e"
+      ]
+    },
+    {
+      "id": "explosion",
+      "name": "Explosion",
+      "format": "sf3",
+      "sha256": "2fced4a3311a0c2129d1f64896b3347aeba90544a7f9e6ba5efa2dcbf9ce253b",
+      "sound": "583bd66cc6fdc4542a1a9dbb9c4d1194",
+      "samples": [
+        "d8745cc5749b0fd5e521d374bb47a68c"
+      ]
+    },
+    {
+      "id": "sfx",
+      "name": "SFX",
+      "format": "sf3",
+      "sha256": "4cea6b7196e5d7af7c85b6f9e26673d5d2fffe0ef3dfe64dbdfb8b48605011ea",
+      "sound": "9356a4bcbdb5e9eb1bd4430360aaa1bd",
+      "samples": [
+        "00b8a59a951647ead54362488c865eec",
+        "095e497adcf8ef8b9359cbb99cd355f7",
+        "0a67080be39920db6491e13ea9c4bc3e",
+        "162f4cf3fe64f0a91913c4b2c1f0a0d9",
+        "20a38d37af05674c98bb02b6d0d527d9",
+        "26226faceb22f0fd0dbf272bae27daaa",
+        "2c4f6441c94f6b504004c3e82c12bf42",
+        "408b46c45cf18909a80107371ff1f822",
+        "48b03c0b4aaf7e50c08af68a2c32b30f",
+        "4eb4e50ce2a8cd31b539cc1c97e8e452",
+        "4f3c0d09241ba73ebed60f55faccabd5",
+        "5b21ff3d1461af83facd6b4face3f0cd",
+        "63951122115d66cc975ed2c0808573a0",
+        "683b61a5bb84fb30d21cfd6b4f78a753",
+        "6a74c83cc07e49b346338c28b37681be",
+        "6c5881ae870a1e66859ddb9b71dce37b",
+        "74793629b2d327394e67d370f56a794e",
+        "79bac93014fcf1f9b85076ed83549ad7",
+        "7ec427176d2492cb0812746c6be2c52b",
+        "8491ef2ee9c59919152a339ae259006c",
+        "85aaebca46a61dd18df9dfb64937d50b",
+        "892b519ff32b52149604525a2bfbcbcb",
+        "8d95fdf848c1a4f27d7161782e0ef02b",
+        "8edd0a5a8335189df9d97c4f52778afc",
+        "980fbc77d2bbfe3192e49d2f614dde53",
+        "9bce594b1c7971179250136b2e095974",
+        "ab2b2f23c119bb704f60d75118e1fb58",
+        "ad15445b91fa50a4e0273ee72e10018b",
+        "ada06dbb463ac36985b743e2d0eaea35",
+        "b2313354b6991115b5307094a0b162f8",
+        "b2dec23e286aa0d77a636c00561d59b5",
+        "c018d8bd324edd6036cbdac48acb7553",
+        "c38d23e6f6b16d4cbee672c5ed4dade8",
+        "ca5de21dcacd3ea5df8ada0d9aaacc79",
+        "cd4dd4f5df93415cea8e1f9e56f4e29d",
+        "d8745cc5749b0fd5e521d374bb47a68c",
+        "d9b31fd200c4d84ef5592e50a530cac0",
+        "deb4a95c878606b9ddf9c7d12b0d9d3b",
+        "e086e434b5e127487d7b17f828800342",
+        "e52291d8001a7a73788ad09ab92f3705",
+        "e5a8831cf621cfc4a15f7c86dc62ef0d",
+        "e70eaf703b0a32efaa3eb2320ae6135e",
+        "ec56c121354a93a044bedee35f46b4be",
+        "f377312d2ecb9f7033645e5313bb7b3e"
+      ]
+    }
+  ]
+}
