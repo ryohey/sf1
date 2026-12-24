@@ -1,0 +1,10 @@
+{
+  "formatVersion": 1,
+  "id": "musescore-general",
+  "name": "MuseScore General",
+  "description": "MuseScore_General v0.2.1",
+  "author": "S. Christian Collins, Michael Cowgill, Frank Wen",
+  "license": "MIT",
+  "copyright": "2000-2002, 2008 Frank Wen; 2014-2017 Michael Cowgill; 2018-2021 S. Christian Collins; 2002 Ethan Winer; 2016 Michael Schorsch",
+  "sourceSha256": "6bbea4d2087dd2e4885e4dd237dea5f9a8ea6787ec942546ded192ec650d19c3"
+}
