@@ -32,6 +32,14 @@ const vorbisQualities = [4, 7, 10]
 const maxLevelChange = 0.3 // dB
 
 /**
+ * Vorbis can exceed the peak of the original. Players that decode to 16 bits,
+ * such as FluidSynth (at least 2.3 to 2.6), wrap what is above full scale around, which is
+ * a loud click. Samples that would do so are made slightly quieter.
+ */
+const maxPeak = 0.999
+const maxPeakAttempts = 4
+
+/**
  * Silence added to the end of compressed samples. Browsers cut the last frames
  * of a stream, which would move the loop of samples that end with it.
  */
@@ -53,7 +61,7 @@ export interface SplitInstrument extends InstrumentFile {
  * same SoundFont has to get the same bytes. A change of the splitting, the
  * encoder or its quality breaks that and raises this version.
  */
-export const splitterVersion = 1
+export const splitterVersion = 2
 
 /** Splits a SoundFont into one file per preset. Depends on nothing else. */
 export async function splitSoundFont(
@@ -147,12 +155,25 @@ async function compressSamples(samples: readonly BasicSample[]) {
     const padded = new Float32Array(length + paddingFrames)
     padded.set(pcm)
     const keepsLevel = vorbisQualities.some((quality) => {
-      const ogg = encodeOgg(encoder, padded, sample.sampleRate, quality)
-      if (ogg === null) {
-        return false
+      let gain = 1
+      for (let attempt = 0; attempt < maxPeakAttempts; attempt++) {
+        const input = gain === 1 ? padded : padded.map((v) => v * gain)
+        const ogg = encodeOgg(encoder, input, sample.sampleRate, quality)
+        if (ogg === null) {
+          return false
+        }
+        sample.setRawData(ogg, length)
+        const decoded = sample.getAudioData()
+        if (Math.abs(levelChange(pcm, decoded)) > maxLevelChange) {
+          return false
+        }
+        const peak = peakOf(decoded)
+        if (peak <= maxPeak) {
+          return true
+        }
+        gain *= (maxPeak / peak) * 0.999
       }
-      sample.setRawData(ogg, length)
-      return Math.abs(levelChange(pcm, sample.getAudioData())) <= maxLevelChange
+      return false
     })
     if (keepsLevel) {
       lengths.set(hashRawData(sample), length)
@@ -162,6 +183,9 @@ async function compressSamples(samples: readonly BasicSample[]) {
   }
   return lengths
 }
+
+const peakOf = (data: Float32Array) =>
+  data.reduce((peak, v) => Math.max(peak, Math.abs(v)), 0)
 
 function levelChange(before: Float32Array, after: Float32Array) {
   const energy = (data: Float32Array) => data.reduce((sum, v) => sum + v * v, 0)

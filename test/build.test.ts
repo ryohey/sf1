@@ -69,6 +69,26 @@ test("compression keeps the sound of samples and pads their end", async () => {
   expect(error).toBeLessThan(0.05)
 })
 
+test("compression does not exceed full scale", async () => {
+  const bank = load(source)
+  // Clipped, so Vorbis overshoots
+  const loud = Float32Array.from({ length: 44100 }, (_, i) =>
+    Math.max(-1, Math.min(0.9999, 2 * Math.sin(i / 20))),
+  )
+  for (const sample of bank.samples) {
+    sample.setAudioData(loud, 44100)
+  }
+  const [instrument] = await splitSoundFont(new Uint8Array(bank.writeSF2()))
+  expect(instrument?.format).toBe("sf3")
+  for (const sample of load(instrument?.data ?? new Uint8Array()).samples) {
+    const peak = sample
+      .getAudioData()
+      .reduce((max, v) => Math.max(max, Math.abs(v)), 0)
+    expect(peak).toBeLessThan(1)
+    expect(peak).toBeGreaterThan(0.95)
+  }
+})
+
 test("compression does not mute high sounds", async () => {
   const bank = load(source)
   // Vorbis at a low quality drops everything this close to the limit
