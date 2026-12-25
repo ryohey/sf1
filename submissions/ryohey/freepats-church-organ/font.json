@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-church-organ",
+  "edition": "2019-09-24",
+  "name": "FreePats Church Organ Emulation",
+  "description": "Pipe organ recorded from the software synthesizer Aeolus",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "15b8d2baf6cd996c602040553e1aa30fe3143199c5c91aa5f8a00b51670ed85a"
+}
