@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-bass-2",
+  "edition": "2021-04-05",
+  "name": "FreePats Synth Bass 2",
+  "description": "Imitation of a Yamaha DX7 bass sound, recorded from the software synthesizer Hexter",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2021 Roberto (FreePats project)",
+  "sourceSha256": "4a6266c02a53fe823db0239a3cab4c90ec0acd0a2a38ec03247d6f882b8bb9e7"
+}
