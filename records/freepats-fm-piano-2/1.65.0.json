@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-fm-piano-2",
+  "edition": "2016-11-12",
+  "name": "FreePats FM Piano 2",
+  "description": "Imitation of a bright Yamaha DX7 electric piano, recorded from the software synthesizer Hexter",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2016 Roberto (FreePats project)",
+  "sourceSha256": "ef07538bb367694a0f0c52f829d342a58106f391446c374b9eb5f782b90ee83c",
+  "splitterVersion": 2,
+  "pullRequest": 65,
+  "commit": "91695f4a10e1dbabb33d18208b06a307b411dc01",
+  "acceptedAt": "2026-12-25T04:11:42.582Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.65.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "fm-piano-2",
+      "name": "FM Piano 2",
+      "format": "sf3",
+      "sha256": "f7427cc9743c8ec852633df9dc01832e912c8da92fff50a2692273f2e27fca74",
+      "sound": "657e69cbfa04197b7d9cf5524f3be6d4",
+      "samples": [
+        "0e8f6c9b586dc220de2ffcb6718feb0d",
+        "11c214865d389136a6a6b6d25dec1a8b",
+        "415db99aa5f4dcc4d9d78c9f9caf4dd0",
+        "5e8140a76920519d4d5514a9428435ac",
+        "899b2343167e6c13a74305ef62ac6180",
+        "a208a4d7bd50b9989db5713aa274f8ea",
+        "a40932509a5583b90005a6a70998b243",
+        "c0914491c6238971be075168b8abf138",
+        "ce5f93838e8b9fa6791a00f9af1aa0b7",
+        "dde5f45b18b71578beb98faa51cf3271",
+        "dfc91530f9083ea1febdcafbfa83555f",
+        "f381f1125ae6da8349fb13a36b1ab173"
+      ]
+    }
+  ]
+}
