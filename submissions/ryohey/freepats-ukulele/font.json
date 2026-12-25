@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-ukulele",
+  "edition": "2026-08-11",
+  "name": "FreePats Ukulele",
+  "description": "Flight Fireball tenor ukulele, with a body tap and a muted strum",
+  "author": "Mateusz Dąbrowski (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2026 Mateusz Dąbrowski (FreePats project)",
+  "sourceSha256": "7dea9ce3976980cd52d009e045c741ea924d1294b5e1aa5c60bb50b03d966d34"
+}
