@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-lately-bass",
+  "edition": "2024-04-09",
+  "name": "FreePats Lately Bass",
+  "description": "Simulation of the Yamaha TX81Z bass sound Lately Bass, made with Dexed",
+  "author": "Yingchun Soul (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Yingchun Soul (FreePats project)",
+  "sourceSha256": "466897ab10136f9745d35fffd385f8e0fde41ca4df3a89fb482333038f825028",
+  "splitterVersion": 2,
+  "pullRequest": 66,
+  "commit": "810a6c193fdcece9f185baee4830de7919547917",
+  "acceptedAt": "2026-12-25T04:15:52.348Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.66.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "lately-bass",
+      "name": "Lately Bass",
+      "format": "sf3",
+      "sha256": "2d1f979abd23ebd762270c743df1d2e62343f360400dcd7f69a2b3d077ac7d86",
+      "sound": "28c9cbadeb747fb241431f7b20115322",
+      "samples": [
+        "012a69eddd4e6341fcedfc483b256248",
+        "12c560c1fac0ee3cd337e850e1663ca0",
+        "283fa4fbe7bf9bdea55b72a37bacfadc",
+        "4fe63cbbe4b8e7279997829a4147d5c4",
+        "7be295cdee16c1dc7f468515313d3992",
+        "91c883c444b79b252b7dc5b743e1f9ed",
+        "9287c6a15b50d86f06a3c6af0915ef71",
+        "94c4eabbe74c7f1639187e770d76ae1c",
+        "98787cccf146d6eb5195f380dd7c1cd2",
+        "a5ba3b855f9a40a05ee8bc6a57ed55f3",
+        "c77273aa206b40a05ec210f9f4655e34"
+      ]
+    }
+  ]
+}
