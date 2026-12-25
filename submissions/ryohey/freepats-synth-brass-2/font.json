@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-brass-2",
+  "edition": "2024-06-10",
+  "name": "FreePats Synth Brass 2",
+  "description": "Imitation of a Yamaha DX7 brass sound, recorded from the software synthesizer Dexed",
+  "author": "Strix SoundFont Team, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Strix SoundFont Team, Roberto (FreePats project)",
+  "sourceSha256": "b2a1ee46475d706d34315b03777968410c404d09cf5741210b778edb3aa75eee"
+}
