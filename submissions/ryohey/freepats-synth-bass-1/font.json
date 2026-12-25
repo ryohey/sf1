@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-bass-1",
+  "edition": "2019-07-23",
+  "name": "FreePats Synth Bass 1",
+  "description": "Synth bass made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "a7b7105531fc245aa66308df0f316ae0eb7b4c7c09451ab78c3f80b52171d43c"
+}
