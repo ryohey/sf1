@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-sci-fi",
+  "edition": "2020-05-17",
+  "name": "FreePats Synth Sci-Fi",
+  "description": "Sci-fi synth effect made with Surge",
+  "author": "快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "sourceSha256": "2c4bfbb66da355a9946c15b3845c4a494e9245405befac69fd2760cc033fa805"
+}
