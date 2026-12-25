@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-finger-bass-yr",
+  "edition": "2019-09-30",
+  "name": "FreePats Finger Bass YR",
+  "description": "Yamaha RBX bass guitar played with the fingers",
+  "author": "Andrea Biasior, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Andrea Biasior, Roberto (FreePats project)",
+  "sourceSha256": "bd1332696f61c0cb254ce7f202fb6b945ff46ccb1dcdd62e345a50bde3afb165"
+}
