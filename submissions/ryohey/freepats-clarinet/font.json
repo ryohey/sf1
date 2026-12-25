@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-clarinet",
+  "edition": "2019-08-18",
+  "name": "FreePats Clarinet",
+  "description": "Clarinet recorded with one microphone near the bell, with sustain loops",
+  "author": "Tyler Dence, Kaili Dence, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Tyler Dence, Kaili Dence, Roberto (FreePats project)",
+  "sourceSha256": "b5324e7659c2b5994f5e2020e4de3706462bfeec8a79d488f9759eb03aa2ccb9"
+}
