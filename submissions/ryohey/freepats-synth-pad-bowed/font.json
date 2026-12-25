@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-pad-bowed",
+  "edition": "2019-07-19",
+  "name": "FreePats Synth Pad Bowed",
+  "description": "Bowed synth pad made with ZynAddSubFX / Yoshimi",
+  "author": "Strix SoundFont Team, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Strix SoundFont Team, Roberto (FreePats project)",
+  "sourceSha256": "d20b2c26757c58665f83850515d68a7ecee11a87103f849be2406f026f9cf52a"
+}
