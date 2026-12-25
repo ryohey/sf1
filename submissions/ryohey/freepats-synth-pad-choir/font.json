@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-pad-choir",
+  "edition": "2020-05-16",
+  "name": "FreePats Synth Pad Choir",
+  "description": "Choir synth pad made with ZynAddSubFX",
+  "author": "快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "sourceSha256": "8688e074a15a40f2d9a251f9a642f67f91b1667ba6f4a1e765b9ee7347260c2d"
+}
