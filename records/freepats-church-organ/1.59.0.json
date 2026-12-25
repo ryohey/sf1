@@ -1,0 +1,53 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-church-organ",
+  "edition": "2019-09-24",
+  "name": "FreePats Church Organ Emulation",
+  "description": "Pipe organ recorded from the software synthesizer Aeolus",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "15b8d2baf6cd996c602040553e1aa30fe3143199c5c91aa5f8a00b51670ed85a",
+  "splitterVersion": 2,
+  "pullRequest": 59,
+  "commit": "500df47718d714dfb057c5034a0b480b99453fad",
+  "acceptedAt": "2026-12-25T03:44:28.661Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.59.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "church-organ-emulat",
+      "name": "Church organ emulat",
+      "format": "sf3",
+      "sha256": "50413da8276548929d869a7d4e40f38c228476294c2445a9cee9f14f1bf6a3d0",
+      "sound": "a582f9321674c0541017a4422c65108b",
+      "samples": [
+        "10581eb44ba63769a4d8e1abaf611ddf",
+        "1bdcc859d9a91b86608ef6339b66ee03",
+        "22ad4b4ac57aa9b5b878ab72b59d1c3b",
+        "2432fd7bfc747609554bb9c50b66182e",
+        "2a9face5c12dcace2b8cbf4f3921675f",
+        "3c19dee31932230e63693f8b1dfac143",
+        "3f8e00fd2a68e842e53fe1c31db46909",
+        "4255161423d1b2083b0ca56916901473",
+        "69f1a54d19bdcbf572e2bf33336cad66",
+        "6a5d55c81cfcc05648c38db356e97963",
+        "7624edd2fc2458a30a3ad953867301cb",
+        "76a260527b8934baf876becbcda04818",
+        "7b6e926d6941e18d7d9602f5ea5d093d",
+        "817703fe35e44d4abdfcc96fd00eb79f",
+        "96937a2987d98ffaf354d71eef668ba8",
+        "9f20a849c0704bb4d970b54c04b2b39c",
+        "aa97aaa44e7157eeb660b412ab9bcd07",
+        "ab0ab784b17e00a902b2509e9cec7679",
+        "b084ec748fe26d93243a5fb5bb1c13af",
+        "c398551392fc017bd99500b1a3597590",
+        "de180c29bff8cb0a00e08966f0dc393f",
+        "f2bd2dd84a48c2f6815573e1edbbb72f"
+      ]
+    }
+  ]
+}
