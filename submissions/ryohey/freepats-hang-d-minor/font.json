@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-hang-d-minor",
+  "edition": "2022-03-30",
+  "name": "FreePats Hang in D Minor",
+  "description": "Hang tuned in D minor, with only the notes of the real instrument: A3, C4, D4, E4, F4, G4, A4, Bb4, C5, D5",
+  "author": "Gonzalo and Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2022 Gonzalo and Roberto (FreePats project)",
+  "sourceSha256": "6148308e484754c6a5468b344e46ed7b118ae73e12cb20231e2425e2beeef7f5"
+}
