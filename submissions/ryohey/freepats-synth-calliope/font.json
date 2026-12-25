@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-calliope",
+  "edition": "2020-05-12",
+  "name": "FreePats Synth Lead Calliope",
+  "description": "Calliope synth lead made with Hexter and ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Roberto (FreePats project)",
+  "sourceSha256": "dd30f0ac40c2ef479ab6caed028834f9fc131291b7cc119c7bf85740e400641c"
+}
