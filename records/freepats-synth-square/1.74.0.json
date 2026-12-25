@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-square",
+  "edition": "2020-05-12",
+  "name": "FreePats Synth Lead Square",
+  "description": "Square wave synth lead made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Roberto (FreePats project)",
+  "sourceSha256": "472a3480e03022b815eb9b923db9f88d85938e247007e4b14509178fe77b4b8f",
+  "splitterVersion": 2,
+  "pullRequest": 74,
+  "commit": "1f7b3e7e6a49f3957520bcd3008a8bd3b0cc03b0",
+  "acceptedAt": "2026-12-25T04:56:04.635Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.74.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-square",
+      "name": "Synth Square",
+      "format": "sf3",
+      "sha256": "2b24f2592db6f744c3e398093d85b1cdf49bc6fa24bc74a55e2a216328168052",
+      "sound": "30c4d2a98aede4b5d5841c7e65e573cb",
+      "samples": [
+        "00d7798758e27f050d1cb0fc19c25d99",
+        "177f0c03e0dfdfad8797c2f25ee8a64d",
+        "2831ff0808f4fad01c1791ca280241f9",
+        "3282c2e96c7de188b15045e72e83763e",
+        "35c2cc291f83bc0e7b6bab5290785b7d",
+        "3e5b6380ef90a120bf91f50248694a40",
+        "4c8db2ed19b1b93648b805718b7f0666",
+        "55384434d20098de5f774b667980d559",
+        "69c5d4384c5c514766090191851d19e4",
+        "72999c333ef1fff66a014e2ccd84d873",
+        "7c8ecd489755a62d909ea1f0a46c26c6",
+        "8c9cfde8b486f994c415cefa7eda8e61",
+        "950f7922b9811c1a889f8551512ab83a",
+        "993a4670fa289872f6222e3fb38b0508",
+        "9f41d9ab275d655b983d928881cc2e05",
+        "c73b6784a88a365ee6c7d9e77e899e36",
+        "c970bc4573c38e0a2601a015e066d8f7",
+        "f75cc8dd12736f80de58689a22afe7fd",
+        "fa7504a1b908d844e22aebc6fd7293a7"
+      ]
+    }
+  ]
+}
