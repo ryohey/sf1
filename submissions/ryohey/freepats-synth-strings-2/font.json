@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-strings-2",
+  "edition": "2020-05-28",
+  "name": "FreePats Synth Strings 2",
+  "description": "Synth strings made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Roberto (FreePats project)",
+  "sourceSha256": "31dcd7a7eedf07088f091bc3722ab9fb40d7954d2f9476493195d9990792469e"
+}
