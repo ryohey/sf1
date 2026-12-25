@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-soundtrack",
+  "edition": "2020-05-21",
+  "name": "FreePats Synth Soundtrack",
+  "description": "Soundtrack synth effect made with ZynAddSubFX",
+  "author": "快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 快乐爱的小精灵 (Elf of Happy and Love), Roberto (FreePats project)",
+  "sourceSha256": "8e99bdb95211875199b1d9b11c6e2650b6607af77cfe1dd4f9a6e3ed63101e33"
+}
