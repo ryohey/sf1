@@ -1,6 +1,8 @@
 import { expect, test } from "vitest"
 import type { GitHub, PullRequest, TreeEntry } from "../src/ci/github.ts"
 import { selectReviewed, selectSubmission } from "../src/ci/select.ts"
+import { limits } from "../src/font.ts"
+import type { FontRecord } from "../src/records.ts"
 
 const now = new Date("2026-01-01T00:00:00Z")
 const blob = (path: string, rest: Partial<TreeEntry> = {}): TreeEntry => ({
@@ -28,6 +30,7 @@ function fakeGitHub(items: FakePullRequest[]) {
       draft: false,
       changed_files: 2,
       user: { login: "alice", id: 1 },
+      author_association: "NONE",
       head: { sha: `commit-${i}` },
       labels: [],
       ...rest,
@@ -94,6 +97,33 @@ test.each<[string, FakePullRequest]>([
   const selection = await selectSubmission(github, [], [], now)
   expect(selection?.submission).toBeInstanceOf(Error)
   expect(downloads).toEqual([])
+})
+
+test("only maintainers and contributors have no daily limit", async () => {
+  const records = Array.from(
+    { length: limits.submissionsPerDay },
+    () => ({ ownerId: 1, acceptedAt: now.toISOString() }) as FontRecord,
+  )
+  const isSelected = async (author_association: string) => {
+    const { github } = fakeGitHub([{ author_association }])
+    return (await selectSubmission(github, records, [], now)) !== null
+  }
+  for (const association of [
+    "OWNER",
+    "MEMBER",
+    "COLLABORATOR",
+    "CONTRIBUTOR",
+  ]) {
+    expect(await isSelected(association)).toBe(true)
+  }
+  for (const association of [
+    "NONE",
+    "FIRST_TIMER",
+    "FIRST_TIME_CONTRIBUTOR",
+    "MANNEQUIN",
+  ]) {
+    expect(await isSelected(association)).toBe(false)
+  }
 })
 
 test("rejects blocked accounts", async () => {

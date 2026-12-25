@@ -4,6 +4,8 @@ export interface PullRequest {
   changed_files: number
   /** Null when the account was deleted */
   user: { login: string; id: number } | null
+  /** How the user is connected to the repository, such as "MEMBER" or "NONE" */
+  author_association: string
   head: { sha: string }
   labels: { name: string }[]
 }
