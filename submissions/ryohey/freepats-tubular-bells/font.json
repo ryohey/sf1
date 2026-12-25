@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-tubular-bells",
+  "edition": "2024-11-30",
+  "name": "FreePats Tubular Bells",
+  "description": "Tubular bells, made with samples from the Versilian Community Sample Library",
+  "author": "Versilian Studios, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Versilian Studios, Roberto (FreePats project)",
+  "sourceSha256": "29165c740478c6d87136e4b4ddb9134ad97555f829cc5b6d6fdfcfa2b20cb565"
+}
