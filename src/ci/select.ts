@@ -7,6 +7,17 @@ import type { SelectedPullRequest } from "./result.ts"
 /** Pull requests with this label wait for a maintainer */
 export const reviewLabel = "needs-review"
 
+/**
+ * People that somebody trusted before: with access to the repository, or with a
+ * merged pull request. Submissions do not count, because they are not merged.
+ */
+const contributorAssociations = [
+  "OWNER",
+  "MEMBER",
+  "COLLABORATOR",
+  "CONTRIBUTOR",
+]
+
 export interface Selection {
   pullRequest: SelectedPullRequest
   /** The files, or why there is nothing to look at */
@@ -25,7 +36,8 @@ export async function selectSubmission(
       item.draft ||
       item.user === null ||
       item.labels.some((label) => label.name === reviewLabel) ||
-      isOverDailyLimit(item.user, records, now)
+      (!contributorAssociations.includes(item.author_association) &&
+        isOverDailyLimit(item.user, records, now))
     ) {
       continue
     }

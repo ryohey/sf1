@@ -38,7 +38,7 @@ export const limits = {
   sourceBytes: 250 * 1024 * 1024,
   /** jsDelivr refuses npm packages above 150 MB */
   packageBytes: 150_000_000,
-  /** Accepted per user in 24 hours */
+  /** Accepted per user in 24 hours, except from maintainers and contributors */
   submissionsPerDay: 10,
 }
 

@@ -38,6 +38,7 @@ closed and not merged, so SoundFonts do not fill the history of the repository.
 | Submitting for somebody else | The directory must be the login of the author. |
 | Taking over a name | Only the account that holds it can submit. The account id counts, because logins can be registered again. |
 | Pushing another commit after a review | A review is for one commit hash. |
+| Flooding the registry | 10 submissions per account in 24 hours. Others wait. Only people with access to the repository or a merged pull request have no limit. |
 | Blocking the queue | A run that fails labels its pull request `needs-review`, and the next one continues. |
 
 ## What a program cannot decide
