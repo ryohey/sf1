@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-picked-bass-yr",
+  "edition": "2019-09-30",
+  "name": "FreePats Picked Bass YR",
+  "description": "Yamaha RBX bass guitar played with a pick",
+  "author": "Andrea Biasior, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Andrea Biasior, Roberto (FreePats project)",
+  "sourceSha256": "b16f6666486f42c6c4bde19a62462f0cda8b0f1d0ce72ad8ec51a557118d03ae",
+  "splitterVersion": 2,
+  "pullRequest": 45,
+  "commit": "e4f1429eeaf4b59e9b79749cd3383614ac5fb66b",
+  "acceptedAt": "2026-12-25T02:30:23.025Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.45.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "picked-bass-yr",
+      "name": "Picked Bass YR",
+      "format": "sf3",
+      "sha256": "50814ae73e1522c00ca9965ed0f37c8923ddd96cee5c026dad4b7bcc7b0f1792",
+      "sound": "08588e774bc10d1824b8b5649759b2bf",
+      "samples": [
+        "111e0b357c60e1ef375d0d8c508f14af",
+        "3c279dffbd519678e827ee22c3a67895",
+        "41956ee20fab2a414dad41b9995ca498",
+        "7cb61ac6cc3bd37c1545115e932e252f",
+        "84c8e4dd1af718789aceb0282346fc84",
+        "9b48b0a4cb4f59e7a781d6f285340f92",
+        "ad4648049be191e6bbab50a0bebf7996",
+        "bb6b93ca5ae73a8b9ba95560ac7ce142",
+        "cee2174527a88ce9bc0c4eaac63bdfe0",
+        "cfe50ebf7812c83b13510222c0d91bf5",
+        "d78804595ad59280f1764737a70f1f6d",
+        "ddb43751e9161e4a07091a384d6da47c",
+        "ecd84938abfd1be0cf69de1729982fbf"
+      ]
+    }
+  ]
+}
