@@ -86,11 +86,11 @@ jobs:
         with:
           name: result
           path: result
-      - run: node src/ci/main-publish.ts result/package @sf1/soundfonts "1.$NUMBER.0"
+      - run: node src/ci/main-publish.ts result/package @sf1/soundfonts "$VERSION"
         env:
-          NUMBER: ${{ fromJSON(needs.verify.outputs.pull_request).number }}
+          VERSION: ${{ fromJSON(needs.verify.outputs.pull_request).packageVersion }}
 
-  record:
+  merge:
     needs: [verify, publish]
     # Also after a failure, which has to be reported
     if: ${{ !cancelled() && needs.verify.outputs.pull_request != '' }}
@@ -101,11 +101,12 @@ jobs:
       issues: write
       pull-requests: write
     outputs:
-      recorded: ${{ steps.record.outputs.recorded }}
+      merged: ${{ steps.merge.outputs.merged }}
     steps:
       - uses: actions/checkout@v7
         with:
           ref: main
+          persist-credentials: false
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
         with:
@@ -113,13 +114,13 @@ jobs:
           package-manager-cache: false
       - run: pnpm install --frozen-lockfile
       - uses: actions/download-artifact@v8
-        # Missing if verify failed. main-record.ts reports that.
+        # Missing if verify failed. main-merge.ts reports that.
         continue-on-error: true
         with:
           name: result
           path: result
-      - id: record
-        run: node src/ci/main-record.ts result/result.json
+      - id: merge
+        run: node src/ci/main-merge.ts result/result.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PULL_REQUEST: ${{ needs.verify.outputs.pull_request }}
@@ -127,9 +128,9 @@ jobs:
 
   # One run handles one pull request, and only one more run can wait
   next:
-    needs: record
+    needs: merge
     # Not after a failure: the same pull request would come again
-    if: ${{ !cancelled() && needs.record.result == 'success' }}
+    if: ${{ !cancelled() && needs.merge.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -140,9 +141,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   build-index:
-    needs: record
-    # Even if the comment failed after the record was saved
-    if: ${{ !cancelled() && github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && (inputs.publish_index || needs.record.outputs.recorded == 'true') }}
+    needs: merge
+    if: ${{ !cancelled() && github.repository == 'sf1-registry/soundfonts' && github.ref == 'refs/heads/main' && (inputs.publish_index || needs.merge.outputs.merged == 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -188,11 +188,11 @@ jobs:
       - run: node src/ci/main-publish.ts index @sf1/index "1.${{ github.run_number }}.${{ github.run_attempt }}"
 
   delivery:
-    needs: [verify, record, publish-index]
-    if: ${{ !cancelled() && needs.publish-index.result == 'success' && needs.record.outputs.recorded == 'true' }}
+    needs: [verify, merge, publish-index]
+    if: ${{ !cancelled() && needs.publish-index.result == 'success' && needs.merge.outputs.merged == 'true' }}
     permissions:
       contents: read
     uses: ./.github/workflows/delivery.yml
     with:
       index_version: 1.${{ github.run_number }}.${{ github.run_attempt }}
-      package_version: 1.${{ fromJSON(needs.verify.outputs.pull_request).number }}.0
+      package_version: ${{ fromJSON(needs.verify.outputs.pull_request).packageVersion }}

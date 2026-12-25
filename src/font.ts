@@ -30,7 +30,8 @@ export const limits = {
   zones: 4096,
   /** Length of one sample in frames: ten minutes at 48 kHz */
   sampleFrames: 48000 * 600,
-  fontJsonBytes: 16 * 1024,
+  /** The largest SoundFonts have about 0.4 MB */
+  recordBytes: 4 * 1024 * 1024,
   /** Characters */
   description: 300,
   /** GitHub warns above 50 MB and refuses files above 100 MB */
@@ -55,7 +56,10 @@ const slug = (max: number) =>
   z
     .string()
     .max(max)
-    .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+    .regex(
+      /^[a-z0-9]+(-[a-z0-9]+)*$/,
+      "can only have lower-case letters, digits and single hyphens between them",
+    )
 
 export const fontIdSchema = slug(50)
 /** A GitHub login in lower case */
@@ -78,13 +82,10 @@ export const fontInfoSchema = z.strictObject({
 })
 export type FontInfo = z.infer<typeof fontInfoSchema>
 
-/** Content of font.json in a submission */
-export const submittedFontSchema = z.strictObject({
-  formatVersion: z.literal(1),
-  ...fontInfoSchema.shape,
-  sourceSha256: sha256Schema,
-})
-export type SubmittedFont = z.infer<typeof submittedFontSchema>
+export interface SubmittedFont extends FontInfo {
+  formatVersion: 1
+  sourceSha256: string
+}
 
 /** Makes text from a SoundFont safe to show, whatever is in it. */
 export const toPrintable = (name: string) =>

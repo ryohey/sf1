@@ -34,6 +34,10 @@ remove its files as below.
 Pull requests with the label `needs-review` wait for a maintainer. The comment has the command
 that accepts the commit. To try again without accepting, remove the label. To refuse, close it.
 
+Do not merge SoundFonts by hand: they would not be published, and any other way than "Squash and
+merge" would put the original into the history of `main` for good. To rule that out, only allow squash
+merging in the settings of the repository.
+
 ## Correcting a description
 
 Change it in the record, and publish the index again as above. The npm package of that version

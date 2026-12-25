@@ -11,7 +11,7 @@ import {
   shortName,
   sourceName,
 } from "../records.ts"
-import { readSubmission } from "../submission.ts"
+import { joinSourceParts, sourceDirectory } from "../submission.ts"
 import { checkArchive, releaseTagOf } from "./archive.ts"
 import { requireEnv } from "./env.ts"
 import { createGitHub } from "./github.ts"
@@ -66,15 +66,19 @@ async function archive(record: FontRecord) {
   console.log(`Archived ${tag}`)
 }
 
-async function downloadSource({ commit, owner, id }: FontRecord) {
-  const entries = await listDirectory(github, commit, [
-    "submissions",
-    owner,
-    id,
-  ])
+async function downloadSource(record: FontRecord) {
+  const { commit, owner, id, sourceSha256 } = record
+  const entries = await listDirectory(
+    github,
+    commit,
+    sourceDirectory(owner, id),
+  )
   const files = new Map<string, Uint8Array>()
   for (const entry of entries ?? []) {
-    files.set(entry.path, await github.getBlob(entry.sha))
+    // Early submissions have a font.json next to the parts
+    if (entry.path !== "font.json") {
+      files.set(entry.path, await github.getBlob(entry.sha))
+    }
   }
-  return readSubmission(files).source
+  return joinSourceParts(files, sourceSha256)
 }

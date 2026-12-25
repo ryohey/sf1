@@ -1,7 +1,11 @@
 import type { SubmittedFont } from "./font.ts"
-import { limits } from "./font.ts"
 import { holderOf, type NameTransfers } from "./names.ts"
-import { type FontRecord, samplesOf, shortName } from "./records.ts"
+import {
+  type FontRecord,
+  type RelatedFonts,
+  samplesOf,
+  shortName,
+} from "./records.ts"
 import { type SplitInstrument, splitterVersion } from "./split.ts"
 
 export interface Submitter {
@@ -20,17 +24,11 @@ const suspiciousOverlap = 0.1
 
 /** Checks what can be told before the SoundFont is read. */
 export function checkOwnership(
-  owner: string,
   font: Pick<SubmittedFont, "id" | "sourceSha256">,
   submitter: Submitter,
   records: readonly FontRecord[],
   transfers: NameTransfers,
 ) {
-  if (owner !== submitter.login.toLowerCase()) {
-    throw new RejectedError(
-      `the directory is "${owner}", but the pull request is from "${submitter.login}"`,
-    )
-  }
   const holder = holderOf(font.id, records, transfers)
   if (holder !== undefined && holder.ownerId !== submitter.id) {
     throw new RejectedError(
@@ -51,16 +49,44 @@ export function checkOwnership(
   }
 }
 
-export function isOverDailyLimit(
-  submitter: Submitter,
+const hour = 60 * 60 * 1000
+const maxClockError = hour / 6
+const maxAge = 30 * 24 * hour
+
+/**
+ * The time in a record comes from the submitter. It decides the version of the
+ * package and the order of the files under a name, so it has to be plausible.
+ */
+export function checkTime(
+  id: string,
+  acceptedAt: string,
+  packageVersion: string,
   records: readonly FontRecord[],
   now: Date,
+  isReviewed: boolean,
 ) {
-  const since = now.getTime() - 24 * 60 * 60 * 1000
-  const recent = records.filter(
-    (r) => r.ownerId === submitter.id && Date.parse(r.acceptedAt) > since,
-  )
-  return recent.length >= limits.submissionsPerDay
+  const time = Date.parse(acceptedAt)
+  const age = now.getTime() - time
+  if (
+    // Other ways to write the same time would sort differently
+    new Date(time).toISOString() !== acceptedAt ||
+    age < -maxClockError ||
+    // A review can take long
+    (age > maxAge && !isReviewed) ||
+    records.some(
+      (r) =>
+        r.id === id && r.removed === undefined && r.acceptedAt > acceptedAt,
+    )
+  ) {
+    throw new RejectedError(
+      `the time in the record, ${acceptedAt}, is wrong or too long ago. Check your clock and submit again.`,
+    )
+  }
+  if (records.some((r) => r.packageVersion === packageVersion)) {
+    throw new RejectedError(
+      "another SoundFont was submitted in the same second. Please submit again.",
+    )
+  }
 }
 
 /**
@@ -72,7 +98,7 @@ export function compareWithRecords(
   instruments: readonly SplitInstrument[],
   records: readonly FontRecord[],
   isReviewed: boolean,
-): FontRecord["related"] {
+): RelatedFonts {
   const sounds = instruments.map((i) => i.fingerprint.sound)
   const samples = new Set(instruments.flatMap((i) => i.fingerprint.samples))
   const others = records.filter((r) => r.id !== font.id)

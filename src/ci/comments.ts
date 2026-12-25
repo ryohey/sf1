@@ -1,4 +1,4 @@
-import { type FontRecord, shortName } from "../records.ts"
+import { type FontRecord, type RelatedFonts, shortName } from "../records.ts"
 
 /**
  * Messages can quote a submission. In a code block nothing of it becomes a
@@ -12,7 +12,7 @@ export const commentOnRejected = (message: string) =>
 
 ${quote(message)}
 
-You can correct it and run \`pnpm sf1 submit\` again.`
+You can correct it and run \`pnpm sf1\` again.`
 
 export const commentOnReview = (
   message: string,
@@ -28,17 +28,15 @@ To accept this commit, a maintainer runs:
 gh workflow run accept.yml -f pull_request=${pullRequest} -f commit=${commit}
 \`\`\``
 
-export function commentOnAccepted(record: FontRecord) {
-  const related = record.related.map(
+export function commentOnAccepted(record: FontRecord, related: RelatedFonts) {
+  const fonts = related.map(
     (r) => `- \`${r.font}\` (${Math.round(r.sharedSamples * 100)}%)`,
   )
   return `Published as \`${shortName(record)}\`, with ${record.instruments.length} instruments:
 https://www.npmjs.com/package/${record.package}/v/${record.packageVersion}
 ${
-  related.length === 0
+  fonts.length === 0
     ? ""
-    : `\nSome samples are also in these SoundFonts:\n\n${related.join("\n")}\n`
-}
-The pull request is closed instead of merged, because the SoundFont itself does not go into
-the history of this repository.`
+    : `\nSome samples are also in these SoundFonts:\n\n${fonts.join("\n")}\n`
+}`
 }

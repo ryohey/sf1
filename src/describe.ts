@@ -15,7 +15,7 @@ export function describeSoundFont(
 }
 
 /** The lines of a text in the INFO list that are not empty */
-function readInfo(source: Uint8Array, id: string): string[] {
+export function readInfo(source: Uint8Array, id: string): string[] {
   const view = new DataView(source.buffer, source.byteOffset, source.byteLength)
   let text: string
   try {
