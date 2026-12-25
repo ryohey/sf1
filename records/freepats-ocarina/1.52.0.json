@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-ocarina",
+  "edition": "2024-10-02",
+  "name": "FreePats Ocarina",
+  "description": "Ocarina recorded in 2019",
+  "author": "Xavimart, Gonzalo and Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Xavimart, Gonzalo and Roberto (FreePats project)",
+  "sourceSha256": "e92c42a68cb738663748ce512dfbc7f18c3c3ea38d12df9ce165b249e6da6bc6",
+  "splitterVersion": 2,
+  "pullRequest": 52,
+  "commit": "d76cb79f7ba0dbda809af3ccca3955cfcaa22de7",
+  "acceptedAt": "2026-12-25T03:07:37.624Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.52.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "ocarina",
+      "name": "Ocarina",
+      "format": "sf3",
+      "sha256": "2a42df6fedc0ec6b5d7900299f5a5a0be66c081db74067839da8dbe7df8f68cd",
+      "sound": "14e6d0a44d02044c032f490d8ed88861",
+      "samples": [
+        "039b85983e8d607a47781b07883b9854",
+        "0f92292ef44867a4cf9e2f0e439f5268",
+        "3921c86426d52c66cda6822e1ed80299",
+        "417da6084095de34a6530a72baffb0eb",
+        "43ddfa4d486430498c5298f557107149",
+        "44a89f0412e95095e18da9e5aa9313e2",
+        "5274fa63865b67e8df53da9ef7b971f1",
+        "83134758dcd8a421cfe5480021855cfc",
+        "8cff90ec317909a5b2ad1a23c6f1ec13",
+        "b2ce608e5dfe5b114d60a8a43fe64263",
+        "fa754f1d38a988417cdc46b9f6afd7a5",
+        "fa918f7c3ef1ab308164af55dc9554cc"
+      ]
+    }
+  ]
+}
