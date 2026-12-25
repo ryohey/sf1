@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-concert-harp",
+  "edition": "2020-07-02",
+  "name": "FreePats Concert Harp",
+  "description": "Concert harp, made with samples from the Versilian Community Sample Library",
+  "author": "Versilian Studios, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Versilian Studios, Roberto (FreePats project)",
+  "sourceSha256": "cb5f6b48cff7efd45bf8d302272f76410833034cfbf327c9be954bd5b4a6fc66"
+}
