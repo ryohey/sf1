@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-drawbar-organ",
+  "edition": "2019-07-12",
+  "name": "FreePats Drawbar Organ Emulation",
+  "description": "Electromechanical organ recorded from the software synthesizer setBfree",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "200b7d762fb1d4d7dbee34760a768319c7548e94b1a6ba76108f0702888b33ce",
+  "splitterVersion": 2,
+  "pullRequest": 60,
+  "commit": "c3497648d4a838c2c3f815d403591860ff3333e8",
+  "acceptedAt": "2026-12-25T03:48:18.872Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.60.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "drawbar-organ",
+      "name": "Drawbar organ",
+      "format": "sf3",
+      "sha256": "8305a6765bc0aeb0ea60877b2c7014ce0ce1043f19112f307edc8400f17eccfe",
+      "sound": "c8c74a5ce6dafb0ff16f3d2d83287224",
+      "samples": [
+        "1631f8c68bd265060844089481b28978",
+        "2287b0fd81f47fdbbaee01eb8278b916",
+        "363bc8754dade15d4338940d08bdbedc",
+        "4a55de962dce91de9c905dfc47d922b8",
+        "4aaa09dd9619dfa2386bc043de0a0cce",
+        "50d465d6d601eacfc7e9db628e0eb152",
+        "636e9ab1c30693187711f018fb678a5a",
+        "6a98cd7cdd4aabe35b5d9dc9520bc50e",
+        "6ee86cc5b25baad0855f0d4795019e8d",
+        "6fc23890f3b1acc1c511cc3cc93d3755",
+        "8343230b65896e72d7d4f583ccc0a09c",
+        "8348815ad669b637cd9f71a2b46ed2cc",
+        "9ba66c5f2abd73fbc9ac6f1c7ec10657",
+        "a4246d21628a49e8764b61403cc4564f",
+        "b4d7ca77f2d6b50e80ef7dc400180b8a",
+        "dd5f2c365bf73833ae00d88373a4598e"
+      ]
+    }
+  ]
+}
