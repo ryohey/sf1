@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-ukulele",
+  "edition": "2026-08-11",
+  "name": "FreePats Ukulele",
+  "description": "Flight Fireball tenor ukulele, with a body tap and a muted strum",
+  "author": "Mateusz Dąbrowski (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2026 Mateusz Dąbrowski (FreePats project)",
+  "sourceSha256": "7dea9ce3976980cd52d009e045c741ea924d1294b5e1aa5c60bb50b03d966d34",
+  "splitterVersion": 2,
+  "pullRequest": 47,
+  "commit": "0ee759eb90c67b88cd8b17e0dd4d25e00e27b7e6",
+  "acceptedAt": "2026-12-25T02:40:51.780Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.47.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "ukulele",
+      "name": "Ukulele",
+      "format": "sf3",
+      "sha256": "ff025e6c96e2e000f795dd8e26b3cac28657700131b2d68a9f4688997d82e448",
+      "sound": "7c6f1dd2d1861662384f994c81d5043c",
+      "samples": [
+        "1685ef2f100933105ab18bfa3c1ade55",
+        "2123ed5ae8e68cffc53c3e3c5dafc602",
+        "2da55266e0a534423dd45b0169bdf0ac",
+        "34129905d98e464f02be412a4fde6845",
+        "36e60e123998138811a9a88c0bd666ea",
+        "59f888eba4ee4024b84ce426e2d5fccb",
+        "74e121f6489f2909588ff70d09bef465",
+        "849889d32eaad0300bbc3a0d855c4139",
+        "8bdc72cbdc017e7c83237b5a2db22bc9",
+        "91ab8156326c8a4913b7a21caf23131e",
+        "d70952c91fd0c3303e96e4d679de6a44",
+        "d9b5a13175e2c25b8ef1d3b7d19b863e",
+        "ed070e30fd1a700712e448affb662d44",
+        "f6b1a92ebc75e095fabc3a6f140e5b6f",
+        "f73cc73250a1fc64fdba1f1935f9af03"
+      ]
+    }
+  ]
+}
