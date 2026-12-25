@@ -1,0 +1,52 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synthesizer-percussion",
+  "edition": "2022-07-18",
+  "name": "FreePats Synthesizer Percussion",
+  "description": "Drum sounds like those of analog synthesizers, made with Yoshimi and Geonkick",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2022 Roberto (FreePats project)",
+  "sourceSha256": "b732f685ec460dc18e88a45dd150240d3bf50198d6a09f09483babd6a9fb4c31",
+  "splitterVersion": 2,
+  "pullRequest": 63,
+  "commit": "5e82164fcbead5b6dea2bc1ece69ee86e1f2d373",
+  "acceptedAt": "2026-12-25T04:01:51.899Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.63.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synthesizer-percuss",
+      "name": "Synthesizer percuss",
+      "format": "sf3",
+      "sha256": "8ffba6d6670415a9fc94d332f1bd4839107d1d6770f38e0f0de4ba6478ace95b",
+      "sound": "4031c90c9d2b1846ee0422f7f5f939ab",
+      "samples": [
+        "08bd23e0d021ea50914b439eeb9319f5",
+        "20b46b021a62cbc88b65cc6a320da75b",
+        "2cc07fe66c70cb8522fb44500ce026ba",
+        "35ac160f20c824aec3aeb9e5b1106021",
+        "38d3932df0b103dab1d7f82930d7a460",
+        "3b17bcdcbf325cdc95b477fbe8c3d96b",
+        "3b3d8f9920ac0cdc4a97a82f2e2fb8ab",
+        "3bf08a2f5d0786ea11f54f1dc738302b",
+        "849c165bb841596dba4025f088425450",
+        "8deb049183fdeb281fc6bab4894ce188",
+        "9cf7677698c24138ced6b708a64d9660",
+        "b72a3e241bcc2fc58c5eb624b094b2ef",
+        "b97f18b658dfac08c82153f205f6c774",
+        "bb395ece39506e497b5232a5fcaf6882",
+        "c4928e4fcaeb0cd3d040a90102a42be7",
+        "c92fd18054f276a55b4bb8bcc3d56dd3",
+        "c97cc58cbdb17af8a9399b0dd1bfb235",
+        "ce3f7388140f7b2fb3fc84675647cf3c",
+        "ded6888c5dd79c1f0f3d21963a630b7e",
+        "e3b91c406841b1d2bb99a4f38fea934f",
+        "e7ab8b7d11171af40084a23b577fe492"
+      ]
+    }
+  ]
+}
