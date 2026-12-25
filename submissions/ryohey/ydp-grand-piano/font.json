@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "ydp-grand-piano",
+  "edition": "2016-08-04",
+  "name": "YDP Grand Piano",
+  "description": "Grand Piano",
+  "author": "Zenph Studios, Roberto (FreePats project)",
+  "license": "CC-BY-3.0",
+  "copyright": "Zenph Studios; Roberto, FreePats project",
+  "sourceSha256": "8757076aecf80abdad1e8f8f6168370399b06f94481796986e6e75ceca09ad21"
+}
