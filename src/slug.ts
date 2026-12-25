@@ -5,7 +5,7 @@ export interface Patch {
   isDrum: boolean
 }
 
-function slugify(name: string) {
+export function slugify(name: string) {
   return name
     .normalize("NFKD")
     .replace(/\p{M}/gu, "")

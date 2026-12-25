@@ -4,14 +4,19 @@ import {
   SoundBankLoader,
 } from "spessasynth_core"
 import { beforeAll, describe, expect, test } from "vitest"
-import { acceptSubmission, type SubmissionContext } from "../src/accept.ts"
+import {
+  packageVersionOf,
+  prepareSubmission,
+  verifySubmission,
+} from "../src/accept.ts"
 import { checkArchive } from "../src/ci/archive.ts"
 import { commentOnRejected } from "../src/ci/comments.ts"
 import { checkDelivery } from "../src/ci/delivery.ts"
 import { describeSoundFont } from "../src/describe.ts"
 import type { FontInfo } from "../src/font.ts"
+import { limits } from "../src/font.ts"
 import { sha256 } from "../src/hash.ts"
-import { loadTransfers } from "../src/names.ts"
+import { loadTransfers, type NameTransfers } from "../src/names.ts"
 import {
   createFontIndex,
   createHashIndex,
@@ -21,12 +26,17 @@ import {
 import { loadRecommended, parseRecommended } from "../src/recommended.ts"
 import {
   type FontRecord,
+  formatRecord,
   loadRecords,
   samplesOf,
   sourceName,
 } from "../src/records.ts"
-import { isOverDailyLimit, NeedsReviewError } from "../src/review.ts"
-import { createSubmission } from "../src/submission.ts"
+import {
+  NeedsReviewError,
+  RejectedError,
+  type Submitter,
+} from "../src/review.ts"
+import { createSourceParts } from "../src/submission.ts"
 import { createTestBank } from "./test-bank.ts"
 
 const info: FontInfo = {
@@ -43,25 +53,24 @@ const bob = { login: "bob", id: 2 }
 let source: Uint8Array
 let accepted: FontRecord
 
-const context = (
-  submitter: SubmissionContext["submitter"],
-  records: FontRecord[] = [],
-): SubmissionContext => ({
-  owner: submitter.login.toLowerCase(),
+/** Later submissions come at a later time */
+const context = (submitter: Submitter, records: FontRecord[] = []) => ({
   submitter,
-  pullRequest: 7,
   commit: "a".repeat(40),
-  records,
-  transfers: {},
+  acceptedAt: `2026-01-01T09:30:0${records.length}.000Z`,
   isReviewed: false,
-  now: new Date("2026-01-01T00:00:00Z"),
+  registry: {
+    records,
+    transfers: {} as NameTransfers,
+    now: new Date("2026-01-01T10:00:00Z"),
+  },
 })
 
 const accept = (
   font: Partial<FontInfo>,
   data: Uint8Array,
-  ctx: SubmissionContext,
-) => acceptSubmission(createSubmission({ ...info, ...font }, data), ctx)
+  { registry, ...submission }: ReturnType<typeof context>,
+) => prepareSubmission({ ...info, ...font }, data, submission, registry)
 
 type Bank = ReturnType<typeof SoundBankLoader.fromArrayBuffer>
 
@@ -106,8 +115,7 @@ test("accepts a submission and records what is in it", () => {
   expect(accepted).toMatchObject({
     owner: "alice",
     ownerId: 1,
-    packageVersion: "1.7.0",
-    related: [],
+    packageVersion: "1.20260101.93000",
   })
   expect(accepted.instruments).toHaveLength(3)
   expect(samplesOf(accepted).size).toBe(1)
@@ -132,13 +140,13 @@ describe("copies and forks", () => {
   })
 
   test("a fork is accepted and names the original", async () => {
-    const { record } = await accept(
+    const { record, related } = await accept(
       { id: "fork" },
       fork(),
       context(bob, [accepted]),
     )
     expect(record.owner).toBe("bob")
-    expect(record.related).toEqual([{ font: "test", sharedSamples: 0.5 }])
+    expect(related).toEqual([{ font: "test", sharedSamples: 0.5 }])
   })
 
   test("a fork with another license waits for a person", async () => {
@@ -168,11 +176,14 @@ describe("ownership", () => {
 
   test("maintainers can give a name to someone else", async () => {
     const transfers = { test: { owner: "bob", ownerId: 2 } }
-    const ctx = { ...context(bob, [accepted]), transfers }
-    const { record } = await accept({}, fork(), ctx)
-    await expect(
-      accept({}, fork(), { ...context(alice, [accepted]), transfers }),
-    ).rejects.toThrow("taken by bob")
+    const contextOf = (submitter: Submitter) => {
+      const ctx = context(submitter, [accepted])
+      return { ...ctx, registry: { ...ctx.registry, transfers } }
+    }
+    const { record } = await accept({}, fork(), contextOf(bob))
+    await expect(accept({}, fork(), contextOf(alice))).rejects.toThrow(
+      "taken by bob",
+    )
     // The file of the previous holder stays, so songs do not change
     const index = createFontIndex([accepted, record], [], transfers)
     expect(index.fonts).toMatchObject([
@@ -188,43 +199,41 @@ describe("ownership", () => {
     ])
   })
 
-  test("nobody can submit for someone else", async () => {
-    await expect(
-      accept({}, source, { ...context(bob), owner: "alice" }),
-    ).rejects.toThrow('the pull request is from "bob"')
-  })
-
   test("a login that changed hands does not get the name", async () => {
     await expect(
       accept({}, fork(), context({ ...alice, id: 9 }, [accepted])),
     ).rejects.toThrow("is taken")
   })
-
-  test("the daily limit counts the last 24 hours", () => {
-    const records = Array.from({ length: 10 }, () => accepted)
-    const at = (time: string) =>
-      isOverDailyLimit(alice, records, new Date(time))
-    expect(at("2026-01-01T12:00:00Z")).toBe(true)
-    expect(at("2026-01-02T12:00:00Z")).toBe(false)
-    expect(isOverDailyLimit(bob, records, new Date("2026-01-01"))).toBe(false)
-  })
 })
 
 describe("malicious input", () => {
-  const submit = (files: Map<string, Uint8Array>) =>
-    acceptSubmission(files, context(alice))
-  const withJson = (change: object) => {
-    const files = createSubmission(info, source)
-    const json = JSON.parse(
-      Buffer.from(files.get("font.json") ?? "").toString(),
-    )
-    return files.set(
-      "font.json",
-      Buffer.from(JSON.stringify({ ...json, ...change })),
+  /** What the registry does with a pull request */
+  const verify = async (
+    change: (record: Record<string, unknown>) => unknown,
+    parts = createSourceParts(source),
+    submitter = alice,
+  ) => {
+    const { registry } = context(alice)
+    const record = change(JSON.parse(formatRecord(accepted)))
+    return verifySubmission(
+      Buffer.from(
+        typeof record === "string"
+          ? record
+          : `${JSON.stringify(record, null, 2)}\n`,
+      ),
+      parts,
+      { submitter, isReviewed: false },
+      registry,
     )
   }
 
-  test.each([
+  test("an honest record is accepted as it is", async () => {
+    const { record, packageFiles } = await verify((r) => r)
+    expect(record).toEqual(accepted)
+    expect(packageFiles.size).toBeGreaterThan(accepted.instruments.length * 2)
+  })
+
+  test.each<[string, object]>([
     ["path in the id", { id: "../../x" }],
     ["unknown fields", { scripts: { install: "x" } }],
     ["direction characters", { name: "a\u202eb" }],
@@ -232,22 +241,73 @@ describe("malicious input", () => {
     ["a license that is not on the list", { license: "Proprietary" }],
     ["line breaks in the edition", { edition: "1\n2" }],
     ["another hash", { sourceSha256: "0".repeat(64) }],
-  ])("font.json: %s", async (_, change) => {
-    await expect(submit(withJson(change))).rejects.toThrow()
+    ["another package", { package: "left-pad" }],
+    ["another version", { packageVersion: "1.20260101.93001" }],
+    ["a pull request", { pullRequest: 1 }],
+    ["similar SoundFonts", { related: [] }],
+    ["removal", { removed: "x" }],
+    ["an old splitter", { splitterVersion: 1 }],
+    ["another account", { ownerId: 2 }],
+    ["another owner", { owner: "bob" }],
+    ["no instruments", { instruments: [] }],
+    ["the future", { acceptedAt: "2026-01-01T11:00:00.000Z" }],
+    ["the past", { acceptedAt: "2025-11-01T11:00:00.000Z" }],
+    ["another form of the time", { acceptedAt: "2026-01-01T09:30:00Z" }],
+  ])("record: %s", async (_, change) => {
+    await expect(verify((r) => ({ ...r, ...change }))).rejects.toThrow(
+      RejectedError,
+    )
   })
 
-  test("extra, missing and broken files", async () => {
-    const extra = createSubmission(info, source).set("a.js", Buffer.from("x"))
-    await expect(submit(extra)).rejects.toThrow("do not belong")
-    const missing = createSubmission(info, source)
-    missing.delete("source.sf2.000")
-    await expect(submit(missing)).rejects.toThrow("missing")
-    await expect(submit(new Map())).rejects.toThrow("font.json is missing")
-    for (const text of ["", "[]", "null", "{"]) {
-      await expect(
-        submit(new Map([["font.json", Buffer.from(text)]])),
-      ).rejects.toThrow("font.json")
+  test.each([
+    "sha256",
+    "sound",
+    "name",
+    "id",
+    "samples",
+  ])("an instrument with another %s is found", async (field) => {
+    const change = (record: Record<string, unknown>) => {
+      const [first, ...rest] = record.instruments as FontRecord["instruments"]
+      const value =
+        field === "samples"
+          ? ["f".repeat(32)]
+          : "f".repeat(field === "sound" ? 32 : 64)
+      return { ...record, instruments: [{ ...first, [field]: value }, ...rest] }
     }
+    await expect(verify(change)).rejects.toThrow("splitting the SoundFont")
+  })
+
+  test("the record has one form", async () => {
+    for (const text of [
+      JSON.stringify(accepted),
+      `${formatRecord(accepted)}\n`,
+      formatRecord(accepted).replace("{", '{"id": "x",'),
+    ]) {
+      await expect(verify(() => text)).rejects.toThrow("command line tool")
+    }
+    for (const text of ["", "[]", "null", "{"]) {
+      await expect(verify(() => text)).rejects.toThrow("the record")
+    }
+    await expect(
+      verify(() => " ".repeat(limits.recordBytes + 1)),
+    ).rejects.toThrow("too large")
+  })
+
+  test("nobody can submit for someone else", async () => {
+    await expect(verify((r) => r, undefined, bob)).rejects.toThrow(
+      'the pull request is from "bob"',
+    )
+  })
+
+  test("extra, missing and other source files", async () => {
+    const parts = () => createSourceParts(source)
+    await expect(
+      verify((r) => r, parts().set("a.js", Buffer.from("x"))),
+    ).rejects.toThrow("not parts")
+    await expect(verify((r) => r, new Map())).rejects.toThrow("missing")
+    await expect(verify((r) => r, createSourceParts(fork()))).rejects.toThrow(
+      "does not match",
+    )
   })
 
   test("other file types", async () => {
@@ -317,6 +377,27 @@ test("the files do not depend on what the submitter says", async () => {
   expect(record.instruments).toEqual(accepted.instruments)
 })
 
+describe("time", () => {
+  test("a version has no leading zeros", () => {
+    expect(packageVersionOf("2026-12-05T00:07:09.000Z")).toBe("1.20261205.709")
+  })
+
+  test("two SoundFonts cannot have the same version", async () => {
+    const ctx = { ...context(bob, [accepted]), acceptedAt: accepted.acceptedAt }
+    await expect(accept({ id: "fork" }, fork(), ctx)).rejects.toThrow(
+      "in the same second",
+    )
+  })
+
+  test("a file cannot be older than the others under its name", async () => {
+    const ctx = {
+      ...context(alice, [accepted]),
+      acceptedAt: "2026-01-01T09:29:00.000Z",
+    }
+    await expect(accept({}, fork(), ctx)).rejects.toThrow("Check your clock")
+  })
+})
+
 describe("index", () => {
   test("only accepted files can be recommended", () => {
     const name = sourceName(accepted)
@@ -330,7 +411,7 @@ describe("index", () => {
             {
               sourceSha256: accepted.sourceSha256,
               isRecommended: true,
-              packageVersion: "1.7.0",
+              packageVersion: "1.20260101.93000",
             },
           ],
         },
@@ -349,7 +430,7 @@ describe("index", () => {
     expect(hashes.size).toBe(256)
     for (const { sha256: hash } of accepted.instruments) {
       const path = hashes.get(hash.slice(0, 2))?.[hash]?.file ?? ""
-      const prefix = "@sf1/soundfonts@1.7.0/"
+      const prefix = "@sf1/soundfonts@1.20260101.93000/"
       expect(path.startsWith(prefix)).toBe(true)
       const data = packageFiles.get(path.slice(prefix.length)) as Uint8Array
       expect(sha256(data)).toBe(hash)
@@ -393,7 +474,9 @@ describe("index", () => {
           const path = url.replace(mirror, "")
           const data =
             index.get(path.replace("@sf1/index@1.2.1/", "")) ??
-            packageFiles.get(path.replace("@sf1/soundfonts@1.7.0/", ""))
+            packageFiles.get(
+              path.replace("@sf1/soundfonts@1.20260101.93000/", ""),
+            )
           const headers = { "access-control-allow-origin": "*" }
           return change(
             path,

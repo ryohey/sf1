@@ -17,6 +17,7 @@
     "format": "biome check --write ."
   },
   "dependencies": {
+    "@clack/prompts": "1.9.0",
     "spessasynth_core": "4.4.16",
     "wasm-media-encoders": "0.7.0",
     "zod": "4.6.7"
