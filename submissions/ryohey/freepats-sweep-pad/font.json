@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-sweep-pad",
+  "edition": "2019-08-13",
+  "name": "FreePats Sweep Pad",
+  "description": "Sweep synth pad made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "5a09a1d8ab60d236907572a46af8b4211881e2f8c7325e75f782ad5d7acce433"
+}
