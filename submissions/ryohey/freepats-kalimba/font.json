@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-kalimba",
+  "edition": "2019-07-23",
+  "name": "FreePats Kalimba",
+  "description": "Kalimba recorded in 2019",
+  "author": "Xavimart, Gonzalo and Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Xavimart, Gonzalo and Roberto (FreePats project)",
+  "sourceSha256": "8232588e69ca4554f52bd9336099c45d2ca18bd8bc01b2efde8016bfee2db978"
+}
