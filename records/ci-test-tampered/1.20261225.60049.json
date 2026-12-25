@@ -1,0 +1,49 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ci-test-tampered",
+  "name": "CI test with a wrong hash",
+  "description": "Has to be rejected",
+  "author": "sf1",
+  "license": "CC0-1.0",
+  "copyright": "sf1",
+  "sourceSha256": "ea880fce025b5a802c4a55b7cbd3236694ae76055d0f475d581612c7c756cc1f",
+  "splitterVersion": 2,
+  "commit": "758afaa98b95f796752199e327e2f7b99452ec78",
+  "acceptedAt": "2026-12-25T06:00:49.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261225.60049",
+  "instruments": [
+    {
+      "id": "lead",
+      "name": "Lead",
+      "format": "sf3",
+      "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "sound": "08eef1608a491032bc2e5d13214c0411",
+      "samples": [
+        "a9a099cdc98b2f7b5493c8e32402efb8"
+      ]
+    },
+    {
+      "id": "lead-2",
+      "name": "Lead 2",
+      "format": "sf3",
+      "sha256": "c56d4a1ef4aff28305a436ad3bdc182228300af767f651d106043dcce8c0cd66",
+      "sound": "08eef1608a491032bc2e5d13214c0411",
+      "samples": [
+        "a9a099cdc98b2f7b5493c8e32402efb8"
+      ]
+    },
+    {
+      "id": "kit",
+      "name": "Kit",
+      "format": "sf3",
+      "sha256": "cb8e6500f80f1559373bfd146092fc9e35f8be700ebf324fe6b8fdb9a530ffc8",
+      "sound": "08eef1608a491032bc2e5d13214c0411",
+      "samples": [
+        "a9a099cdc98b2f7b5493c8e32402efb8"
+      ]
+    }
+  ]
+}
