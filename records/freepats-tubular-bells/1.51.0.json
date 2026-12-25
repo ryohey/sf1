@@ -1,0 +1,50 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-tubular-bells",
+  "edition": "2024-11-30",
+  "name": "FreePats Tubular Bells",
+  "description": "Tubular bells, made with samples from the Versilian Community Sample Library",
+  "author": "Versilian Studios, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Versilian Studios, Roberto (FreePats project)",
+  "sourceSha256": "29165c740478c6d87136e4b4ddb9134ad97555f829cc5b6d6fdfcfa2b20cb565",
+  "splitterVersion": 2,
+  "pullRequest": 51,
+  "commit": "7fb3898da97a0310882200a48382dd12aabdf949",
+  "acceptedAt": "2026-12-25T03:03:54.373Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.51.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "tubular-bells",
+      "name": "Tubular Bells",
+      "format": "sf3",
+      "sha256": "e394314aa31e0b2947720b9c478afda71557d2b6805464e48860a5827485a909",
+      "sound": "0e0ade97e149a3009163b91ca301005a",
+      "samples": [
+        "05f4a7491ddd293f85a85ff21f3a5ee5",
+        "0968799cec69f091917d5fd71ea1754a",
+        "0ecac9c50b2313eea7dbdbce5a82c786",
+        "104010448782c32c0822467b65640cb8",
+        "26b51f092a939cb1b97d29a60461bd51",
+        "558fc3144b62067cdc2a5661877e11d5",
+        "57d78bb1d7758ead2d042e7523cb12d1",
+        "59c8bb156ae5da23b0d335a1a441b91a",
+        "5b85cec8d800cac8fca9b632a4228f12",
+        "5e5c8e87b86d844e66b43236323e59cc",
+        "842d97718fc87a67703ac079a8d892ff",
+        "902e0a3921eba726eb879d0dc616f6ff",
+        "bc8a1eead9a52eb279295a25ac111c74",
+        "c05e403f68aee74f92d48cf6dca02e01",
+        "d134d849867170e5c58ba3520fef0e6b",
+        "d30517dfe15b6d365c78044a719bf9dd",
+        "dc80414384ff47a162293571867d3977",
+        "e92be9e9192cae275ac67a076f8aa05d",
+        "f0c44a81357f82bfdeb8346e7f64e3b3"
+      ]
+    }
+  ]
+}

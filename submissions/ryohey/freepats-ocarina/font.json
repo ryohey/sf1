@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-ocarina",
+  "edition": "2024-10-02",
+  "name": "FreePats Ocarina",
+  "description": "Ocarina recorded in 2019",
+  "author": "Xavimart, Gonzalo and Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2024 Xavimart, Gonzalo and Roberto (FreePats project)",
+  "sourceSha256": "e92c42a68cb738663748ce512dfbc7f18c3c3ea38d12df9ce165b249e6da6bc6"
+}
