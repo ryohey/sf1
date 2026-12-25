@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-new-age",
+  "edition": "2019-07-30",
+  "name": "FreePats New Age",
+  "description": "New age synth pad made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "39a85b39e85a4115bcb8ab99ac2bde3070ab802ba60ca45e15ba34a6bde990f6",
+  "splitterVersion": 2,
+  "pullRequest": 77,
+  "commit": "55e833ed5c9fe4699ad8b11ab499319bf3532961",
+  "acceptedAt": "2026-12-25T05:08:58.612Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.77.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "new-age",
+      "name": "New Age",
+      "format": "sf3",
+      "sha256": "c70b34130d4ff6312b746fd3692ef1856cca07731559ff8b8aa5325031dca406",
+      "sound": "e45be7de1f7a99b333d52d9fdadf0998",
+      "samples": [
+        "0c4c768d708a0f79e510aa92c840240b",
+        "1597d2302e156a8af7f065690b80126b",
+        "41dda5ce4312b9e848d282ea670bba0a",
+        "564c5282d5a4c1e1ac37e11ca127a7d6",
+        "59ff9f64adee29c6022e418138a4b339",
+        "7449b9f27448fb7699e503a3a5b0cde2",
+        "873a24558c3b4cbac2c203df5104fb5f",
+        "8d3f1e7b4f606c37f3a4a90f9a846341",
+        "90d87a1e092111098fa8e55aa8a1c636",
+        "ac8840db72432c4ef7b972fd1f003edc",
+        "ae49934ad5856cfad82225976c9042ad",
+        "c961dd3b39c8c82cc93da2128ff2141c",
+        "ca0e0fd47375d76ffc09fa8b9d2939fe",
+        "cb30241cbc4d63c2b5000a9fe7732afd",
+        "d555846940e90a4fd586b97cc5a856fa",
+        "ddcd08551739d5c6e6510589af32d8e0"
+      ]
+    }
+  ]
+}
