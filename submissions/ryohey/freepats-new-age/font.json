@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-new-age",
+  "edition": "2019-07-30",
+  "name": "FreePats New Age",
+  "description": "New age synth pad made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "39a85b39e85a4115bcb8ab99ac2bde3070ab802ba60ca45e15ba34a6bde990f6"
+}
