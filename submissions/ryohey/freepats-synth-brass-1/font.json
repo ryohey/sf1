@@ -1,0 +1,11 @@
+{
+  "formatVersion": 1,
+  "id": "freepats-synth-brass-1",
+  "edition": "2021-04-26",
+  "name": "FreePats Synth Brass 1",
+  "description": "Synth brass made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2021 Roberto (FreePats project)",
+  "sourceSha256": "e75df5c560d54ac57f1c170e2cfc5f771b0f31626d602e3bdd5fa4a2c89c9597"
+}
