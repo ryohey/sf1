@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-clarinet",
+  "edition": "2019-08-18",
+  "name": "FreePats Clarinet",
+  "description": "Clarinet recorded with one microphone near the bell, with sustain loops",
+  "author": "Tyler Dence, Kaili Dence, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Tyler Dence, Kaili Dence, Roberto (FreePats project)",
+  "sourceSha256": "b5324e7659c2b5994f5e2020e4de3706462bfeec8a79d488f9759eb03aa2ccb9",
+  "splitterVersion": 2,
+  "pullRequest": 42,
+  "commit": "e44566132e1d4aa177364fe9cf0a8f112a4a183f",
+  "acceptedAt": "2026-12-25T02:08:16.469Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.42.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "instrument",
+      "name": "Instrument",
+      "format": "sf3",
+      "sha256": "e7f96b8ff92503a5b441baec4f91ae85ac381935a7b57d4966fd8fe37107ddb1",
+      "sound": "e9f71857be8cf1004d93848ee8988adb",
+      "samples": [
+        "122ad57c9f05b89de821cbc07f9f2ab8",
+        "40f2fabc1343fdc25e1c8ac87503bb9a",
+        "47f930a66f81be6fd0e61d8657295fac",
+        "4c86986d7532a1ee633f9c3444688f8c",
+        "5e9e605e71021eb3dc90541596e7faf2",
+        "7872a8a7e9fb67b63a3690a081570c9d",
+        "910ed2e236a88a91ab2366bf4c6b4325",
+        "e2edf84a40639f5abec0e0a6766f5505",
+        "e74b52fc54747e9a3c5de70322c3aedd"
+      ]
+    }
+  ]
+}
