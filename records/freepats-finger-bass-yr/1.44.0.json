@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-finger-bass-yr",
+  "edition": "2019-09-30",
+  "name": "FreePats Finger Bass YR",
+  "description": "Yamaha RBX bass guitar played with the fingers",
+  "author": "Andrea Biasior, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Andrea Biasior, Roberto (FreePats project)",
+  "sourceSha256": "bd1332696f61c0cb254ce7f202fb6b945ff46ccb1dcdd62e345a50bde3afb165",
+  "splitterVersion": 2,
+  "pullRequest": 44,
+  "commit": "f5f3c1fd07298ce61c9b7095075b48860e235932",
+  "acceptedAt": "2026-12-25T02:26:13.221Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.44.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "finger-bass-yr",
+      "name": "Finger Bass YR",
+      "format": "sf3",
+      "sha256": "09f1c9ff96d944dd32f0611fe3142987a24fab23a64bf50fc064457b4417a50a",
+      "sound": "5574cadf40a9a74d462e776ce5e4baf4",
+      "samples": [
+        "013cfd35f99038cb347786878e24c014",
+        "02905ed26107589df09ddb2556420e59",
+        "0a9a505b5d52c3d11868a67a9c7ad5fb",
+        "43c8397375e52f4d6eb7c0910cbc158b",
+        "4684590e346729f96c912bb21e8f4d24",
+        "523ec1c4b7568ef5dfa70c32d6d799eb",
+        "6046a69b3df9f5badd40c62494797230",
+        "d223667e90715c71386644994094dcc1",
+        "d42865e7974f5ccebc1c6bd4d9d243b3",
+        "dd45ebd745c210618411a860a87f6b8a",
+        "f208d2bbb65852ca175bc3033b195f17",
+        "fdcb5279ef9497df44000ace101530ee"
+      ]
+    }
+  ]
+}
