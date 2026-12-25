@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-sweep-pad",
+  "edition": "2019-08-13",
+  "name": "FreePats Sweep Pad",
+  "description": "Sweep synth pad made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "5a09a1d8ab60d236907572a46af8b4211881e2f8c7325e75f782ad5d7acce433",
+  "splitterVersion": 2,
+  "pullRequest": 80,
+  "commit": "f1c7bab9ac0fe47f7f6850146cefe9cf17fcc46c",
+  "acceptedAt": "2026-12-25T05:23:07.196Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.80.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "sweep-pad",
+      "name": "Sweep Pad",
+      "format": "sf3",
+      "sha256": "5de4ae6adf630cb433dcfa8a367794ed65c9970cb9fce39eb877d70bbd01104c",
+      "sound": "6a270adf9136c9968460e8d3c564f273",
+      "samples": [
+        "01b2d8bf1a9393c7546e92f306f250c6",
+        "027e177d4d957b819e65ab90e6000f03",
+        "35c03878ab2519365932f725b6e803c3",
+        "3b52fea49eafa42ec856f549e65d3f3e",
+        "51926dd2ea7a539325460a555b0036e7",
+        "5cfdfc8aea0b910db2e7b74ee9786456",
+        "649ded5f2fc7e3300251473e387612e2",
+        "72b2f6b3bc94a194224ea56292044674",
+        "9ce0092a362764970ac4b176999c6a11",
+        "c095e6d1d9e743c4887ca8ee267a5684",
+        "c2649d3b5daf417312c3dc5971486791",
+        "c3762d9c9ade23b6b8ae492672069d6c",
+        "f552dae4ddcbb37e06f509c2b42a62c9"
+      ]
+    }
+  ]
+}
