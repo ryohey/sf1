@@ -1,21 +1,15 @@
 // Writes the work directory that main-select.ts leaves for the sandbox.
 // Usage: write-submission.ts <work directory>
-import { mkdir, writeFile } from "node:fs/promises"
-import { join } from "node:path"
-import type { SelectedPullRequest } from "../src/ci/result.ts"
-import { createSubmission } from "../src/submission.ts"
+import { prepareSubmission } from "../src/accept.ts"
+import { writeWork } from "../src/ci/work.ts"
+import { loadTransfers } from "../src/names.ts"
+import { formatRecord, loadRecords } from "../src/records.ts"
+import { createSourceParts } from "../src/submission.ts"
 import { createTestBank } from "./test-bank.ts"
 
-const workDir = process.argv[2] ?? "work"
-const pullRequest: SelectedPullRequest = {
-  number: 1,
-  commit: "0".repeat(40),
-  login: "Someone",
-  accountId: 1,
-  owner: "someone",
-  isReviewed: false,
-}
-const files = createSubmission(
+const source = await createTestBank()
+const now = new Date()
+const { record } = await prepareSubmission(
   {
     id: "test",
     name: "Test",
@@ -24,11 +18,30 @@ const files = createSubmission(
     license: "MIT",
     copyright: "Copyright Someone",
   },
-  await createTestBank(),
+  source,
+  {
+    submitter: { login: "Someone", id: 1 },
+    commit: "0".repeat(40),
+    acceptedAt: now.toISOString(),
+    isReviewed: false,
+  },
+  {
+    records: await loadRecords("."),
+    transfers: await loadTransfers("."),
+    now,
+  },
 )
-await mkdir(join(workDir, "in"), { recursive: true })
-await mkdir(join(workDir, "out"), { recursive: true })
-await writeFile(join(workDir, "pull-request.json"), JSON.stringify(pullRequest))
-for (const [name, data] of files) {
-  await writeFile(join(workDir, "in", Buffer.from(name).toString("hex")), data)
-}
+await writeWork(process.argv[2] ?? "work", {
+  pullRequest: {
+    number: 1,
+    commit: "0".repeat(40),
+    login: "Someone",
+    accountId: 1,
+    isReviewed: false,
+    packageVersion: record.packageVersion,
+  },
+  submission: {
+    record: Buffer.from(formatRecord(record)),
+    sourceParts: createSourceParts(source),
+  },
+})

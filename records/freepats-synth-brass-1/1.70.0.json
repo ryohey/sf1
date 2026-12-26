@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-brass-1",
+  "edition": "2021-04-26",
+  "name": "FreePats Synth Brass 1",
+  "description": "Synth brass made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2021 Roberto (FreePats project)",
+  "sourceSha256": "e75df5c560d54ac57f1c170e2cfc5f771b0f31626d602e3bdd5fa4a2c89c9597",
+  "splitterVersion": 2,
+  "pullRequest": 70,
+  "commit": "83cf630dc654ec9b10df8e86857855f39021887b",
+  "acceptedAt": "2026-12-25T04:39:09.775Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.70.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-brass-1",
+      "name": "Synth Brass 1",
+      "format": "sf3",
+      "sha256": "35769b139508a7cb5c7342d243f3e5cd6ffb8201d8103c1798e9cf8427e4a0cd",
+      "sound": "05dfe67e97690ad0828499037c838358",
+      "samples": [
+        "20937e58ac9dd8cca4eba3fac4c555fc",
+        "352fc94d189966d2740d5c7a13966a08",
+        "3a96a15fc89d5cc2163ab3a7a74138fc",
+        "48f961101fb00398b6819eab43299b0f",
+        "58c16ce2fcc3251121fa59efd978ec89",
+        "6c240b553d7612055772c02d909e3ec1",
+        "7ede841ea6fa732066ed47665464c040",
+        "ba3a79b410bdf35779d06d7d300bcba5",
+        "c22081b5a8546f68308f5ad5208603c4",
+        "c40bed3c7fb44eb76d547d14903473d6",
+        "c5e3faeb2fddac84f1d02acb0ca8471a",
+        "eb98178073803c939b93017e4ca068f0"
+      ]
+    }
+  ]
+}

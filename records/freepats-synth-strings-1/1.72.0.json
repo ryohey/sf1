@@ -1,0 +1,43 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-strings-1",
+  "edition": "2020-05-28",
+  "name": "FreePats Synth Strings 1",
+  "description": "Synth strings made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Roberto (FreePats project)",
+  "sourceSha256": "7df5074a9ca497adfc3b63a3501a9244495dbb3334b05bba00789bf83cfe6cd4",
+  "splitterVersion": 2,
+  "pullRequest": 72,
+  "commit": "49872db2a24f0fca681b6c1e56472c4fc34545b3",
+  "acceptedAt": "2026-12-25T04:47:54.317Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.72.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-strings-1",
+      "name": "Synth Strings 1",
+      "format": "sf3",
+      "sha256": "4396bddd9106a1cc2d51a9bebded15d1ba85ea3140ebdd17693de72c8ed7be1d",
+      "sound": "93b59ec87480f5452071f98eb1e188ff",
+      "samples": [
+        "15df0fc24c0ba0e453d9266b0d1250f7",
+        "17a6bb4fd1a479165a6d78b5c8b30045",
+        "255f248e10a1bc241d7dd88a9de1afe5",
+        "4558624fabd99338fc667f7cd6af375f",
+        "6f6c243af58c3ab3218c6e25cea61fc1",
+        "6f8f9a9934b22406a8b575257d236595",
+        "7627ebf5b8e516040224766f415af088",
+        "8011d2c4855d96d78ac18e4837655b6e",
+        "97ad52178b7b602573b4f14e4f9e004b",
+        "ce935b0708c094bc4c22a980ca8b9dea",
+        "d86f2e80178d758ee3b939baa3338f1f",
+        "e686293dd88e4a759e6a7ff9dcba15bd"
+      ]
+    }
+  ]
+}

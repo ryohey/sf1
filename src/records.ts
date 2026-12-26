@@ -1,14 +1,25 @@
 import { existsSync } from "node:fs"
-import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
-import { dirname, join } from "node:path"
+import { readdir, readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { z } from "zod"
 import { fontInfoSchema, ownerSchema, sha256Schema } from "./font.ts"
 
 const fingerprintSchema = z.string().regex(/^[0-9a-f]{32}$/)
 
+export const relatedSchema = z.array(
+  z.strictObject({
+    font: z.string(),
+    /** Part of this font's distinct samples that the other one has */
+    sharedSamples: z.number().min(0).max(1),
+  }),
+)
+/** Other SoundFonts with the same samples, most similar first */
+export type RelatedFonts = z.infer<typeof relatedSchema>
+
 /**
- * What the registry keeps about an accepted SoundFont, in
- * records/<id>/<package version>.json. The files themselves are only on npm.
+ * What the registry keeps about a SoundFont, in
+ * records/<id>/<package version>.json. The submitter makes it, and a pull
+ * request adds it. The SoundFonts themselves are only on npm.
  */
 export const recordSchema = z.strictObject({
   formatVersion: z.literal(1),
@@ -18,22 +29,18 @@ export const recordSchema = z.strictObject({
   ...fontInfoSchema.shape,
   sourceSha256: sha256Schema,
   splitterVersion: z.int().positive(),
-  /** Pull request and commit the source is in */
-  pullRequest: z.int().positive(),
+  /** Only in records from when the registry wrote them itself */
+  pullRequest: z.int().positive().optional(),
+  /** Has the original in submissions/<owner>/<id>/ */
   commit: z.string().regex(/^[0-9a-f]{40}$/),
+  /** When it was submitted, by the clock of the submitter */
   acceptedAt: z.iso.datetime(),
   package: z.string(),
   packageVersion: z.string(),
   /** Set by a maintainer to take the SoundFont out of the index */
   removed: z.string().optional(),
-  /** Other SoundFonts with the same samples, most similar first */
-  related: z.array(
-    z.strictObject({
-      font: z.string(),
-      /** Part of this font's distinct samples that the other one has */
-      sharedSamples: z.number().min(0).max(1),
-    }),
-  ),
+  /** Only in records from when the registry wrote them itself */
+  related: relatedSchema.optional(),
   instruments: z.array(
     z.strictObject({
       id: z.string(),
@@ -85,11 +92,6 @@ export async function loadRecords(root: string): Promise<FontRecord[]> {
   return records.sort((a, b) => a.acceptedAt.localeCompare(b.acceptedAt))
 }
 
-export async function saveRecord(root: string, record: FontRecord) {
-  const path = join(root, recordPath(record))
-  await mkdir(dirname(path), { recursive: true })
-  await writeFile(
-    path,
-    `${JSON.stringify(recordSchema.parse(record), null, 2)}\n`,
-  )
-}
+/** The only form of a record that is accepted, so that nothing else hides in it */
+export const formatRecord = (record: FontRecord) =>
+  `${JSON.stringify(recordSchema.parse(record), null, 2)}\n`

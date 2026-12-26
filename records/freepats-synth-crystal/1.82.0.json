@@ -1,0 +1,42 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-crystal",
+  "edition": "2019-08-12",
+  "name": "FreePats Synth Crystal",
+  "description": "Crystal synth effect recorded from the software synthesizer Dexed",
+  "author": "Strix SoundFont Team, Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Strix SoundFont Team, Roberto (FreePats project)",
+  "sourceSha256": "62d0c60abed7f5f318314c940674c79d650e21e1b79703d759d041eabd5da799",
+  "splitterVersion": 2,
+  "pullRequest": 82,
+  "commit": "1a0ba2f3ef346f9f0ce5b444debbb6aa11bbd6c6",
+  "acceptedAt": "2026-12-25T05:33:13.986Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.82.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-crystal",
+      "name": "Synth Crystal",
+      "format": "sf3",
+      "sha256": "1be7c846432ff638d970659680a64373c84f48a757b1fe62e2bcd4750d04dcb1",
+      "sound": "60a585c4c134a8af907084edc6315ca1",
+      "samples": [
+        "11c75665515bdf1718e05b46aed558cf",
+        "1e0b43f9a8dcba118711ddb5ac3b712f",
+        "40f60b0a888ec2c3562228e421445d71",
+        "6bddc6cb857bdd431f70accda97cd4cd",
+        "83cd02f423207bafdcbc07e21d621064",
+        "a6f66d17f4a6c1bb04f20415aa25ee40",
+        "b4b2f9845a9782961b7c1bbaba32ab68",
+        "b57058b77a85245e7b56f55439ba640f",
+        "bc340283c4c63deea0a13dd0cb8b1dd5",
+        "d2e32b3bd828d7f8f059d4e72f60d2a3",
+        "d8023afd0adb6d8063bd8fda1868075b"
+      ]
+    }
+  ]
+}

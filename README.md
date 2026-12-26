@@ -55,8 +55,8 @@ Nothing is sent anywhere.
 
 ## Adding a SoundFont to the registry
 
-`pnpm sf1 submit` opens a pull request, and a program accepts or rejects it. See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+`pnpm sf1` asks a few questions, splits the SoundFont on your computer and opens a pull request.
+A program checks the result and merges it. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Development
 

@@ -1,0 +1,46 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-bass-1",
+  "edition": "2019-07-23",
+  "name": "FreePats Synth Bass 1",
+  "description": "Synth bass made with ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2019 Roberto (FreePats project)",
+  "sourceSha256": "a7b7105531fc245aa66308df0f316ae0eb7b4c7c09451ab78c3f80b52171d43c",
+  "splitterVersion": 2,
+  "pullRequest": 67,
+  "commit": "3a0c76292e6a4372d7644fb9cfb4646d22fde5e6",
+  "acceptedAt": "2026-12-25T04:23:11.847Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.67.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-bass-1",
+      "name": "Synth Bass 1",
+      "format": "sf3",
+      "sha256": "035da5c569bdcbc69422e208977a1fec2ce66f4025eec2ff931b7af4a7065a45",
+      "sound": "a9c4b4d3fb3bcf0828277635d2daf39f",
+      "samples": [
+        "05ec3237b663bec616e40dc3edc69684",
+        "06db24b884656a761c2b1d8f439ec376",
+        "0c5bff2d540f1569b52378883b4b850c",
+        "132712c13cfb11b3f15453ccb989bf61",
+        "2e797d106ea19eb4d1573d20beeed309",
+        "3658a4a0e9312c046b2c5f8732f93f03",
+        "49ff83be7c2696f0da4416fe0dc915fb",
+        "4ed13dcc8da35e09075e000bd11d4604",
+        "5403e455d4185db67afcdb430b8737bc",
+        "663cb9509537e5f6c0e8665e17502484",
+        "8f7ccc2dd9fb11745d5b90903f7b2d05",
+        "a171067ffad7c55925c133bf5be2bf39",
+        "a298c05a72b0c53564b8262c2028bcd5",
+        "bea957e438bc9d96747270ab9a71b3ae",
+        "dd84e25f11712e4a1b400444f5116b1b"
+      ]
+    }
+  ]
+}

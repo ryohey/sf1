@@ -1,0 +1,47 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "freepats-synth-calliope",
+  "edition": "2020-05-12",
+  "name": "FreePats Synth Lead Calliope",
+  "description": "Calliope synth lead made with Hexter and ZynAddSubFX / Yoshimi",
+  "author": "Roberto (FreePats project)",
+  "license": "CC0-1.0",
+  "copyright": "2020 Roberto (FreePats project)",
+  "sourceSha256": "dd30f0ac40c2ef479ab6caed028834f9fc131291b7cc119c7bf85740e400641c",
+  "splitterVersion": 2,
+  "pullRequest": 75,
+  "commit": "6feb9b90f90b8d0cc524698dc751fdd3dc7d993e",
+  "acceptedAt": "2026-12-25T05:00:17.197Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.75.0",
+  "related": [],
+  "instruments": [
+    {
+      "id": "synth-calliope",
+      "name": "Synth Calliope",
+      "format": "sf3",
+      "sha256": "9fe3f5b93bc26c33c16b84e1c061552ff49dfdbe14cbc8509a1e1136bddc5f64",
+      "sound": "46ee7ecc00cd4589e04ac965f4f85877",
+      "samples": [
+        "03042502d7be7619a97f3f078a4e6c89",
+        "0a354551d11d3a5c64cae714a7ab23fd",
+        "153966ab7b260146f36f9bf0ae8f4ac1",
+        "1acf594361880852821188d9f46d34fa",
+        "26ae61bf0163510773d1876e0de94398",
+        "3eef44c8b07b4678139e646cb9612ec7",
+        "497f9c0872397471479da2fc043e66b3",
+        "623f396607b6eb3271cdc804443b2721",
+        "6667b12af8970de8b6e750ec4b1c1580",
+        "8d233a655874b8eb8f76378aaff42667",
+        "a4560d48a0c5781915d419abc892b8a0",
+        "aa6bcdaf2661d36d22e578254434db9b",
+        "b0354e14b395f60570f6c3771a5b2592",
+        "c3c60a5c71bce9b17fc82ab7cdd09fd7",
+        "e1449145b1e88a8915f4eb0de851a99b",
+        "efa97528b6560d038ccec5c7a942e7e7"
+      ]
+    }
+  ]
+}
