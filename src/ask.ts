@@ -52,6 +52,8 @@ const licenseHints: Partial<Record<FontInfo["license"], string>> = {
   "CC-BY-SA-4.0": "the same, and changed versions keep this license",
   "LicenseRef-GeneralUser-GS-2.0":
     "only GeneralUser GS and what is made from it",
+  "LicenseRef-NTONYX-Free":
+    "only the free SoundFonts of NTONYX and what is made from them",
 }
 
 /** Asks for what is missing. The SoundFont itself often has the answers. */
