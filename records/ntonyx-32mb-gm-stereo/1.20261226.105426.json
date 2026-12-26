@@ -1,0 +1,2748 @@
+{
+  "formatVersion": 1,
+  "owner": "ryohey",
+  "ownerId": 5355966,
+  "id": "ntonyx-32mb-gm-stereo",
+  "name": "NTONYX 32Mb GM Stereo Set",
+  "description": "General MIDI set with stereo samples and nine drum kits",
+  "author": "NTONYX",
+  "license": "LicenseRef-NTONYX-Free",
+  "copyright": "Copyright 2001 NTONYX, http://ntonyx.com",
+  "sourceSha256": "488489bac8eba61dcb9a6dc188c8aa5a41b8bd2e294163408ae9a4c530aca578",
+  "splitterVersion": 2,
+  "commit": "7aae47aee352d563f4276c204e4c24ae3e9e8ee7",
+  "acceptedAt": "2026-12-26T10:54:26.000Z",
+  "package": "@sf1/soundfonts",
+  "packageVersion": "1.20261226.105426",
+  "instruments": [
+    {
+      "id": "grandpiano",
+      "name": "GrandPiano",
+      "format": "sf3",
+      "sha256": "4f43430a03674a9e5d3a7202ab3281932d8fab99298c7f0a30f88267fb4155b4",
+      "sound": "4e012e79c52179a1e791440e7ea1126e",
+      "samples": [
+        "035b15d3cb93e39e63672bad83ede099",
+        "10f3ade57d37ab99b5c1211c29591f02",
+        "2bd7a1be6fba431895c54c91358acfd3",
+        "2f746fafea6f248b85b4123b48d4a5eb",
+        "31518fa3e20f9656dc0e6881d5ff40dc",
+        "521c34b93bff79f1a941b08c64c8f87d",
+        "6d6dfaa928810abbd1d351badf8ae946",
+        "9241c5b812e1aeda46946d15875af69e",
+        "99fbd5762c01cba9e22136185ed5bfdc"
+      ]
+    },
+    {
+      "id": "brightpiano",
+      "name": "BrightPiano",
+      "format": "sf3",
+      "sha256": "6898e03f85fd942170b0e05421f0f0b1ec13a84a2e98a8f37993ab7e36a57b55",
+      "sound": "efe4aa4a9d4b37e7a90407a614806769",
+      "samples": [
+        "035b15d3cb93e39e63672bad83ede099",
+        "10f3ade57d37ab99b5c1211c29591f02",
+        "2bd7a1be6fba431895c54c91358acfd3",
+        "2f746fafea6f248b85b4123b48d4a5eb",
+        "31518fa3e20f9656dc0e6881d5ff40dc",
+        "521c34b93bff79f1a941b08c64c8f87d",
+        "6d6dfaa928810abbd1d351badf8ae946",
+        "9241c5b812e1aeda46946d15875af69e",
+        "99fbd5762c01cba9e22136185ed5bfdc"
+      ]
+    },
+    {
+      "id": "electricgrandpiano",
+      "name": "ElectricGrandPiano",
+      "format": "sf3",
+      "sha256": "700f69d813f9e1f379c520abcc9b83028e2d86eafd56a716211e28a8db0df737",
+      "sound": "3f6a312ad4c11fb69a2a39803bf3f971",
+      "samples": [
+        "035b15d3cb93e39e63672bad83ede099",
+        "10f3ade57d37ab99b5c1211c29591f02",
+        "121aea88de5fe43db0cf166d932a28a7",
+        "13b6d7c68316bafed949fb9cff03c270",
+        "20f6375e679c3dea2d6e6b816537efe2",
+        "260cc15dce943bb13dc96eb5da5e67a0",
+        "2bd7a1be6fba431895c54c91358acfd3",
+        "2f746fafea6f248b85b4123b48d4a5eb",
+        "31518fa3e20f9656dc0e6881d5ff40dc",
+        "521c34b93bff79f1a941b08c64c8f87d",
+        "6d6dfaa928810abbd1d351badf8ae946",
+        "9241c5b812e1aeda46946d15875af69e",
+        "99fbd5762c01cba9e22136185ed5bfdc",
+        "dcfc17ec85737efc2f1c3362e35de121",
+        "fa923f1da83b1526774d381c34aa6010"
+      ]
+    },
+    {
+      "id": "honkytonkpiano",
+      "name": "HonkyTonkPiano",
+      "format": "sf3",
+      "sha256": "54e7b91ad622c9b39eaeb0f0c98912b3c51275c082a5b23e960bd7aaefae027f",
+      "sound": "5719d2ec3cb621736347644acbb2189a",
+      "samples": [
+        "035b15d3cb93e39e63672bad83ede099",
+        "10f3ade57d37ab99b5c1211c29591f02",
+        "2bd7a1be6fba431895c54c91358acfd3",
+        "2f746fafea6f248b85b4123b48d4a5eb",
+        "31518fa3e20f9656dc0e6881d5ff40dc",
+        "521c34b93bff79f1a941b08c64c8f87d",
+        "6d6dfaa928810abbd1d351badf8ae946",
+        "9241c5b812e1aeda46946d15875af69e",
+        "99fbd5762c01cba9e22136185ed5bfdc"
+      ]
+    },
+    {
+      "id": "el-piano-1",
+      "name": "El.Piano 1",
+      "format": "sf3",
+      "sha256": "97373f5a90e614ab14542c9b154ec681fd9e3e7cd59f5ddaf53e0da14b75977f",
+      "sound": "e26c06c6407c16bdfaaca8d827233733",
+      "samples": [
+        "0f2575167352aeb9284c1be2e31990f9",
+        "32e47a8e4499925766cbf71ad99a5b00",
+        "49635987308765dd2d7db5beb23bda56",
+        "ba2df8bda88e7db0978f69391a70812c",
+        "c47dc036b2a19f1b089c8ead06ec9c92",
+        "cb4c8cd4907792c7c7167a2bb40d269f",
+        "e6a5438b9bc0b26f8b58be24613d99e9",
+        "ff0363084bfb71b3de44a91d228899e2"
+      ]
+    },
+    {
+      "id": "el-piano-2",
+      "name": "El.Piano 2",
+      "format": "sf3",
+      "sha256": "6528e555e18fb8d44ddfa5c2dc48283f85705eec6660c57b39f84cc3e5dfa20d",
+      "sound": "6f77f7a941d3f399e33015427795ef4f",
+      "samples": [
+        "121aea88de5fe43db0cf166d932a28a7",
+        "13b6d7c68316bafed949fb9cff03c270",
+        "20f6375e679c3dea2d6e6b816537efe2",
+        "260cc15dce943bb13dc96eb5da5e67a0",
+        "dcfc17ec85737efc2f1c3362e35de121",
+        "fa923f1da83b1526774d381c34aa6010"
+      ]
+    },
+    {
+      "id": "harpsicord",
+      "name": "Harpsicord",
+      "format": "sf3",
+      "sha256": "88a6392740f784d03f210d6dad7a2093fee6e75c313083c47b29e7451197bf4c",
+      "sound": "14030d4f6a3d1a0ea18323660989ce7a",
+      "samples": [
+        "059e1779a459f61b9c4b3977fe2f66b1",
+        "2634240825f1cb987632cb7d603e60c7",
+        "bf0d00b77eb9aad0c57b67b233027b65",
+        "ce2f9dbcf7d651500a9564ccccb5ed37"
+      ]
+    },
+    {
+      "id": "clavinet",
+      "name": "Clavinet",
+      "format": "sf3",
+      "sha256": "71b9f4c5347d742dcfc19180813d755efaf426508b785816aa5928a1ab93b078",
+      "sound": "d3e6f6dd75d3953f88cbe1939137e26b",
+      "samples": [
+        "38078821a9cd9b9b2931562ae86f2cd6",
+        "5c47cf7b585d6b1b9631ccb2e3175379",
+        "69acb7d874d88b2d8516daa97c7a3e47",
+        "9fbee828a877e8e87aa7a1e1136f621b",
+        "c4ee59919d165de32645656ed5a50aeb",
+        "cfa6c605fcba52bb24844ee30010be9b"
+      ]
+    },
+    {
+      "id": "celesta",
+      "name": "Celesta",
+      "format": "sf3",
+      "sha256": "fe040608b47250c9ec0f0ff28fcb008dc9c03994b346f3634c86dc6c297ee813",
+      "sound": "71d81eb8acbfccdafc8833547619eecd",
+      "samples": [
+        "06f454632f707feddab8129e463b3a1f",
+        "4d2ce9cd146cfb813d0d8b6dceb8dfe3",
+        "b2d0667bbd6e67116c4cc661af4cfdfd",
+        "c3edeaa755025e8272168f29101622fc",
+        "d40813739917dac491af738369d2de41"
+      ]
+    },
+    {
+      "id": "glockenspiel",
+      "name": "Glockenspiel",
+      "format": "sf3",
+      "sha256": "b975093db6d6dd2e52630bad043808efb39d5aa72d7b6db311aceaa746efae74",
+      "sound": "027e198e74939af39ef18051a290ea79",
+      "samples": [
+        "9112fbcd02a88f7d2e1edd198be4b6f5",
+        "ff37433b73ffbfc14d2f9315b0c90e4d"
+      ]
+    },
+    {
+      "id": "musicbox",
+      "name": "MusicBox",
+      "format": "sf3",
+      "sha256": "648800e49a4267ec948cae769cbd4fd634e159ef768f64a029dff3ae3d377d32",
+      "sound": "8a17278005b4032db1133c06f61caad9",
+      "samples": [
+        "564622513b89bc8d3aa47994e40f02aa",
+        "a6221635dedb07ad6a430f2d508fdb79",
+        "ad432cf6b28f6f9eef789b5bdee1bff8",
+        "d927b8635c9da5a0b38fbe6e38ad68b6"
+      ]
+    },
+    {
+      "id": "vibes",
+      "name": "Vibes",
+      "format": "sf3",
+      "sha256": "068bae536de880c1d39923195c82efd801d46704da0ad59c873a29d8c8c17fde",
+      "sound": "604d2394311713ac6cc56ebb17c91b96",
+      "samples": [
+        "54b2c1c55d59a77ae289479e1fd57a36",
+        "5b8f0259a8b0d09cf82bf213c2a02366",
+        "a32b57144d8cd6f1026098f1d74e4d76",
+        "b18022f7dcfbc53f1669d8cf8559c851",
+        "dabf43c1649e7a179eb2cc0b6658c307",
+        "dbf207baac4007eee8e4b7cf7053ddbd"
+      ]
+    },
+    {
+      "id": "marimba",
+      "name": "Marimba",
+      "format": "sf3",
+      "sha256": "ff86b5cc578ac112371a228b3f8fb75c19eff0f1e4492eae23bb2d3017a2af85",
+      "sound": "a505a7934706779c48e591194854943e",
+      "samples": [
+        "04a8d267ffc912b2f99654660ade4298",
+        "7403e3e1648293907dcfd45814cbc6a2",
+        "82069cb5d48c0e14abd352e55488a25d",
+        "c38d70cf347d8089d51a5b6fd25b1b16",
+        "e06f9090396447d3471528ad30146e2c"
+      ]
+    },
+    {
+      "id": "xylophone",
+      "name": "Xylophone",
+      "format": "sf3",
+      "sha256": "a3da84e8cb71a75dbf2dedd0db00dd9b97e7caec3b429fce9079407fe29c67cf",
+      "sound": "ee7564a12bc1450047da66fdb3f0dcb6",
+      "samples": [
+        "8c2f313ddcaf1a0990b1763e5fc568d1",
+        "bb86aec1bba37059ac164ef781686500"
+      ]
+    },
+    {
+      "id": "tubularbells",
+      "name": "TubularBells",
+      "format": "sf3",
+      "sha256": "a93171444363eb1c58eda0cce2b3d63e19c4d8f468391cdc88938cc8572415df",
+      "sound": "9e1b535b295bcf8ddd802b47ee2132b9",
+      "samples": [
+        "6a41ab273da2289d54a41e233d9891c8",
+        "bc8434fe72d5655760dd09171747ca0d"
+      ]
+    },
+    {
+      "id": "sarod",
+      "name": "Sarod",
+      "format": "sf3",
+      "sha256": "11c4f47739772ce87feb9261ae498175cbb51ccce259cf5e873be54bd672f4e2",
+      "sound": "728d9fb2259f4038e15d6ceb1667c857",
+      "samples": [
+        "1a197a28240f39992805114690147742",
+        "5553a69d97121b9be1f35f3a9d9f14da",
+        "5c0e16c6bf0ff77eb9374ba5fa8a4397",
+        "c562a445370380b681709b537505d451",
+        "e37105033472796a82017388466b6597"
+      ]
+    },
+    {
+      "id": "organwave",
+      "name": "OrganWave",
+      "format": "sf3",
+      "sha256": "cc03b08c6bbe5a076bf462f9e289d7bea0b6568e0065268308fc1ac8e357df0c",
+      "sound": "7e647f7d70dd79676c1241342a7b92d7",
+      "samples": [
+        "1a352f280b8ace570e5240f0bfbe256e",
+        "2c3dd62c4388f68567d3324369098fc2",
+        "5ca3b9ca8aa1a6d5fb1e31f3903674a3",
+        "85e08f828b18937384f6e89eb3ea8e0b",
+        "8d29d291f69c47bedd68f5e041e8d173",
+        "b206afc2d63d043ce8b60e9df9e919fc"
+      ]
+    },
+    {
+      "id": "percorgan",
+      "name": "PercOrgan",
+      "format": "sf3",
+      "sha256": "226a4aeed331960e2119ec1c04aa3191b5921a9604d3f938aabef4f5e0eead57",
+      "sound": "3319217963d15a3dec382c9ab95e812e",
+      "samples": [
+        "0a1f9810f9e4a5d6ae01a76e292bdb04",
+        "2915e85ff173be97f2c2e7d5af352561",
+        "65af6f8919c6b344eef19f8612679a1e",
+        "8ac9016fb3da3b8b9d8df038b2af2598",
+        "8fcef7b3887b36c45ea3bf0fe2cc9690",
+        "93985bd707b9695a4ab29389a45271f9"
+      ]
+    },
+    {
+      "id": "rockorgan",
+      "name": "RockOrgan",
+      "format": "sf3",
+      "sha256": "d5e9752eb3d7a8d5695edd6d3969250be515413420d69e9cac9b11bc8b6d6a63",
+      "sound": "f7f15c5ef197c70aabea7fec809df132",
+      "samples": [
+        "46906d2eff6bd50dfdb17787ce332345",
+        "93fae9e20dc4f8815a274d121151a382",
+        "bf69e30f119bf5f892b7114ce9e4d2be",
+        "ed346aab64eb89925558ff9a7bcfdd59"
+      ]
+    },
+    {
+      "id": "churchorgan",
+      "name": "ChurchOrgan",
+      "format": "sf3",
+      "sha256": "3f556798ead8a74428f1d9a0fd06c67827ff9858ed9f78817268e078921c3ec1",
+      "sound": "7ea603f2af4f4c2103e40cbbac772ef3",
+      "samples": [
+        "2ad5c933a6e0dcf1d15bfda03a12ba07",
+        "46906d2eff6bd50dfdb17787ce332345",
+        "6da48d806543b31d445e8268ac64989d",
+        "93800f8d676e46202c19106e22c993e2",
+        "93fae9e20dc4f8815a274d121151a382",
+        "9bcea6acfed043c253e03d915af0f7f9",
+        "bf69e30f119bf5f892b7114ce9e4d2be",
+        "dad4fc390346e9da7097946d2d052497",
+        "e65ec85989359e45c0211ea0b8695c1b",
+        "ed346aab64eb89925558ff9a7bcfdd59"
+      ]
+    },
+    {
+      "id": "reedorgan",
+      "name": "ReedOrgan",
+      "format": "sf3",
+      "sha256": "4f2702c78fc58614ff71a2af78338f8969f9c70a1be0150faffce18c62ee82ed",
+      "sound": "84661d30c7984163f70165001d9e4783",
+      "samples": [
+        "0d47a7884ed443d8f1b3f386cff6c4f4",
+        "2f040130aebb9dec2d6a38d4053cfc4f",
+        "389b84322ea8c4e2fd9ef3b8ef333969",
+        "39919fd15a6c544532df8abe39c66de8",
+        "53eaf15799c1c9773d7ad18354837f07",
+        "88fac45158477170e0f47e78d2b0c78d",
+        "d4ba059b2525be0817d88f8c45360989"
+      ]
+    },
+    {
+      "id": "accordian",
+      "name": "Accordian",
+      "format": "sf3",
+      "sha256": "4eb328f3b416bb5e4dd0f400cc7d5dabeef4d01e3cb55ad45825e1f69d1491d5",
+      "sound": "7f949fd57e7d6530ed8d23d8334d591a",
+      "samples": [
+        "29612dca1c055beafe2c6658c0a6bb54",
+        "535ed2a0e6b184b7d42ea60afb4fc048",
+        "808283ce00ad3b01c6c02dfaa1ac841f",
+        "a6e171e735b934b8f4087d334eaa144a",
+        "b49c50b9c383a8cba421067b8778fff7",
+        "c95017e439a8d55084a9b6a5a046ee91",
+        "e8f4816ebbce6a4a0b25e44ade901ae3"
+      ]
+    },
+    {
+      "id": "harmonica",
+      "name": "Harmonica",
+      "format": "sf3",
+      "sha256": "e564c6268b84b47e8d31306446ea77215e6e9232af28d8d754e1a3ed794398a0",
+      "sound": "5df3ba0f681b7979b665f8b556ae432f",
+      "samples": [
+        "0eb4fe8a92e5e6f846bd19b47ee74ea2",
+        "387066235276c631ca7921f3f75446ae",
+        "4c0cc318505dce9c6ffbcc5237629e03",
+        "c42057c29318259ffe9b5559848e465a",
+        "d26804532f6758d5d01af431d9bcdf20"
+      ]
+    },
+    {
+      "id": "concertina",
+      "name": "Concertina",
+      "format": "sf3",
+      "sha256": "8bdc53b257c0e6b1e9d124b1320780abc065d15d7d27d9e7804f74b96379342c",
+      "sound": "a887e91fbfda0d0186434554546d5df7",
+      "samples": [
+        "1acc4da5db47bb72be290aa4e50280dd",
+        "251c19cf85f31394716969e40805858f",
+        "c497747e83f4259c653b2042831f8ca2"
+      ]
+    },
+    {
+      "id": "nylonguitar",
+      "name": "NylonGuitar",
+      "format": "sf3",
+      "sha256": "3584243187550797c63940e6a1bec6724ccf8539cc2db3b9ee15616ca0d11192",
+      "sound": "16e1b6e13272d2da04dd262c750f470e",
+      "samples": [
+        "04c6d82bd2565985845bf2a2a62bbf90",
+        "06b4a5de8ecbb214b9487c61a1b1e358",
+        "213c0d64cebf222eef1df3632e0e37fc",
+        "26c3a5ffdbd4827fede87018ddcdf263",
+        "8716fe1fd4bc6ef230a3f46a225dc046",
+        "940223d87e5d1d482c930e915719fbd3",
+        "9f2f4b87c568fae0316d1d22edc91b98",
+        "a278c08d9afe820409c98c84a63c4508",
+        "adbbc2c600f6d4add81e2deb97576a41",
+        "bca2de9eb19871a8eb3355f69c2a943e",
+        "d3b69c6b266786948ae320d29ace1f14",
+        "d9f3c6e055a5151aa39403b9d9b2cc74",
+        "db9ea8521e61bc9f3d7785efe49845b0",
+        "f96af20763fa7bae4a5b99492e5e8961",
+        "fc98b1da2fa9969c9a7f239ffafc4803"
+      ]
+    },
+    {
+      "id": "steelguitar",
+      "name": "SteelGuitar",
+      "format": "sf3",
+      "sha256": "4f65cd9bccaa60e37f887340d4b06790dd3d65ab59b7ee80fefb0a39bf391473",
+      "sound": "747b03dd3cddc712071dd131d2dcc86e",
+      "samples": [
+        "041c0879dcdf72e69e5b276ab4d92ddf",
+        "04c6d82bd2565985845bf2a2a62bbf90",
+        "4f6cc815c680c8d98a20b5f8b74d9857",
+        "5c3de4c27f337af1d5536c84083be198",
+        "8d7d86c464ff1475915338802f07e8ed",
+        "b7cdc5484f09faec970ba3a306e75f64",
+        "b8476214c3cbb1a2d609315a9e2edcf6",
+        "f72d744ab84e85435ebd7d070e13d5c9"
+      ]
+    },
+    {
+      "id": "jazzguitar",
+      "name": "JazzGuitar",
+      "format": "sf3",
+      "sha256": "dcf42af1cea84852b88046b7bdc52d379b0f0aa6ecea93893f2f336d12c614fb",
+      "sound": "87f1c1a02250686abe8b31fffb6038e0",
+      "samples": [
+        "3af4e5e29c1d57c9efa74c971399e7c2",
+        "67db80e1f3e0fd292789e84550191c00",
+        "ba3351fbbb905394ed971761268cacc4",
+        "d8eadc9724c93b93f68bab586105cc7c",
+        "e3ba93e5a54fdced0f579de14944ada7",
+        "ffddabc0cb2b684c0df5d5b988e60900"
+      ]
+    },
+    {
+      "id": "clean-guitar",
+      "name": "Clean Guitar",
+      "format": "sf3",
+      "sha256": "0394f488c5df47d86098477c137234e8a6fd6e47563af6d3ba4132737cfb8b78",
+      "sound": "c590fe1a78a8cdb47273d6bcae4a4308",
+      "samples": [
+        "316b68f5f4d7b31c98c27400963790e7",
+        "372ba2642bd735bd00d6a4b45a511b9c",
+        "598c19093d9d73c9a310e69ae6390aff",
+        "5a8bec6f5ab2479f2d1b6555b2a8005b",
+        "6ede8d029c8a6c2fa36585ae23b16548",
+        "91fdf77c12618fbfc26fbe36e8be66bf",
+        "a02ea9264808696791a92c0ac71bf58a",
+        "fff2ddfa47c0bc2451764963d304fdab"
+      ]
+    },
+    {
+      "id": "mute-guitar",
+      "name": "Mute Guitar",
+      "format": "sf3",
+      "sha256": "2c478e8b70de69ec3370aaba9c004833164ac9b6e498102ef5b35cc9c4a8bf39",
+      "sound": "e43b6f869214e42b94733ae81a7cafd8",
+      "samples": [
+        "0b1d2eb01093641e6fab294a919c997a",
+        "5587bf39881e5921699431e91289f419",
+        "6683950b979d8e72c17faf4b47a97734",
+        "69a42c9a050df8c72e0d758b460577af",
+        "74e5dfe0d65bc1298e1e17038c03b1a1",
+        "bd8bf59593e2ef007ab79d66547ed90f"
+      ]
+    },
+    {
+      "id": "overdrive",
+      "name": "Overdrive",
+      "format": "sf3",
+      "sha256": "f3ecfee6862a1b94c42ffe6d7461c63d1578480ac5dc6c28c45cf47cc62e2d60",
+      "sound": "063982e2606d8f63cad7caffb89c2adf",
+      "samples": [
+        "43c68f8c00aca640c2c028977ff0a1af",
+        "6aeeb68b4e8af1de4bdf176fd44c2508",
+        "7a2d4032162671ede25c4982221350d4",
+        "7c37d1adafdd9db09966577a749fa5b0",
+        "838032d5880a958fa185b5ab42697895",
+        "c7cf32188a90cfeafb57eda23020c6b7",
+        "d88b092bbc17c06ba07022c6851cc8ed",
+        "f790a70806ff863a7f0eb7a82046c798"
+      ]
+    },
+    {
+      "id": "distortion-guitar",
+      "name": "Distortion Guitar",
+      "format": "sf3",
+      "sha256": "5106eb8a3004e54f302039b049c8143273603daeb8f5b9cc8f134b94d00b5efc",
+      "sound": "75dd7fde23b48cd343c25590d4f10d10",
+      "samples": [
+        "4fbbe464e94f1da6c6643fd4b5e92f06",
+        "710f7485593988ace17be179e724e6bd",
+        "7de044a2732a87358004fac1a5904a3a",
+        "8c0fa068d8ccc8c68bb9284c71c1ac0b",
+        "938ec27baef18326f3f2f723b2afba7e",
+        "a2e03ee27e6ef156af6d694956f05aba",
+        "ab78b31458e3d42769a501825cf15326",
+        "ae6c4135eca21a7852aedb7c1fded268"
+      ]
+    },
+    {
+      "id": "guitarharmonics",
+      "name": "GuitarHarmonics",
+      "format": "sf3",
+      "sha256": "0daabe15ee5d0d9b031fc0e7ce23b8a42c5fd36541d0232fd9625b63ceee6257",
+      "sound": "6c2f6df5ace0bced7df71317c0504c79",
+      "samples": [
+        "315fac3bf1a4db2202bb25e75eb37f5c",
+        "823cc739c9e64794bea230ae59b369e0"
+      ]
+    },
+    {
+      "id": "acoustic-bass",
+      "name": "Acoustic Bass",
+      "format": "sf3",
+      "sha256": "1fa9a6bc9f90df5ec23bf8d21f13fa31fb4471ec6537f4dd833aa2c3d46a6e33",
+      "sound": "fcfe4efa3f298b22492b87f06e942d20",
+      "samples": [
+        "4434b21eaf6ccaca545ac9e5cc9ed6b9",
+        "490b004909dc60d6dd843babc60ec600",
+        "5631cd3051c93f96ff2435fe477d4191",
+        "c9cd501fc48e809f4f079f8631bd57c6"
+      ]
+    },
+    {
+      "id": "fingerbass",
+      "name": "FingerBass",
+      "format": "sf3",
+      "sha256": "349559310e8f62fd4ffb8d7b5bf24b0db1f307d24695ee6756432438e82be0fe",
+      "sound": "9574b33efcca31c04e693e5a36b13c15",
+      "samples": [
+        "0da345ac83e166b7e41febe37205f0c0",
+        "0f40e793a88219d49ecbd86fcd435df2",
+        "3d06d02a324a85ed6e4e692b45a62603",
+        "7705f3a2e276d4c37cc94768cc6cef2e",
+        "8c3f601556fb93fe4ca362388424cc41",
+        "d7535a03299b61fd7f84b650bdc2078f",
+        "d9e37c4b6bb644e03a5e6e319db4b025",
+        "f96c142155b8386c36cd82d72d46c1a3"
+      ]
+    },
+    {
+      "id": "pickbass",
+      "name": "PickBass",
+      "format": "sf3",
+      "sha256": "6072eb03cea50bb42883d9bca8ecb68a3e4a6d6e5d229f30966403d9589c81f9",
+      "sound": "91879525a80de893b183d6a0a5a4ad4b",
+      "samples": [
+        "0da345ac83e166b7e41febe37205f0c0",
+        "0f40e793a88219d49ecbd86fcd435df2",
+        "1f1c4b9cf8211ad00c7777070356c5b8",
+        "38c6edb764ac7f4d6561b8b876b84af3",
+        "3ce65cc596319b71d6e252f56d6df387",
+        "3d06d02a324a85ed6e4e692b45a62603",
+        "55426bfec80a8ca0bc0c238220a9ff0b",
+        "7705f3a2e276d4c37cc94768cc6cef2e",
+        "8c3f601556fb93fe4ca362388424cc41",
+        "c0f530200aa2983a7995a6bb553a8989",
+        "cfd1c193059eafed7987a2fe037ac7cb",
+        "d7535a03299b61fd7f84b650bdc2078f",
+        "d9e37c4b6bb644e03a5e6e319db4b025",
+        "f96c142155b8386c36cd82d72d46c1a3"
+      ]
+    },
+    {
+      "id": "fretlessbass",
+      "name": "FretlessBass",
+      "format": "sf3",
+      "sha256": "14f880ee69996fc733f8ba901b4aa07bfab533dc1e10f8027e541ac0d62e5c8d",
+      "sound": "a12fc4b4ce5fa1358ba94f757d6d52f0",
+      "samples": [
+        "2a6bb6be12edfdd6dc1238c88f68a8ae",
+        "2b43a3b43f8c00b4e2efea14fa1eff56",
+        "9bfe4f764ec8da356b0c8e718c4dd4b6",
+        "c9592f6428b4562148160c38e16b9b96"
+      ]
+    },
+    {
+      "id": "slap-bass-1",
+      "name": "Slap Bass 1",
+      "format": "sf3",
+      "sha256": "504da43ab194cb7349d4f75e9edd80302a4a1dbc436ea5e94863c794f2ebaa5a",
+      "sound": "f91a17e814e524c84b846dad27660031",
+      "samples": [
+        "0da345ac83e166b7e41febe37205f0c0",
+        "0f40e793a88219d49ecbd86fcd435df2",
+        "38fafb2a128120e27e230e75ae7baf1c",
+        "3d06d02a324a85ed6e4e692b45a62603",
+        "5f4995e919cbba40d835395146ff9b6b",
+        "6d2164c8caaaafb3d65c89fc1f74daa7",
+        "7705f3a2e276d4c37cc94768cc6cef2e",
+        "8c3f601556fb93fe4ca362388424cc41",
+        "cbf27b207911b3ccf6fd5070ac64eb19",
+        "d7535a03299b61fd7f84b650bdc2078f",
+        "d9e37c4b6bb644e03a5e6e319db4b025",
+        "f96c142155b8386c36cd82d72d46c1a3"
+      ]
+    },
+    {
+      "id": "slapbass-2",
+      "name": "SlapBass 2",
+      "format": "sf3",
+      "sha256": "10c1ff680145520e2fd3fc6915a1a154da7b1cb6aa2817967c63740e07642482",
+      "sound": "c3f351149d4632a203818b43fffc645d",
+      "samples": [
+        "0da345ac83e166b7e41febe37205f0c0",
+        "0f40e793a88219d49ecbd86fcd435df2",
+        "29140f4271d6f39fd6058bae499235fb",
+        "3d06d02a324a85ed6e4e692b45a62603",
+        "7705f3a2e276d4c37cc94768cc6cef2e",
+        "8c3f601556fb93fe4ca362388424cc41",
+        "cad209c80656bc8f3ed59b35e48f5b76",
+        "d205c33ccfc97eac48f13273b1f4c2b2",
+        "d7535a03299b61fd7f84b650bdc2078f",
+        "d9e37c4b6bb644e03a5e6e319db4b025",
+        "e422cac1eada51ce163517f8a493b1c7",
+        "f96c142155b8386c36cd82d72d46c1a3"
+      ]
+    },
+    {
+      "id": "synth-bass-1",
+      "name": "Synth Bass 1",
+      "format": "sf3",
+      "sha256": "60d07f0319be927b9455527de9a972db7fd93ffbd77e1e7da462f620d83094bf",
+      "sound": "4ff030be0c4859e91af27a9bb064ccdb",
+      "samples": [
+        "2116dac3d36491263e24f1bd65d6f512",
+        "31df32f6c7c1982ea01c83d7e04fa8e6"
+      ]
+    },
+    {
+      "id": "synhtbass-2",
+      "name": "SynhtBass 2",
+      "format": "sf3",
+      "sha256": "c46d02be24a60b29a6a7b82ee77e89a13ef2fc6194e934130011a1d0343099f2",
+      "sound": "f644fd15fbd3d44dcfda990cacecd73c",
+      "samples": [
+        "0da345ac83e166b7e41febe37205f0c0",
+        "0f40e793a88219d49ecbd86fcd435df2",
+        "2a6bb6be12edfdd6dc1238c88f68a8ae",
+        "2b43a3b43f8c00b4e2efea14fa1eff56",
+        "3d06d02a324a85ed6e4e692b45a62603",
+        "7705f3a2e276d4c37cc94768cc6cef2e",
+        "8c3f601556fb93fe4ca362388424cc41",
+        "9bfe4f764ec8da356b0c8e718c4dd4b6",
+        "c9592f6428b4562148160c38e16b9b96",
+        "d7535a03299b61fd7f84b650bdc2078f",
+        "d9e37c4b6bb644e03a5e6e319db4b025",
+        "f96c142155b8386c36cd82d72d46c1a3"
+      ]
+    },
+    {
+      "id": "violin",
+      "name": "Violin",
+      "format": "sf3",
+      "sha256": "fed6b9c3882fcf9e3ae3b44cec06382b4763167a2604b062be5e003bd27d4a3c",
+      "sound": "c49e4a4bec8d797677b5691553987f54",
+      "samples": [
+        "731b8cba2f244025b090bc97c3749161",
+        "8c6aec714d0dd2bdeb7879ee73f5a497",
+        "a0981af7ba5bbc19f2370e27a12fb21c",
+        "a320bd6b8412462c71fb9cbe452ec619",
+        "df44caab6e8d485fe48998a2b861e457",
+        "e01bf386d1c3f343817b63d9891fd259",
+        "fec4ee3fb88a30cdd69bd0060b6147cc"
+      ]
+    },
+    {
+      "id": "viola",
+      "name": "Viola",
+      "format": "sf3",
+      "sha256": "3523b855b9430503a0fb4a1cab36d4bd6436323dc3738c0b5fe72ef9d8cb190e",
+      "sound": "bd9f9e105d8858649a6cb62f6fbd2671",
+      "samples": [
+        "731b8cba2f244025b090bc97c3749161",
+        "8c6aec714d0dd2bdeb7879ee73f5a497",
+        "a0981af7ba5bbc19f2370e27a12fb21c",
+        "a320bd6b8412462c71fb9cbe452ec619",
+        "df44caab6e8d485fe48998a2b861e457",
+        "e01bf386d1c3f343817b63d9891fd259",
+        "fec4ee3fb88a30cdd69bd0060b6147cc"
+      ]
+    },
+    {
+      "id": "cello",
+      "name": "Cello",
+      "format": "sf3",
+      "sha256": "3e837a20e792de01e9f2412df5a9997d1058258867a8e623473022864da61303",
+      "sound": "b14de67f90484f960e0b245abeafdfc1",
+      "samples": [
+        "1d660eda31d1a9fa931db072914654c5",
+        "24c245c54ab69afb795e1d4719e45956",
+        "273cd6a3b06bb3ab355a80cd9c74036d",
+        "7510447247ca1c30dda993008e58a740",
+        "9ef505f683a2d97843ba14b44c0e81d3",
+        "bed8205afe7b448a6744262ba33d918d",
+        "de68386f6b3560c0dd6ef1c435ba9ba2"
+      ]
+    },
+    {
+      "id": "contrabass",
+      "name": "Contrabass",
+      "format": "sf3",
+      "sha256": "9f1b9c1e3f8c88d4793e51cf3c618fb6bd9479b70c81a1fd5f6b2ae9f319419f",
+      "sound": "be5df0db593c602014d8b7b36937279b",
+      "samples": [
+        "1980871181b8c350a8954844390973d6",
+        "339f848f4eace3cb6b96826c6ed4f825",
+        "398e95d21d5486e15cd7c2630d3f2fae",
+        "3e4afa02edaff0b3f40e7120e35479fe",
+        "538b5429d141d9498d14a765f344b171",
+        "70f1c1883f6ff51d4faef8ab9a1a6553",
+        "8ffd29467ed6694941daaa94ed3354cf",
+        "adc273d637f37b5b6c2df60a0de1b508",
+        "cbdd0537518b3eda49b8b1d7723f8c2e",
+        "dcfbbb02ddc2c72b83a56dbc7b012f37"
+      ]
+    },
+    {
+      "id": "tremolostrings",
+      "name": "TremoloStrings",
+      "format": "sf3",
+      "sha256": "13a994809eb57ce2583f6e97ee252a7b3fe0192fa25a13dfd07cd0df7c426f10",
+      "sound": "48a51ff8db491b49074ea98910d1f212",
+      "samples": [
+        "2528794f4e3a0f32ba483515e5386b94",
+        "38af6c824aaf1d2d06738aa375daadfe",
+        "4736e7e54f94281e4f9b89fb5075b2ce",
+        "66710bcb7f0f6cbcea6b58f119334f99",
+        "b6b01eb529c1d4ba7b43b3455a7c7eff",
+        "c371523e94d458e63a16462745145cbc",
+        "e1be73c9925c758872411a5365dd6dad"
+      ]
+    },
+    {
+      "id": "pizzicato",
+      "name": "Pizzicato",
+      "format": "sf3",
+      "sha256": "230e8658fa93c0085602797a901cd1ebf7db0242e906d5559443942a1069515b",
+      "sound": "ba9aa4256d403a84684ea5c789070a57",
+      "samples": [
+        "96154351940bd35b4ac843f88adec59d",
+        "cdb25ae28bd69c90f592ffda1f8c93fb",
+        "f5a8cc71624aa55c7866df83e1d29f38"
+      ]
+    },
+    {
+      "id": "harp",
+      "name": "Harp",
+      "format": "sf3",
+      "sha256": "163fd0ffbdb9992b1a51a2f99d41ab75ca0b09c385b1a6d14f0fd1bb91f2c3d7",
+      "sound": "9b16d1a2f5041c7c4a72363819bb6719",
+      "samples": [
+        "40c8d41083409a4579c889f6e9e147b3",
+        "b3e247dcb2225440a00557dfe1686ff8",
+        "bfe9b38cac1466c34fad7abc19c035e8",
+        "d9a8badf1f0634ce88b69e20bf440715"
+      ]
+    },
+    {
+      "id": "timpani",
+      "name": "Timpani",
+      "format": "sf3",
+      "sha256": "7654c940efdbfc94691a4ab988453aa8149f2eeb2675cd364b0ae450f695a4b2",
+      "sound": "c6e0a305467dc2525758325082cf5b85",
+      "samples": [
+        "d65509ec748bfcf4cca65e6a5f8375fa",
+        "e9b13d7602726adf60b1157fbc8edd01"
+      ]
+    },
+    {
+      "id": "strings",
+      "name": "Strings",
+      "format": "sf3",
+      "sha256": "87e0e89cdeb8c0bf20e2e9aba48099ea94da249eadd8e3f3c34ff9e9eee7ca1f",
+      "sound": "ecc7975f9edfe35075f56969082de1b5",
+      "samples": [
+        "118ba5656f9d4d2c314f0e677f97c1b8",
+        "13262a3a2f6f9aab08ea89f3beb1592e",
+        "4b29c3c943fb910ab1279a232b500953",
+        "8fa8469447aea83b023724fbad46c745",
+        "c869c400173fde52a9d4d82abd479c2f"
+      ]
+    },
+    {
+      "id": "slow-strings",
+      "name": "Slow Strings",
+      "format": "sf3",
+      "sha256": "8427b0fb321996c1dfbab9bcbd9ff91455408fe8cf68c65db309ef8c109018de",
+      "sound": "aeeeb02febd11b2817d37059853e1372",
+      "samples": [
+        "2528794f4e3a0f32ba483515e5386b94",
+        "38af6c824aaf1d2d06738aa375daadfe",
+        "4736e7e54f94281e4f9b89fb5075b2ce",
+        "66710bcb7f0f6cbcea6b58f119334f99",
+        "b6b01eb529c1d4ba7b43b3455a7c7eff",
+        "c371523e94d458e63a16462745145cbc",
+        "e1be73c9925c758872411a5365dd6dad"
+      ]
+    },
+    {
+      "id": "synthstrings-1",
+      "name": "SynthStrings 1",
+      "format": "sf3",
+      "sha256": "97d6504ddaec93fd0b4a215df6428c25ff41a0c95df37b5327326d0a9fc39b50",
+      "sound": "1693c1359c6d553e21fcaa4edea7b77c",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "synthstrings-2",
+      "name": "SynthStrings 2",
+      "format": "sf3",
+      "sha256": "9c461433c8a1aceaa7a7c0da787266c803dcade66a4e69d41c5216e366f78ed8",
+      "sound": "bc0f58598dad4e347f25f02b04386ef8",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "choir",
+      "name": "Choir",
+      "format": "sf3",
+      "sha256": "689dfb9fee61bfb97d82c8a18944d8bef1a8f6475d7d8a47f938a4c329463f14",
+      "sound": "3da717ab74793a5f9528f4fd4caedec0",
+      "samples": [
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3"
+      ]
+    },
+    {
+      "id": "voicedoo",
+      "name": "VoiceDoo",
+      "format": "sf3",
+      "sha256": "0248df6b60f58982e5b96f4cb031bc83639855da933c71596b96d6cbc4de0d71",
+      "sound": "52692a0b9201ca43407061481d951c79",
+      "samples": [
+        "2fb98601cadd288ea41686a56f74cf5c",
+        "772f5da94ad55abcb943e336eed60f21",
+        "82d074d1d3f6b501ad98cc97e5a18c4c",
+        "fad52a775df19f4acf4cdc5c496fe3bc"
+      ]
+    },
+    {
+      "id": "angelsvoice",
+      "name": "AngelsVoice",
+      "format": "sf3",
+      "sha256": "c397f018bc97dc3c199e2a7716fa6c6771f53c1c0a1d9885516bb741dcf57b0c",
+      "sound": "452adc7396f8addae0c5d6e4061b39a3",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "a421c98116dc4d10c9f75d47ef297901"
+      ]
+    },
+    {
+      "id": "hitorchestra",
+      "name": "HitOrchestra",
+      "format": "sf3",
+      "sha256": "79358aaa4969504625675b813b98240f34cb211e63ee502cf96d2d8af043c248",
+      "sound": "3211b7b4a86d13f86761847e433112b0",
+      "samples": [
+        "a253dba6282cd0a0ac6b94fd7f112bbd"
+      ]
+    },
+    {
+      "id": "trumpet",
+      "name": "Trumpet",
+      "format": "sf3",
+      "sha256": "6c23332420bfa20d638e29f1e8092014c5ad5243f5d4c20d37ccec6c60371143",
+      "sound": "ecaff30e4306e78f582f5d557eb4b82f",
+      "samples": [
+        "2855368b8c53b0bf4ab4cc20f52cc0a0",
+        "41952873c46de595151df518903bf2c2",
+        "4c3c9ff6272acb437a99359107c72684",
+        "c747c86fe5f13f7579b356aa978d10be",
+        "dabbfc40179ae6cae0aebf8e9dd0c628",
+        "e8edceced6d2caa4826a7a9a0f617ce6"
+      ]
+    },
+    {
+      "id": "trombone-2",
+      "name": "Trombone 2",
+      "format": "sf3",
+      "sha256": "aa126dffbe3d85350ada41d0ff75f8498bf4eaef51150fb09def239a0a7c9345",
+      "sound": "e21d1a378fb073372b14c02bce6e0d88",
+      "samples": [
+        "01cd4f6db0127c2d7660ea5dec206070",
+        "0dc0edcc23f173a79572ac402cb6b341",
+        "5eea6b87b72f9ef3570fe6c568ddff8c",
+        "79a8b44a989501a2bc2a9a19b6618192",
+        "afe4a6da75ad8ec2bc572ad49f76dde9",
+        "fc87f292a64c70ee1fd8e97ab3764936"
+      ]
+    },
+    {
+      "id": "tuba",
+      "name": "Tuba",
+      "format": "sf3",
+      "sha256": "85ce01884c0ad984e5642f6bc68f9e07632f9e94a17a3194dcdc85d4f627b183",
+      "sound": "e7a5984f9827a1749e7ff4bea88cf463",
+      "samples": [
+        "2053e56ea97b156b6cde75ef4c613fda",
+        "8bdc8c60cdd11b1fb761c13f9740b274",
+        "a8fc3031217d9209965b87bbc5b30a0a",
+        "b9cfb01bd38aa491060dbf0c9535f3ce",
+        "c46d09ca98b7ca9c8c88b5f3efb7c838",
+        "ebb253f620c11a29c1cb4c1d653638e7"
+      ]
+    },
+    {
+      "id": "mute-trumpet",
+      "name": "Mute Trumpet",
+      "format": "sf3",
+      "sha256": "656f6cf5d69325297bece05c158a6426d7ddfc17a2cb6c55823389a98a266b37",
+      "sound": "8e0aae7aeb403bfc07aeca1fbb41a6a6",
+      "samples": [
+        "62e495fcd4f9c4f955f66a04299ab217",
+        "65c2444f6b6eff3e2d8e28dfbe192328",
+        "7e9cf13343e820257244ec3a538dbbfb",
+        "ab3129408ddbd13dc46d96631cad4a06"
+      ]
+    },
+    {
+      "id": "frenchhorn",
+      "name": "FrenchHorn",
+      "format": "sf3",
+      "sha256": "bc7f80232c65740aa9a551218d643f0cbb9911b6b48e3e00f2883dc9696924a3",
+      "sound": "2ec3a78a8e47421849797109926b8f7b",
+      "samples": [
+        "4b70074efedeba359b3e75e4b33a4c45",
+        "7050b90bd2e912b4daf81be1d8a5e1c1",
+        "7cbf1814a97da302eec97871f7c769d1",
+        "a26f56a354db2b287332c055e3eb3fee",
+        "b1a637a8c9925a4cd3f58d8faa8db9b4",
+        "db4d55d66824da458e72ee00d69b6855",
+        "f32e5e95eca392f628e3400a2ad0cb62"
+      ]
+    },
+    {
+      "id": "brass-section",
+      "name": "Brass Section",
+      "format": "sf3",
+      "sha256": "039a21d587801be7b33678fcf4d71244012a39957a20ad9a21de699b94a45fa5",
+      "sound": "dac7ff6b84d670810c31c218ea47389b",
+      "samples": [
+        "2d606d5bfee8e6f65ccfd1d3f07d3229",
+        "53b9041278d6010fd6bb922f484ebe7f",
+        "762e23ef5ca062a1222123db230a8ec4",
+        "e0a33329f45d64764735f2918eb4d506"
+      ]
+    },
+    {
+      "id": "synthbrass",
+      "name": "SynthBrass",
+      "format": "sf3",
+      "sha256": "bf33e7e78487f9ae0d1c5725707a20f343102a087e7740be4b09fe89ee0f7f37",
+      "sound": "c776d0479419fea0d6a93f7e43140c1a",
+      "samples": [
+        "1799c8d7cff59c084311ad171e3b9868",
+        "997c61c6319c6d2d791bd6a6f9ffa4a3"
+      ]
+    },
+    {
+      "id": "synhtbrass-2",
+      "name": "SynhtBrass 2",
+      "format": "sf3",
+      "sha256": "22094cf670cc6035be20b213a30f15a5c12dbe2537c4c0f63fb8f9d4c6ff0825",
+      "sound": "182dd2ee8ef4320ac88037d1eabe34a1",
+      "samples": [
+        "1799c8d7cff59c084311ad171e3b9868",
+        "2d606d5bfee8e6f65ccfd1d3f07d3229",
+        "53b9041278d6010fd6bb922f484ebe7f",
+        "762e23ef5ca062a1222123db230a8ec4",
+        "997c61c6319c6d2d791bd6a6f9ffa4a3",
+        "e0a33329f45d64764735f2918eb4d506"
+      ]
+    },
+    {
+      "id": "sopranosax",
+      "name": "SopranoSax",
+      "format": "sf3",
+      "sha256": "1edbf576ffddc361426801675f1a28dcfa1e4beea89e3bf75b61b6507eb55575",
+      "sound": "c52cb51a8deace97dbea1599a312bf87",
+      "samples": [
+        "06d466544fae4d0ebe1bd6a92d60b803",
+        "2f24adb24e4581aca5899084ebecd28b",
+        "3d745180a7f757e8e50305e13f62e4d1",
+        "433b3f326f1ca9fc8a96120589cf83a8",
+        "537c3ff3f5361fdc6a7b404371ba3ea6",
+        "6dd6a36b40ddb481150a3a6382cf7b25",
+        "733faf97c2139ca5911f005e72603342",
+        "7ff1ea0bbd0e0a092f6072971dc180ec",
+        "b423843a2fd03ca91c289d6ae34cec2f",
+        "dbb211d6a436ceedaec78e8649b9d75e",
+        "e4aa9c1e2daf8c9aa3350c203b734496"
+      ]
+    },
+    {
+      "id": "altosax",
+      "name": "AltoSax",
+      "format": "sf3",
+      "sha256": "f301e82e13ce50b047d21d30a037b47496d45338fde217e83777e0e39280bf27",
+      "sound": "40f88f8514ec25df1b20286f2fd342c5",
+      "samples": [
+        "07ba55e19fbf1923ccecd1a1fc7ad02a",
+        "2d3b35929078cc34af3e45718ba40bf1",
+        "3f1f492ae78492669e17920484a5f158",
+        "4aac92eff03ed5b02a6f33b94259494d",
+        "55d4959206c3f7b00acbbbea5308bd17",
+        "61451283be2d6e5352c9ca59b0926a61",
+        "68ba866023b253c1c08a76b9cbf4b48f",
+        "6940d07e490714895f3de326b234bba8",
+        "a597dad36a1b42b613a754009654c249",
+        "a754d2486b12da39a8676cb5240583f8",
+        "bcf2eaeb90ec1d0343098b416f389b18",
+        "bff03de30b64ed113f865ea4e61b96f2",
+        "d5ecc40fd7f619522411fb66d616b088",
+        "df00091f5842c65a7c673f581f6f9c1b"
+      ]
+    },
+    {
+      "id": "tenor-sax",
+      "name": "Tenor Sax",
+      "format": "sf3",
+      "sha256": "624c0221740205c11fdd1717a26b3419cc87f7a147f91426144834b036a0192f",
+      "sound": "b12b6a37a3cbd0b55acbc6e6a029979b",
+      "samples": [
+        "13620a507f082402e41e8f9ac7239b9a",
+        "145a48714d9771ce9ca1eab95b0179bf",
+        "25f7815c7722f6f0c55334867162fcc8",
+        "299718faddb0b7f48ff8df12a8783fe3",
+        "34cd45422d9228d87048d8b65a06972e",
+        "3ce7f28206691eca7675449fc5d1d52d",
+        "788f88b08fcefee6a0bb1f134a8e4a5b",
+        "89b1510037deea11d9a8aadacc9f1460",
+        "983bdde4ea4fca271dc8531a338ace3c",
+        "a43229b2a9199ec50a8dab25001d6559",
+        "ba77ebb0bebe2e211befe4d28e31fcee"
+      ]
+    },
+    {
+      "id": "saxbariton",
+      "name": "SaxBariton",
+      "format": "sf3",
+      "sha256": "61d49807741aa04dc956e61af33dc4d884f5c4da5846ecdc2b882a96d4ffde7d",
+      "sound": "03b218c3bccec2148eb76b4265eb2409",
+      "samples": [
+        "27292567d7869abc58ea8858bdd71f27",
+        "4327f0ae42e997483587c5e11abb4031",
+        "460c9e4d1e489fea294a17ebb9703b66",
+        "75581f903faaca923905504a472fd21e",
+        "7ed520bbced75fab76f5456905003e49",
+        "818e5b2a9bb18bb35337fe653cdd5f41",
+        "983bdde4ea4fca271dc8531a338ace3c",
+        "9c72e17817b8d26d740e43ef0636ea5a",
+        "a17234e06dbccfed8b8836d53d6550d3",
+        "a2d4a1f8e5b3355f3d130b72c33aa6dd",
+        "af7c74513e51279c0166ed96bce892aa",
+        "c7d9d027e041ff3a869a68f156f57538",
+        "cecfdf59a5d0e4f99784c5e69c48524b",
+        "d1cf08f2f42c381e2c22a7c0f96a0b23"
+      ]
+    },
+    {
+      "id": "oboe",
+      "name": "Oboe",
+      "format": "sf3",
+      "sha256": "9d0d81c5e8fdc609a7372f4c4f9a1b23c5c95f76eb5b28da3c8ad5a221040aed",
+      "sound": "727ae30c19d49505a5ddb02fddd408bd",
+      "samples": [
+        "07b158c55b0472a5ffb266a1568927ea",
+        "63755e7719cc051e15d6468bfba97893",
+        "6ca3804bc16635c51ba910d57e0d3187",
+        "731c64685a38a9a44cc37a1cf222fcd7",
+        "bd57bd2766023965f5775f4c91c42444",
+        "e6c59c0cd4dfe9647a93b42582f70ce1"
+      ]
+    },
+    {
+      "id": "englishhorn",
+      "name": "EnglishHorn",
+      "format": "sf3",
+      "sha256": "577c20f5a89a1377037b879f6def1b4328882d986bf8f43b669f0b9e2197b1af",
+      "sound": "fe15cb27aac952fb3a1e79eedb86f4ac",
+      "samples": [
+        "1b4d1db88a053d777c487fd9cb55446b",
+        "3c95eb99f2301f6e44ee4e9bc44d157e",
+        "56ad41c393fc931a83bad79d2b80ff18",
+        "88efb09de9f93f8e7c20cfce61430054"
+      ]
+    },
+    {
+      "id": "bassoon",
+      "name": "Bassoon",
+      "format": "sf3",
+      "sha256": "b5eece4b19efe799461c7dc0a9035ec3206e4972b619843b10e8d3d3152c6939",
+      "sound": "f2b9dd1ee894b0ca4cc7ab22880f215e",
+      "samples": [
+        "048be774cca119dc1e0232143875cab8",
+        "1093049aa18ce1f9c1aaf3e25359b0a4",
+        "33999594f8c064e5a8ff557e16d02345",
+        "61e24185ccabecff42c63e21b15709e6",
+        "d5d5e1906955a90af059afc8dbcdadd6",
+        "dcc4172acd6a2b70da6c6568342da4ff"
+      ]
+    },
+    {
+      "id": "clarinet",
+      "name": "Clarinet",
+      "format": "sf3",
+      "sha256": "a9eba1c0a7f0fecd672cf89d5192c2c79a9e7a62cb7e875c1fd26eea2bef63a1",
+      "sound": "ed186f19685a08cf8a34232f66554e09",
+      "samples": [
+        "021dcfc2e39912fb370a1b00dc2e2b18",
+        "41691dc9482476c2fae2ce300253ac80",
+        "759e854fd5f162733c890d3796e319d6",
+        "82a126516ead0c52cade009f921803bf",
+        "95b9aa71771f1a95547da20fb14a13f1",
+        "bc42de8bd8bb213bb6568a72e76ede19",
+        "d00a9a57ba1ad4ad9a79313c8e995767",
+        "f4638ac50430a00efa081350c4471a94"
+      ]
+    },
+    {
+      "id": "flute-piccolo",
+      "name": "Flute Piccolo",
+      "format": "sf3",
+      "sha256": "f1296f7ed949177c57b05c962d7a0bfe95bba4608a7369337620c28e1f9407da",
+      "sound": "0699ec921d3fe07e58a3adc256c8d2fe",
+      "samples": [
+        "232b635648f609c97af8a399ae98594d",
+        "51145dc341be39745d37a308ee9c0163"
+      ]
+    },
+    {
+      "id": "breathyflute",
+      "name": "BreathyFlute",
+      "format": "sf3",
+      "sha256": "f4cd805ccf5536ac8eed90780a4475606731e2fdc86e26847409a277a3365797",
+      "sound": "6f90568ba932ce6f448ef69df4f2d406",
+      "samples": [
+        "176426ab9ab514f7fd3df3bbb29c6cd8",
+        "559dc8f8e258e40c3e3538aaafc29b7f",
+        "8d38d676c1459aa92cf3f3bf56b05605",
+        "9c3e23dd2b31cbd0a10f4c202306fb21",
+        "c86213b45eed6e5422fd695cf2c0aee6"
+      ]
+    },
+    {
+      "id": "recorder-soprano",
+      "name": "Recorder Soprano",
+      "format": "sf3",
+      "sha256": "13d960d8fbd91aaa0e6eaa1e5f9a4c0fcd8970e4aa131510687ad6dc65f97377",
+      "sound": "ec5e7a3cd718dc8f6dc1b189f434231b",
+      "samples": [
+        "0db65cf07f83ae9220d82bc59c5aabb7",
+        "1953c7d4b0fc1ccf4e534120a39a9198",
+        "2627e0c596800a7d51ccb9edac0a0a9c",
+        "359a3eb2febc58aa814bf4881f7247ed",
+        "53baeca79a73757056dac36d81f780bd",
+        "7bf16f4d4250489ce0ffa396ca60e9c5",
+        "7f42d17090ec943b12098f95f750e812",
+        "824b6e279866e60dbaeb2e84dcb2037b",
+        "acaf724dbc49f85fafa24e76b1f63754",
+        "d74762b772a1d53727dea759082ba465"
+      ]
+    },
+    {
+      "id": "panflute",
+      "name": "PanFlute",
+      "format": "sf3",
+      "sha256": "2fa68a6d24deee0ad2187d035a82bfc4622cc29a783a5ebc80654938a585e4d9",
+      "sound": "f4996b6b92e83f6f0300eb773bf0bd23",
+      "samples": [
+        "5a4a6cf6f1b3dedda082b4b4b6caf214",
+        "aceb8c217afda18ab4f832fc57269dc1",
+        "fd6a5eaa309f883ad82c521fb00b0ea0"
+      ]
+    },
+    {
+      "id": "bottle",
+      "name": "Bottle",
+      "format": "sf3",
+      "sha256": "95de73d3e7130b7cdc9a4b70fc0e2b9ad904b017dc50184051cb9c8c6f22f15c",
+      "sound": "1a1731fb2de8ea1ea170dcc443b186cc",
+      "samples": [
+        "fd754b289e73f8f597418bdccde1ec24"
+      ]
+    },
+    {
+      "id": "shakuhachi",
+      "name": "Shakuhachi",
+      "format": "sf3",
+      "sha256": "5823dee71113fb7a061c793c30a9cf5b93df41078e6b03722e033f15607e191d",
+      "sound": "e37297a286436abeb265fb8c221d6a7c",
+      "samples": [
+        "412f9e13d3227527cd1e4cf709eafc80",
+        "a5ef5c81a08d43e35d9a969f9a2fe5be",
+        "ba5ae85e85a256c94dcd8a2fabfbfa3d",
+        "cca711b180f429620eaad01a39d17560"
+      ]
+    },
+    {
+      "id": "realwhistle",
+      "name": "RealWhistle",
+      "format": "sf3",
+      "sha256": "d0e27de24803f3bd040515c05e55111e7bf66a0c5212e5e1779944ada74b0ce5",
+      "sound": "36b268aa3de1cb336a0be677e51f4ca4",
+      "samples": [
+        "0c08fbe8af791fc0276962c4ce2d9fe5",
+        "0fa68e422b588ce39ffb90397d1db1d4",
+        "44329489f8e0d1673eec3941b438faa5",
+        "90894881f63d8151f5efe5bbd7e5f237"
+      ]
+    },
+    {
+      "id": "okarina",
+      "name": "Okarina",
+      "format": "sf3",
+      "sha256": "4f0f87ab9e96774cb2ba95241610accea4362d7d5b407876e744c502966d70c8",
+      "sound": "bc2747f7bf5a95221757b76688ee4d8e",
+      "samples": [
+        "258afc98f82c0f97410e88fed9651e75",
+        "381fdfbd30957575377d05527ec97013",
+        "49e3408c843905de6134c03beaeb108c"
+      ]
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "format": "sf2",
+      "sha256": "71fcfa575ecc8c5894858fa1b53a80d7236b9f171023eac951f0f98f6a358f43",
+      "sound": "ba28b3bdfd4baf379d172c7dd0a413a0",
+      "samples": [
+        "f02106229396bcf554b75205590e8703"
+      ]
+    },
+    {
+      "id": "sawwave",
+      "name": "SawWave",
+      "format": "sf2",
+      "sha256": "d3291584dd414e270e60331d6d3abdc90075fff76fa23c46ffa4514e011b4a08",
+      "sound": "8292acd20d493733f90060e5db04594c",
+      "samples": [
+        "1453d1ecc7a5b0e5c2d7f8076af33c44"
+      ]
+    },
+    {
+      "id": "calliope",
+      "name": "Calliope",
+      "format": "sf3",
+      "sha256": "eb9fb7361b7afd123aeb399bb42ec685b5ef4066aa5f6b5e5aa5aafd1f5fcc1d",
+      "sound": "a3171c117b5ab72d42f08826a92e36c3",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "5a4a6cf6f1b3dedda082b4b4b6caf214",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "aceb8c217afda18ab4f832fc57269dc1",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "fd6a5eaa309f883ad82c521fb00b0ea0"
+      ]
+    },
+    {
+      "id": "chiff",
+      "name": "Chiff",
+      "format": "sf3",
+      "sha256": "f01c70f6b6f1a0e9412d7a65cae35c0cc441be0b4e072cce891de8ef9de52641",
+      "sound": "131b4ada1f69527c7da08603473a935d",
+      "samples": [
+        "412f9e13d3227527cd1e4cf709eafc80",
+        "58339bf48b468e06c5fff48e4afdd507",
+        "8257c452433ba7c62ffec590e882f59a",
+        "a5ef5c81a08d43e35d9a969f9a2fe5be",
+        "ba5ae85e85a256c94dcd8a2fabfbfa3d",
+        "cca711b180f429620eaad01a39d17560"
+      ]
+    },
+    {
+      "id": "charang",
+      "name": "Charang",
+      "format": "sf3",
+      "sha256": "6d7c7d3e297300e7fbbabb8b6c91ec2a6849f6fe04c64ac4cc3a6bc79dd7b6e8",
+      "sound": "0483aea09a11454580814a97d48146f4",
+      "samples": [
+        "059e1779a459f61b9c4b3977fe2f66b1",
+        "2634240825f1cb987632cb7d603e60c7",
+        "43c68f8c00aca640c2c028977ff0a1af",
+        "6aeeb68b4e8af1de4bdf176fd44c2508",
+        "7a2d4032162671ede25c4982221350d4",
+        "7c37d1adafdd9db09966577a749fa5b0",
+        "838032d5880a958fa185b5ab42697895",
+        "bf0d00b77eb9aad0c57b67b233027b65",
+        "c7cf32188a90cfeafb57eda23020c6b7",
+        "ce2f9dbcf7d651500a9564ccccb5ed37",
+        "d88b092bbc17c06ba07022c6851cc8ed",
+        "f790a70806ff863a7f0eb7a82046c798"
+      ]
+    },
+    {
+      "id": "synthvoice",
+      "name": "SynthVoice",
+      "format": "sf3",
+      "sha256": "c5210ddb4d898a74606c19d723bcfe7a4c672727220cf13546fcbeadcc28beae",
+      "sound": "563d128da41ad67b79e0302a7753a961",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "2fb98601cadd288ea41686a56f74cf5c",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "772f5da94ad55abcb943e336eed60f21",
+        "82d074d1d3f6b501ad98cc97e5a18c4c",
+        "a421c98116dc4d10c9f75d47ef297901",
+        "fad52a775df19f4acf4cdc5c496fe3bc",
+        "fd754b289e73f8f597418bdccde1ec24"
+      ]
+    },
+    {
+      "id": "sawfifths",
+      "name": "SawFifths",
+      "format": "sf2",
+      "sha256": "23e7d92e6a611515e9a22ac27158ba7da4f5fd7f8ffaa926f1468308b74c2cb3",
+      "sound": "0761371d5f5d7910d852882929dd8d48",
+      "samples": [
+        "1453d1ecc7a5b0e5c2d7f8076af33c44"
+      ]
+    },
+    {
+      "id": "wawbass-and-lead",
+      "name": "WawBass&Lead",
+      "format": "sf3",
+      "sha256": "de5845751cd47609da6d1ac8810115338a0e1f301ac8fe7400ef33148b15fb1b",
+      "sound": "9ff80521d10d2a94d85c61fb69b16712",
+      "samples": [
+        "8b8e8392bcc5803db77e307b5753f30a",
+        "fe44f7a1313dbd429b7d88103f07069a"
+      ]
+    },
+    {
+      "id": "new-age",
+      "name": "New Age",
+      "format": "sf3",
+      "sha256": "61134e378c2e4d5a74f82ee4e23db5301f6ca464d075833eec60c276c0121554",
+      "sound": "ff5baf1966bc98ba1d1c4e0409d8f4d0",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "4622a830fe327b685d2f8901cd6bfc20",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "ad1536e2d0fbc78b418c80c65c0f16ba",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "warm-pad",
+      "name": "Warm Pad",
+      "format": "sf3",
+      "sha256": "b4a83cf8a548fbaa3ca2bda76aa55aac203232a77a9979e5e879989344eb30d2",
+      "sound": "e429b8d0bbca2df6ded7803eeed39bb5",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "polysynth",
+      "name": "PolySynth",
+      "format": "sf3",
+      "sha256": "ac4ff3c1329fafa13c577b258e4af08332ead8e8cb966e7b8c20f90210098bff",
+      "sound": "a3220a04ce2e4b86d80b8eb6c6353be7",
+      "samples": [
+        "1453d1ecc7a5b0e5c2d7f8076af33c44",
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "voice-pad",
+      "name": "Voice Pad",
+      "format": "sf3",
+      "sha256": "6293664e9ee4b9ccdbe4453a024eee43fa144e64fa0c22176fa315d88d99f02a",
+      "sound": "f190a7aaae33c867b5480739ff3fbf89",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "4622a830fe327b685d2f8901cd6bfc20",
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3",
+        "a421c98116dc4d10c9f75d47ef297901",
+        "ad1536e2d0fbc78b418c80c65c0f16ba",
+        "fd754b289e73f8f597418bdccde1ec24"
+      ]
+    },
+    {
+      "id": "dream-pad",
+      "name": "Dream Pad",
+      "format": "sf3",
+      "sha256": "1d3240fda1b0dd41e79781891263c9337b22c6adf929fdb5a8154608477ec0e1",
+      "sound": "105cb77f69dfd73081516712d46ed6e6",
+      "samples": [
+        "176426ab9ab514f7fd3df3bbb29c6cd8",
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "559dc8f8e258e40c3e3538aaafc29b7f",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "8d38d676c1459aa92cf3f3bf56b05605",
+        "9c3e23dd2b31cbd0a10f4c202306fb21",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "c86213b45eed6e5422fd695cf2c0aee6"
+      ]
+    },
+    {
+      "id": "metal-pad",
+      "name": "Metal Pad",
+      "format": "sf3",
+      "sha256": "f2d6175ab6979c5ab8444b31ec1043fc9bc468e878b96d4a6773e4e657dce66d",
+      "sound": "f8cbddbf6e34e88947e1cde50509213d",
+      "samples": [
+        "041c0879dcdf72e69e5b276ab4d92ddf",
+        "1beab7330b64f925aa9882c5289f7422",
+        "4f6cc815c680c8d98a20b5f8b74d9857",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3",
+        "5c3de4c27f337af1d5536c84083be198",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "8d7d86c464ff1475915338802f07e8ed",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "b7cdc5484f09faec970ba3a306e75f64",
+        "b8476214c3cbb1a2d609315a9e2edcf6",
+        "f72d744ab84e85435ebd7d070e13d5c9",
+        "fd754b289e73f8f597418bdccde1ec24"
+      ]
+    },
+    {
+      "id": "halo-pad",
+      "name": "Halo Pad",
+      "format": "sf3",
+      "sha256": "8be190d1a7edca5c74dbb3c731d0b8a53e7a892d240334b4bc678d053d06e973",
+      "sound": "27079391fd74fd85b33c1e2ce7d84a9d",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "1beab7330b64f925aa9882c5289f7422",
+        "2fb98601cadd288ea41686a56f74cf5c",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "772f5da94ad55abcb943e336eed60f21",
+        "82d074d1d3f6b501ad98cc97e5a18c4c",
+        "a421c98116dc4d10c9f75d47ef297901",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "fad52a775df19f4acf4cdc5c496fe3bc"
+      ]
+    },
+    {
+      "id": "sweep-pad",
+      "name": "Sweep Pad",
+      "format": "sf3",
+      "sha256": "e4e78a928948fefcbfecaa1624db615443bb834f6908a940c189aa3ea77930f8",
+      "sound": "7d6dd5345a5439eef6bc0e5d881a619f",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "ice-rain",
+      "name": "Ice Rain",
+      "format": "sf3",
+      "sha256": "8f3ad0bf6dfb0778d190a9c194d40077ac1a3c934cb1a8007aeec8be9ea2a1c6",
+      "sound": "f457f07750e326295300e77facd1e822",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "5a4a6cf6f1b3dedda082b4b4b6caf214",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "771399279d7b80b0c1054c7e0607f1c7",
+        "aceb8c217afda18ab4f832fc57269dc1",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "fd6a5eaa309f883ad82c521fb00b0ea0"
+      ]
+    },
+    {
+      "id": "soundtrack",
+      "name": "SoundTrack",
+      "format": "sf3",
+      "sha256": "938f2084baadf780e27d7bfc19a16508e39b6c88690dba9d7f9472e9aeafc304",
+      "sound": "546f2ca751163086c66dd2d920c3cc6e",
+      "samples": [
+        "1beab7330b64f925aa9882c5289f7422",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "crystal",
+      "name": "Crystal",
+      "format": "sf3",
+      "sha256": "112afbeabe00a9ebb3718fcd5f6066749ddbd0f4280cf5f21baa51a82fdfd469",
+      "sound": "06a25c0bb2b11cefa7e89aca2ff1b69e",
+      "samples": [
+        "06f454632f707feddab8129e463b3a1f",
+        "4622a830fe327b685d2f8901cd6bfc20",
+        "4d2ce9cd146cfb813d0d8b6dceb8dfe3",
+        "ad1536e2d0fbc78b418c80c65c0f16ba",
+        "b2d0667bbd6e67116c4cc661af4cfdfd",
+        "c3edeaa755025e8272168f29101622fc",
+        "d40813739917dac491af738369d2de41"
+      ]
+    },
+    {
+      "id": "atmosphere",
+      "name": "Atmosphere",
+      "format": "sf3",
+      "sha256": "597bc52113dd5330877e28f861ddb2f01c6d2ac3fc1e4962ccab6e23faa56b5a",
+      "sound": "47c94a57b6382290ee1cc84ad7008f3f",
+      "samples": [
+        "06b4a5de8ecbb214b9487c61a1b1e358",
+        "0995e4799c662f9ce034fe1605708e01",
+        "1beab7330b64f925aa9882c5289f7422",
+        "213c0d64cebf222eef1df3632e0e37fc",
+        "26c3a5ffdbd4827fede87018ddcdf263",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "646e45667be78b8b0a6b100efa441505",
+        "674e61a6aa110843922992b26f7f522a",
+        "8716fe1fd4bc6ef230a3f46a225dc046",
+        "940223d87e5d1d482c930e915719fbd3",
+        "9f2f4b87c568fae0316d1d22edc91b98",
+        "a278c08d9afe820409c98c84a63c4508",
+        "a421c98116dc4d10c9f75d47ef297901",
+        "adbbc2c600f6d4add81e2deb97576a41",
+        "af04fb367f1af80d3d996ab51c41bf53",
+        "bca2de9eb19871a8eb3355f69c2a943e",
+        "d3b69c6b266786948ae320d29ace1f14",
+        "d9f3c6e055a5151aa39403b9d9b2cc74",
+        "db9ea8521e61bc9f3d7785efe49845b0",
+        "f96af20763fa7bae4a5b99492e5e8961",
+        "fc98b1da2fa9969c9a7f239ffafc4803"
+      ]
+    },
+    {
+      "id": "breaty-pad",
+      "name": "Breaty Pad",
+      "format": "sf3",
+      "sha256": "8dbb78b3383853fb4632ec8e96439d0c8e0e4ddf21e77179a8390203dd7e0e7f",
+      "sound": "c412b922b61faaba37003350971fd898",
+      "samples": [
+        "176426ab9ab514f7fd3df3bbb29c6cd8",
+        "2528794f4e3a0f32ba483515e5386b94",
+        "38af6c824aaf1d2d06738aa375daadfe",
+        "4736e7e54f94281e4f9b89fb5075b2ce",
+        "559dc8f8e258e40c3e3538aaafc29b7f",
+        "5a4a6cf6f1b3dedda082b4b4b6caf214",
+        "66710bcb7f0f6cbcea6b58f119334f99",
+        "8d38d676c1459aa92cf3f3bf56b05605",
+        "9c3e23dd2b31cbd0a10f4c202306fb21",
+        "aceb8c217afda18ab4f832fc57269dc1",
+        "b6b01eb529c1d4ba7b43b3455a7c7eff",
+        "c371523e94d458e63a16462745145cbc",
+        "c86213b45eed6e5422fd695cf2c0aee6",
+        "e1be73c9925c758872411a5365dd6dad",
+        "fd6a5eaa309f883ad82c521fb00b0ea0"
+      ]
+    },
+    {
+      "id": "goblins-mag",
+      "name": "Goblins Mag",
+      "format": "sf3",
+      "sha256": "43d10e65cc440ba01274b2249384a171b47b4467a5ae0b6216d3d51dbe72de00",
+      "sound": "1b7e25668cdb5c639a8714417553af18",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3",
+        "5c027edee0e27d24d80f0cf4c63534f4",
+        "a421c98116dc4d10c9f75d47ef297901"
+      ]
+    },
+    {
+      "id": "echoes",
+      "name": "Echoes",
+      "format": "sf3",
+      "sha256": "95987ae127d2956be4b653326c8c1cdb6460ae27756b6a6500dd66ced90a177b",
+      "sound": "b04d27db2ef1a93a5b2397f434df39b2",
+      "samples": [
+        "0995e4799c662f9ce034fe1605708e01",
+        "34b0c287944d9c584e450a0d45f169dc",
+        "554cf50a116029e876a78b56a34052a6",
+        "55fd8caa27dc5e0ec845fb7468a8b1b3",
+        "a421c98116dc4d10c9f75d47ef297901"
+      ]
+    },
+    {
+      "id": "pyramids-pad",
+      "name": "Pyramids Pad",
+      "format": "sf3",
+      "sha256": "ad086c2d133533b3339f6e78ff343ba43fe15bb8b6846ae97ba5a303079f8cf9",
+      "sound": "3fcbd48c3da9b416dd9bce6b3be55599",
+      "samples": [
+        "035b15d3cb93e39e63672bad83ede099",
+        "0a1f9810f9e4a5d6ae01a76e292bdb04",
+        "10f3ade57d37ab99b5c1211c29591f02",
+        "1beab7330b64f925aa9882c5289f7422",
+        "2915e85ff173be97f2c2e7d5af352561",
+        "2bd7a1be6fba431895c54c91358acfd3",
+        "2f746fafea6f248b85b4123b48d4a5eb",
+        "31518fa3e20f9656dc0e6881d5ff40dc",
+        "521c34b93bff79f1a941b08c64c8f87d",
+        "53fffaaa1ea75d4a43098e17feba93c3",
+        "5c027edee0e27d24d80f0cf4c63534f4",
+        "646e45667be78b8b0a6b100efa441505",
+        "65af6f8919c6b344eef19f8612679a1e",
+        "674e61a6aa110843922992b26f7f522a",
+        "6d6dfaa928810abbd1d351badf8ae946",
+        "8ac9016fb3da3b8b9d8df038b2af2598",
+        "8fcef7b3887b36c45ea3bf0fe2cc9690",
+        "9241c5b812e1aeda46946d15875af69e",
+        "93985bd707b9695a4ab29389a45271f9",
+        "99fbd5762c01cba9e22136185ed5bfdc",
+        "af04fb367f1af80d3d996ab51c41bf53"
+      ]
+    },
+    {
+      "id": "sitar",
+      "name": "Sitar",
+      "format": "sf3",
+      "sha256": "74a63e521532c49f24daaffb0a0fa0fdc86eb6f16a0601a307147f897a93322c",
+      "sound": "3d19d8ef16b4763256e61bc081835ce6",
+      "samples": [
+        "989ed05a69c7e8cf1d040d84d4e8ff6f",
+        "f775c3c8971c069eee453ced6cd32774"
+      ]
+    },
+    {
+      "id": "banjo",
+      "name": "Banjo",
+      "format": "sf3",
+      "sha256": "1b5ebfeac7cf11ee7a54eab4893bec9a55f639abb777004e3da8f89cb2de9ddf",
+      "sound": "6506d8a4071dc0c1e4893574d7809c24",
+      "samples": [
+        "76308c142b0ec0db8ac6cb7347a544d7",
+        "a260210b3f34b91680c8be4600ab22a1",
+        "a55404bbc0d3018dfd3de88a23112a8f",
+        "fc76dfa919864daeb2f6b625f97b83a5"
+      ]
+    },
+    {
+      "id": "shamisen",
+      "name": "Shamisen",
+      "format": "sf3",
+      "sha256": "c25779798b73ed4af978aa463237018d0d9172b0313997fb7a65961ed1ea2012",
+      "sound": "3c34bce5236a15e0f243e78456670b8e",
+      "samples": [
+        "5b1f8ee7bbfb7b986273842e21c32dee",
+        "78996874a8e5009894c289157e02caa7",
+        "822966e8978a21d6a4e17d15b89a9e64",
+        "8c9e868d1958e94b1e4058c51b42fddc"
+      ]
+    },
+    {
+      "id": "koto",
+      "name": "Koto",
+      "format": "sf3",
+      "sha256": "c4248917cb9b37ae0aeea852c2077073a3f5d4e762d8ff546b746974c194a6b8",
+      "sound": "0330daf62387376bef36f1e0a2c9f697",
+      "samples": [
+        "46b8438c2268149e8f0bb0f1a4951963",
+        "47e1f0894ee367b2811375998ad547b0",
+        "bc56e545e7c20984b9ef402ce3d1b760",
+        "bffff2bf87a71403732c6e28eeff4314",
+        "dd214a91e7f984a44f82628d37c53045",
+        "dea8484df58da2e6531e8fe4282d8735"
+      ]
+    },
+    {
+      "id": "kalimba",
+      "name": "Kalimba",
+      "format": "sf3",
+      "sha256": "4bcf6a48c2c1cde4408a3fb59e249f5d89d8a5b68c96f26f89866a73c3c5dc14",
+      "sound": "00141026bb04c256a66b3295cd3c86a7",
+      "samples": [
+        "5c61d79cebbe4b8132f159629125896f",
+        "7547c913c9cd10007f1727902d6ffadc"
+      ]
+    },
+    {
+      "id": "bagpipe",
+      "name": "BagPipe",
+      "format": "sf3",
+      "sha256": "57efe384b01fef38176243fb7b300a8f54cf833794a30e1859fd5d6dbdf3fd68",
+      "sound": "989eca38a37aeac671b4793f86b1c1c7",
+      "samples": [
+        "603f0d09afdc13f6bb31e249ad70a068",
+        "958e4b71890db1eee65c51ebfb638d55",
+        "aebcca103088dbbc94e3d8cc4ba85d82",
+        "c977364db5d203befe57f9e26be7cea9",
+        "cafffce51c65e272980340b461585713"
+      ]
+    },
+    {
+      "id": "fiddle",
+      "name": "Fiddle",
+      "format": "sf3",
+      "sha256": "9f8d2c7e439a2459f96b8b5654a97cc02927bd823bfa2946e082674686da5b7e",
+      "sound": "bd706f4a0e448f68c45801bc202e4e73",
+      "samples": [
+        "1b6235dfb2e633b8a175660190026fde",
+        "572d305e1e859e79d539ada92202feae",
+        "a36fc4c973e004b9891f0de1f14dfe3c",
+        "cf7161103555d848cd6154d20a33f624"
+      ]
+    },
+    {
+      "id": "shannai",
+      "name": "Shannai",
+      "format": "sf3",
+      "sha256": "0d1c670dc1829a3766acb4f1b344a4a2e88d90ba351718926449b1dfd56e0f76",
+      "sound": "d49dc9b8bbcc40a5936d3a7a6d293ce5",
+      "samples": [
+        "2814f0d0b5b49cfa90db76b6a86eabce",
+        "477288c3ebb17f8b3552681cf50ed48e"
+      ]
+    },
+    {
+      "id": "tinklebell",
+      "name": "TinkleBell",
+      "format": "sf3",
+      "sha256": "bb1548708388242944a88d970c7b6d100e0131be8103cf4cfccba17345c8a599",
+      "sound": "052617d1951383c67a28fefcfdeaeb0e",
+      "samples": [
+        "070ff9b7a8cde6a8b875b4e4a0cff77c",
+        "8ca4b51287c24932153184a0a12a64a3",
+        "b95d6519c5eb0a13c97d3288c7cc8775",
+        "c1b95fbc276e641541f7ada776beb07e"
+      ]
+    },
+    {
+      "id": "agogo",
+      "name": "Agogo",
+      "format": "sf3",
+      "sha256": "9fb57cbbbfb00fde1fcaa7b1c8930ef8522ec5856cabcbd4c7e30eb61c9ffd9b",
+      "sound": "afdb6c7e50d05ba79af2d0c3e7be0ed8",
+      "samples": [
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "d885d6817321ea9ea35c65630efdb60c"
+      ]
+    },
+    {
+      "id": "steeldrum",
+      "name": "SteelDrum",
+      "format": "sf3",
+      "sha256": "2c512293b9431993d94d9434f686bec52bfc5257e833dfc3812e3b962d19e70d",
+      "sound": "101e7e39d44983a3be75ee40ca8d2420",
+      "samples": [
+        "0e417191693078146d7af157f2365096",
+        "3f4a91867b2dba3493fca21743fe1d5e",
+        "88d724e7af85d298dc912f6550e8ae89",
+        "a47b4ad90e26163170cca25ae7f1e130",
+        "d2cfd170295aa17078828d9990ea5680"
+      ]
+    },
+    {
+      "id": "woodblock",
+      "name": "Woodblock",
+      "format": "sf3",
+      "sha256": "8b35b187d7bf01281e04a9e9320861ea33f7a4efaffad5f667fd1cc1a1a43393",
+      "sound": "c0be11e278ab2a8450e0eae35caeee30",
+      "samples": [
+        "1043d54317b123887c806a86d3ac796a",
+        "7725b7e4e0e06b1c37e0efba1ecfd360"
+      ]
+    },
+    {
+      "id": "taiko-drum",
+      "name": "Taiko Drum",
+      "format": "sf3",
+      "sha256": "09372c68e174f7171c8fa270274722e58d469625171675428bddac31e48442c2",
+      "sound": "7dc3fee7bfffe4bd4533aca1b50d882e",
+      "samples": [
+        "9dcf88bbcd4d4631efa390ed6686a400"
+      ]
+    },
+    {
+      "id": "melodic-tom",
+      "name": "Melodic Tom",
+      "format": "sf3",
+      "sha256": "1436af9c6a9d30782c0702d9ec93c12a8e68f6faef90b39969c9d9be26b78993",
+      "sound": "05710187160fba9bcdff993945cdf768",
+      "samples": [
+        "617f26fa36468acdfd70918dea068f9d",
+        "786270d3eea58a6298bfcbaa984fca08",
+        "98f6b94a61f5b853106c8586da5c67d8",
+        "fa6ba14733a28d96b9b814191cdef23a"
+      ]
+    },
+    {
+      "id": "synth-drum",
+      "name": "Synth Drum",
+      "format": "sf3",
+      "sha256": "0ddabef17ede1a8c1c59e497b0834b074cf443811cd8902c6e00cae33ba53d83",
+      "sound": "9ff2307011ad321b6296be8fbffc6eee",
+      "samples": [
+        "eb5b3f5c8799ca6f721d1b8c814bbc44"
+      ]
+    },
+    {
+      "id": "reverse-cymbal",
+      "name": "Reverse Cymbal",
+      "format": "sf3",
+      "sha256": "148848c96b46673ae72c2e48a600f3eeead584011415f4e5af888353479ad173",
+      "sound": "bddbe9a9ded02dd4eb2e9179ebb0d313",
+      "samples": [
+        "4b710f72f38480495e95da932d8d52a0",
+        "b98c8e18de5e76eff18e8dd4b20e9239"
+      ]
+    },
+    {
+      "id": "guitar-noise",
+      "name": "Guitar Noise",
+      "format": "sf3",
+      "sha256": "c2ce02938bd92dfb4ed08de48b843caf16524da0623ad8119859b0bccad1d271",
+      "sound": "6f86d5063c66a953b07c33a8dc17f035",
+      "samples": [
+        "7db66108798f77e6437bc3bbd706bc1d",
+        "96a39befba8c92517ea18b4e8738fe58"
+      ]
+    },
+    {
+      "id": "breathnoise",
+      "name": "BreathNoise",
+      "format": "sf3",
+      "sha256": "fa41cc7b09db703a413a1764c5f1f99576560290e435fadc4c0a364cb1fe3999",
+      "sound": "5df4cca6c3fc3a3f486aeb8eb2db630c",
+      "samples": [
+        "7b307d07b4e43b498d47cd76b7d06c53"
+      ]
+    },
+    {
+      "id": "seashore",
+      "name": "Seashore",
+      "format": "sf3",
+      "sha256": "d62375b25f08212b3cfdc2c4129e4757a71e17f1052233d7276d515b86bd9493",
+      "sound": "45bcd2830439344e301165da3c207124",
+      "samples": [
+        "200ac88ecdfcf96200644686a6a98178"
+      ]
+    },
+    {
+      "id": "bird",
+      "name": "Bird",
+      "format": "sf3",
+      "sha256": "f98792d9aa7995124c348e621fa09ef36322a4a236ab68694f5b807b4a6952d4",
+      "sound": "73b59707c58eac077feb4bdc7dd4b351",
+      "samples": [
+        "03b0a170b78dc62eb063291f84b25e70"
+      ]
+    },
+    {
+      "id": "telephone",
+      "name": "Telephone",
+      "format": "sf3",
+      "sha256": "97206b90fc5031f70bea06646e1a15622bf1f8d8b21fdcaa8d57c841ecfe6a3e",
+      "sound": "13374a78283e91a77a580168b265edd8",
+      "samples": [
+        "36c43b70e60faeddbe1343991fc13afa"
+      ]
+    },
+    {
+      "id": "helicopter",
+      "name": "Helicopter",
+      "format": "sf3",
+      "sha256": "6efdf09b04a939dea57b3bb630b51ba3257cc78dfa11f5ecbab5dfdd118a83cd",
+      "sound": "c1f3498708976fe3e9ef732394318003",
+      "samples": [
+        "e0ad41813cdb6e9d9405cd60775006b6"
+      ]
+    },
+    {
+      "id": "applause",
+      "name": "Applause",
+      "format": "sf3",
+      "sha256": "3e8ae7edf0bc36519007050c010c178be1cf8223b72aaf3393effaef767352fc",
+      "sound": "8f6ce76faa8bd5f85c3a9d8ec8a67ddf",
+      "samples": [
+        "34a5df0d43cc623b27c7adf9daa77817",
+        "f38ae14348336100c50637af5f2cc2ae"
+      ]
+    },
+    {
+      "id": "gunshot",
+      "name": "GunShot",
+      "format": "sf3",
+      "sha256": "c3d6b8d756b7c9e584e1b670b8069a13349aa42809f72ae31e7bca0389d182df",
+      "sound": "abc8bc6c59be234b6063c9a1b76c1381",
+      "samples": [
+        "bf8e8998e5415a5d04ffd5b0893d82a7"
+      ]
+    },
+    {
+      "id": "popdrums",
+      "name": "PopDrums",
+      "format": "sf3",
+      "sha256": "91b826f8e09f021ce59e7b43db5d03271b3cd1e51c479c6b08e0275cb7dcda9d",
+      "sound": "2a23282dec1beccf6b23605b982385f6",
+      "samples": [
+        "04930729650554b967a1d73361688579",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "06d9c78c1db21eef5a057eb78fd287d7",
+        "0726f5370b50644c8060613f439ea805",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0afa3b614a0041be1f40cc484db3d808",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "1dd2c2ce89764df6ed0c40e7352421e9",
+        "23fbe43665051907d40b6eee276a542a",
+        "253b78d7ffde108d345d56ee5ce3734e",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3791e6343f432d60fb1328f733ec886e",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "41e3b6838b942039fe1d13668519e0ce",
+        "458f59ad8c8ce42455d1489bd1d37474",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4a0a233e77ff4fa8a8cffcaa18606d1c",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "50493db03bf432cbcecd5875d22fbfa2",
+        "57e56ea226cb56efb797ef5d9afb6e02",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6e74c865263cb21f61fbc8ca45949f12",
+        "6f0c3de2def955abc452b25f2a2caba7",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "8660cf4b58a638bc7d21fc8d4b9d3776",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "917d221616648c9b2815885000e2a3cc",
+        "92707691a0ba37af00ed3664ee829f25",
+        "962491c5d1c2193231267cdc0be602bb",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b0a6a5850032d8a2958ac691ae5d7544",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b71da36fa2916747273f2e1a8e6331d1",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c67caa3d63d43c2aaf00f29e2522ae57",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc0efb16e1479848c87a1df814a4973c",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d0f21b0fcd1c0ad001e42ceb00a3be51",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d556f9f15ae8d6159c9f2f2519b28500",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e868bba3d004f668232788301fce322e",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "fda68681b62f2fd2e4deec5f97c587af",
+        "feac16d31c6ba07a880da5ed5fed6185",
+        "ff0a5ae871b42e0cdba685faa0c8abcd",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "roomdrums",
+      "name": "RoomDrums",
+      "format": "sf3",
+      "sha256": "6da54ea522d69659039e1bf76a2d732ab2399a92122b077b8c4d463eda15e8a9",
+      "sound": "7523c07edb1216e4e2280cfef51824a2",
+      "samples": [
+        "0170b7bad048105911ad8d0c105db1de",
+        "04930729650554b967a1d73361688579",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "06b1e94d2301c00e1f0d20bf46b51a87",
+        "0726f5370b50644c8060613f439ea805",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "0e69fb2ec676232f55fb305c5167bf8d",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "3e71c206fba09def53d5100adba82ff3",
+        "44fff0de74428dd80c428c2419383b67",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4b6fd419ec48a1db76785765add2b6eb",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "53ddf4ca7a0dfe3bc5b50ec879885352",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6b92e58a9d00556f49485c7583240b81",
+        "70d66990c6d53affcffc9574f4289d67",
+        "7390eb3c9e83f4992c7d830a45068a9f",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "842eeea4f8dd1d0d4da47d190215755e",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9bc7d17382066ccc9400620a7d58bc64",
+        "9ca40a01889da09144c43184739c259c",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "a24fa23f7169ea21000e2518a5b976df",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b0a6a5850032d8a2958ac691ae5d7544",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2af5ba0e0b61f246e2eb72b4f97ebea",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e3a2a509814e02f800c3e2cc6d175634",
+        "e868bba3d004f668232788301fce322e",
+        "eb10057db1a5244de33f709289431b7e",
+        "f3ff0e646c89f15584e821763623da1c",
+        "f7f33dc19053531b72d269a7dd293585",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "f84e81aaeae2cd21fc343843988b62d4",
+        "fc8115d4f1d07be456b373ce51de97a1",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "powerdrums",
+      "name": "PowerDrums",
+      "format": "sf3",
+      "sha256": "a1373d189943fffed31de12b4af3b8f9c0a50551ee62006320f1c33f22912682",
+      "sound": "ef15b3e4ebb9133daa746aa462e64a35",
+      "samples": [
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "0726f5370b50644c8060613f439ea805",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "12e2aae750269cba9d17231320cd5d46",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "1bb60671f8810ed81360cd0df694615a",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3859c8c7f55f5f61ae6ea4ff92b20b81",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "3e498149679b211a31b2578311dc2419",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4a4ad3f04903eca661321749cea1f9c3",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "53ddf4ca7a0dfe3bc5b50ec879885352",
+        "57e77256f222383ff70c4e2ebdf288d4",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "5f48f353d9e1e4e3c2e54ac23e39d03b",
+        "617f26fa36468acdfd70918dea068f9d",
+        "66f2b0c7ffa629774b13ab762e7bfd3c",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "786270d3eea58a6298bfcbaa984fca08",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "87a38d00f96393d78f6c7cccb330d350",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9759b7761025c0d8c672257c97274a0b",
+        "97df2bb75c8ae707b9a04f1f5b09e452",
+        "98f6b94a61f5b853106c8586da5c67d8",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "a07e360d8c303c66129b2d7e8655dbd6",
+        "a24fa23f7169ea21000e2518a5b976df",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b070e459a49dd476ea352240b7007829",
+        "b3bdbc13fafac787c3c5c980dc83b61e",
+        "b3dfb9c893f18aa5fdf7c103fd43332d",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7c91bba7efe693d2e5c54fd202f7ae8",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e0d43d3d85e6bae36ed2420ddd1862b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e3bea94087aee758c264f03eb77f49a7",
+        "e6a8196a17022205e4fadcfdfe772b9e",
+        "e868bba3d004f668232788301fce322e",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "fa6ba14733a28d96b9b814191cdef23a",
+        "fc04503b61481c45314f30c10d525621",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "powerkit",
+      "name": "PowerKit",
+      "format": "sf3",
+      "sha256": "f7a4d86c8b2c5511024f16cf5635693933c5123fa0dbe9b6355b26e9c5f48e01",
+      "sound": "a18a617f6e4f07f1c40c0f16665eb96a",
+      "samples": [
+        "029b66fac5b0f2df2e1576804eba7584",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "0726f5370b50644c8060613f439ea805",
+        "09acb38077c20c4634929c190ed8d9f4",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "1043d54317b123887c806a86d3ac796a",
+        "10529ee7a4ffa995537a83fad3123b04",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "1cdbde732596089f5a708adf6b91cb44",
+        "204d76393beaea612dbae568477887df",
+        "25df6961e6d33109b0e99590424c5d69",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2708f9efe0b0f7458ee679fbdbb1e3d5",
+        "2b203a012993934cbd3211722b1a167c",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4e07b4ece04ec04287ecfcc04468a827",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6b6932e5dab2631b8025f590cdb42dba",
+        "6da14db12b5326886de8ac163f6a79a2",
+        "767dce874afe0ef1bf87229db1374690",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "819e6e565c6bc09c1317f5dada30c8ae",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "88b71bebc46b4982ff507926e62ea242",
+        "8c99c0f98c51ed07638a21fdc21e0034",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "8f9a869660fd3a89ae4911a9c3394b99",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9759b7761025c0d8c672257c97274a0b",
+        "99ab58d9a4b5a40ce9821a7439af446a",
+        "9d2afd5fb0156cb19c0d18410d8da282",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "af4238a206eebee92043af2d8c035d8b",
+        "b55f911e6f9d433a212ddbd1f3b87e54",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d79f45a61271865f9b577769b46281e6",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "d912b6348b3c636febc27d9ca67bc985",
+        "de98f4f46e2ba05701f125ef1160b2ba",
+        "df38b1ddb2e4b98120447806762d6a99",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e62d965ee95b91cf89e9a09804589cb7",
+        "e868bba3d004f668232788301fce322e",
+        "ef5d83838fc8f6fbfc5834ad490e757c",
+        "f6b1cd82c77c9f3ef685298820a6c041",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "ff15fd6248a0f25e346b635cb3ea776f",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "tr-909-1",
+      "name": "TR-909-1",
+      "format": "sf3",
+      "sha256": "e47856abeb196b900f81fcf25448bfa5895f2e1ef022af554f03a20e32240971",
+      "sound": "62b7d966810d8bd325b5c8e54e7ac655",
+      "samples": [
+        "035a8e001e6b3ed629709439f3970fc4",
+        "044051a9db0ff1a31ac06d67bdea7e28",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0af89cbff52adf4c2a32339e39992069",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "0fb16196e564bf3f17a5bc477aa2275b",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "216617180337bc7606b8658af78b7bae",
+        "25148f705e880adf7f779d7ebbab09e6",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "3235501fc3be8b9a1e699ae410267faf",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "36b241c2e26d81207a3c3e2948000f42",
+        "3bab73c695f8ac1c7402ecd309684902",
+        "3c3d331d2979acd70410324f3de67459",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "592fbcdb931ca670dc8353614b8b72b6",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "5feb66b259126a6f3908b9ea4cc53b30",
+        "6832c470863420a20ea8b70670226d11",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "79b399a34f91f588dc34173af4537f81",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "837d703411e7904babe1ab594f81726e",
+        "84a6a64f14c4aee06334b7f0d26b4fce",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "886a2b1a76ce265502fddaf0b55f5c41",
+        "8a5dbc800cddb5536c6465f0114a99c8",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9655b9af9d0df2e3f2799bcf5a17d1bc",
+        "965cf090032271de8c282afa5ec15fbe",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "a091eda5bb54b352b9985f08dfe75097",
+        "a264dcfb8dd46ab467274b2547bbbec1",
+        "a5115606a2915ce576c400abaff080ee",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae265b1a25cd4163e25113a0d7db5a9e",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b67901e612e86a059aa22752cd6f39f8",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c83f4c4bb0b7da83498a0e9629106c4c",
+        "c88f083a5c8184f1bb3d33229d11b82f",
+        "c8a45157db69cdc2a757038cce9382a7",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "d92d33d7e6e224656f4bf923b6d9efa6",
+        "d981f2103a0a4fd91bdf0b26c0161108",
+        "da8078f276a53b1ac034587ebe2a243b",
+        "dfc49dfb827823bf35329697701bcde4",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e3f0a51cf37ed9b9d9589f301032203b",
+        "e481a4ccfbd98eabcd95ef8c9e5833e0",
+        "e60d3f74cf0499f5f896adf69a56aa5a",
+        "e868bba3d004f668232788301fce322e",
+        "eb5b3f5c8799ca6f721d1b8c814bbc44",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "fcdb96f718d60af059d6a3a8bed92da2",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "tr-808",
+      "name": "TR-808",
+      "format": "sf3",
+      "sha256": "bb5b5256874150c37a2a270aa54561ac1194dcac5bef595ee68220faaad943de",
+      "sound": "05df346a8236e33b4e07b0cd4cfe2484",
+      "samples": [
+        "02e67eb6711f625a4c5e92fddfd21e5e",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "0726f5370b50644c8060613f439ea805",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0ca1867678e09b9c2053f4da33dba33e",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "256e05628e245a2a1dc45b3b4247b103",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4bc9f58d35baaaf3f1b617253c3c7206",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6681175b1c5e64d1f614bcfa81c641d1",
+        "66f74f27d46c07d8206de7bccba894ec",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "8dc6b56db3a24ca4bd3c1ba5ccfc8d68",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ad134e0ede8216fd980d99e1b1c60f46",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b03329a5e06a736897830b1709ab8bed",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "bc211fe2ec62630dc242bbe06f84e549",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c86ebedc0e80541fe7ecd4aac899372d",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d60eebbc86fd64efe066005bb5b393d3",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e78388126396bafe931050b47daf6cd9",
+        "e868bba3d004f668232788301fce322e",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "fbddbc5a7d732d63ee68954a9bfb55cc",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "tr-909",
+      "name": "TR-909",
+      "format": "sf3",
+      "sha256": "0c07bc4846cfec1be40e7dd73564fac1d9798ac5d843c9f7bf89a86162b52fd3",
+      "sound": "59173cf782499f4cff1c97908de039aa",
+      "samples": [
+        "035a8e001e6b3ed629709439f3970fc4",
+        "044051a9db0ff1a31ac06d67bdea7e28",
+        "0524fb5078466ee642aedfa08e15e245",
+        "06488b182315f07cf24adce5744b5679",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0af89cbff52adf4c2a32339e39992069",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "0fb16196e564bf3f17a5bc477aa2275b",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "216617180337bc7606b8658af78b7bae",
+        "25148f705e880adf7f779d7ebbab09e6",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "3235501fc3be8b9a1e699ae410267faf",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "36b241c2e26d81207a3c3e2948000f42",
+        "3bab73c695f8ac1c7402ecd309684902",
+        "3c3d331d2979acd70410324f3de67459",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "592fbcdb931ca670dc8353614b8b72b6",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "5feb66b259126a6f3908b9ea4cc53b30",
+        "6832c470863420a20ea8b70670226d11",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "79b399a34f91f588dc34173af4537f81",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "837d703411e7904babe1ab594f81726e",
+        "84a6a64f14c4aee06334b7f0d26b4fce",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "886a2b1a76ce265502fddaf0b55f5c41",
+        "8a5dbc800cddb5536c6465f0114a99c8",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "9655b9af9d0df2e3f2799bcf5a17d1bc",
+        "965cf090032271de8c282afa5ec15fbe",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "a091eda5bb54b352b9985f08dfe75097",
+        "a264dcfb8dd46ab467274b2547bbbec1",
+        "a5115606a2915ce576c400abaff080ee",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae265b1a25cd4163e25113a0d7db5a9e",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b67901e612e86a059aa22752cd6f39f8",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c83f4c4bb0b7da83498a0e9629106c4c",
+        "c88f083a5c8184f1bb3d33229d11b82f",
+        "c8a45157db69cdc2a757038cce9382a7",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "d92d33d7e6e224656f4bf923b6d9efa6",
+        "d981f2103a0a4fd91bdf0b26c0161108",
+        "da8078f276a53b1ac034587ebe2a243b",
+        "dfc49dfb827823bf35329697701bcde4",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e3f0a51cf37ed9b9d9589f301032203b",
+        "e481a4ccfbd98eabcd95ef8c9e5833e0",
+        "e60d3f74cf0499f5f896adf69a56aa5a",
+        "e868bba3d004f668232788301fce322e",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "fcdb96f718d60af059d6a3a8bed92da2",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "brushkit",
+      "name": "BrushKit",
+      "format": "sf3",
+      "sha256": "a4b2c3fab3119fac71c1a56bcb0e156b322e60d4a0e100e20262df5d03dca53b",
+      "sound": "266021af4bbc3f9273fcfadf0269fef4",
+      "samples": [
+        "0524fb5078466ee642aedfa08e15e245",
+        "06270bd7da54ce168f1ad036e9a68446",
+        "06488b182315f07cf24adce5744b5679",
+        "0726f5370b50644c8060613f439ea805",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "0f4f929a7be8f2e60d5da6048b158b1a",
+        "1043d54317b123887c806a86d3ac796a",
+        "10cd7111d59027fa176c7e9b4a8d99c3",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "11f063e5d98706784549c80489f5d22a",
+        "19aaaeb3442d837b35dd37ab5158e028",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "266a0115a18d3837dcc152307dd36b9b",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "3131e671cf5d4d874c1ee8e1758b4f4d",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3947161de06f744ec3b05589e3a75864",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "59634d8a35677c27546d596495c43247",
+        "5a4630fa4714659f4346264082dddceb",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6137112f3b83f761ce63e605377359c9",
+        "648316c1fdfe4d296b88d14e1b04bbf7",
+        "663fa3d03a0991600891d6a7855df3e3",
+        "7666cbf145b4e056a476e35b601164ea",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "79a15d44e8d62372c1d8f9a426efb336",
+        "7bf22291c02bcc00a2b06e8bca7ee3b9",
+        "7c797987914f03091bed01c29db4ee6a",
+        "7d6a21f16ddb841cbb5e2e5e7e28b35c",
+        "806ae7f7842ad901e190e7b6a2b6215c",
+        "813ea551432f24e7c59345df296a4e98",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "8eabeaee27d5e1524b0895ddc7cb4a98",
+        "8f7ee01d662537b0a05fc6ef2b8ad714",
+        "9047e5337cf32084aad39cca1fe53fdb",
+        "933be441edb9da515fcb5f1e54336e06",
+        "9759b7761025c0d8c672257c97274a0b",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "a210104ce1a1dbe741fed32349a5b2d9",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "ae77c9cb5bad5103efdf8a914610d34c",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "cc846720110bb501c2c8d4e7225d14f7",
+        "cf7a2c0cb5bdb237e3a05d65d2c18c5d",
+        "d02a91280c28278375473a6ef8fb5531",
+        "d07c561cb1a9771cc8413d7fb88c06e2",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d72f0175d20ec83fbfcef89ac5877bf0",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "dbce22467069ad938153493dcd95f747",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e10d148fbaf154e752220132dd32145a",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2ce2518e66c5cb76118e7dfe684d261",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e74ef88b08c0d920d2e93eaf006f1fc1",
+        "e868bba3d004f668232788301fce322e",
+        "e9d17f96ba8a2b622b684f0942db2cb7",
+        "efc6aea5b97bbbd1305d1f7f7ef0d3ed",
+        "f531dce992fbd7b5685d1ef7cacf8432",
+        "f54d903925f67a51d716cd2effbcb1c5",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    },
+    {
+      "id": "orchestra-drums",
+      "name": "Orchestra Drums",
+      "format": "sf3",
+      "sha256": "9701cbf59a7baf2405b6b55936821fc49be96905c6c8ad18d356a6dcbc36d779",
+      "sound": "e68b9b2a8b4d7351c5572d0d80f4b28f",
+      "samples": [
+        "0524fb5078466ee642aedfa08e15e245",
+        "06270bd7da54ce168f1ad036e9a68446",
+        "06488b182315f07cf24adce5744b5679",
+        "0adaed6ed7c29ecb98482f78262da588",
+        "0af89cbff52adf4c2a32339e39992069",
+        "0d7933c0ccb1927628c54265168d2cf5",
+        "0f4f929a7be8f2e60d5da6048b158b1a",
+        "1043d54317b123887c806a86d3ac796a",
+        "111ea24db370e4b4aca6c34b2d217e37",
+        "11f063e5d98706784549c80489f5d22a",
+        "1af02bbc6d79771bea8d2dffde5e3eac",
+        "1b2ac6f158bbb4ba0c3ff74f46375037",
+        "2cbbaaf8fd37cf41e527712d04598d0b",
+        "3131e671cf5d4d874c1ee8e1758b4f4d",
+        "3235501fc3be8b9a1e699ae410267faf",
+        "330a9e8a7ef3ebf350da5375c6a346b5",
+        "35d3ca16418abcac8d2275829dd2540d",
+        "36acbf44f3321930d58f49f2bcd4bad3",
+        "3d97a0ba9759823f9b186de47da1ce57",
+        "3e0fd3116f76660c56b8433606f1bc4a",
+        "4883d250aea644bb612a6aeef1c3e3a0",
+        "49f710059f88da0f0b9f407112ca4868",
+        "4e6e5b868745e08a5f1aed28247c0d93",
+        "5e1ecfd868583e8c6adb98ecbcb69022",
+        "6137112f3b83f761ce63e605377359c9",
+        "648316c1fdfe4d296b88d14e1b04bbf7",
+        "663fa3d03a0991600891d6a7855df3e3",
+        "66f2b0c7ffa629774b13ab762e7bfd3c",
+        "7725b7e4e0e06b1c37e0efba1ecfd360",
+        "792cbd23a61ade312020c882a1d605fe",
+        "7983586fe728d55a70f997bf70339afc",
+        "813ea551432f24e7c59345df296a4e98",
+        "8826f699e8d6e17dc6de43d9a868ef42",
+        "8d1827172b003d6b17350fcbc7b3425f",
+        "8eabeaee27d5e1524b0895ddc7cb4a98",
+        "8f7ee01d662537b0a05fc6ef2b8ad714",
+        "8f9a869660fd3a89ae4911a9c3394b99",
+        "933be441edb9da515fcb5f1e54336e06",
+        "9759b7761025c0d8c672257c97274a0b",
+        "97df2bb75c8ae707b9a04f1f5b09e452",
+        "9dcf88bbcd4d4631efa390ed6686a400",
+        "ac5eb5b8960a2f455533e526533e8833",
+        "ae2a46fb635c20273de3ab6eefdbd195",
+        "b5877036e8514a48a4a4ea987a5ebdb0",
+        "b844a28fe3fdc2a4144693909d2418fb",
+        "be4d52d2ce9eb4df23c0b42da04e1549",
+        "c0604453873232bad78759af79b5f7ad",
+        "c0a474f76f4ffc02a9179be4ff76f437",
+        "c70bec3a105076b109c9d753a3cbc062",
+        "c7da0415c21d0e465e52c5ee836a2c90",
+        "c83242614ed7f4077e08633a8d28d340",
+        "c95a1254394c62a9c8f595345894ebad",
+        "cc70eb5a8ca1e7fa7e20274d27b74ae9",
+        "d07c561cb1a9771cc8413d7fb88c06e2",
+        "d088f3dba637b4f6bdcb37be2eb32a6a",
+        "d53b37e11e66cde989b870e14c58312d",
+        "d65509ec748bfcf4cca65e6a5f8375fa",
+        "d885d6817321ea9ea35c65630efdb60c",
+        "dbce22467069ad938153493dcd95f747",
+        "df38b1ddb2e4b98120447806762d6a99",
+        "e07a99c1a8d87827a25894cbdde4e0b0",
+        "e17f926f80a25c2d353328c240a1a230",
+        "e2f8e17a72ddc171bd1757364637be1d",
+        "e9b13d7602726adf60b1157fbc8edd01",
+        "e9d17f96ba8a2b622b684f0942db2cb7",
+        "f54d903925f67a51d716cd2effbcb1c5",
+        "f7fc56826bf0339fb26451c6eecec455",
+        "ff88e12d854ece1700e441665713b508"
+      ]
+    }
+  ]
+}
