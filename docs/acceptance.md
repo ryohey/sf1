@@ -30,7 +30,7 @@ the next one. A schedule finds what was missed, but GitHub delays or drops sched
 | --- | --- | --- |
 | `verify` | read | Picks the oldest submission, downloads it through the GitHub API, splits it in a sandbox, compares the record |
 | `publish` | publish to npm | Publishes the finished package. Never sees the submission. |
-| `merge` | write to the repository | Merges the pull request, or comments why not |
+| `merge` | write to the repository | Merges the pull request and deletes its branch, or comments why not |
 | `build-index`, `publish-index` | read; publish to npm | Publishes `@sf1/index` |
 | `delivery` | read | Finds every new instrument by its hash and downloads it from each mirror |
 

@@ -73,7 +73,7 @@ function fakeGitHub(
         draft: false,
         user: { login: "alice", id: 1 },
         author_association: "NONE",
-        head: { sha: `head-${i}` },
+        head: { sha: `head-${i}`, ref: "submit", repo: null },
         base: { ref: "main" },
         labels: [],
         ...rest,

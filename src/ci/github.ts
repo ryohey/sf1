@@ -8,7 +8,8 @@ export interface PullRequest {
   user: { login: string; id: number } | null
   /** How the user is connected to the repository, such as "MEMBER" or "NONE" */
   author_association: string
-  head: { sha: string }
+  /** The repository is null when it was deleted */
+  head: { sha: string; ref: string; repo: { full_name: string } | null }
   base: { ref: string }
   labels: { name: string }[]
 }
@@ -165,6 +166,24 @@ export function createGitHub(repository: string, token: string) {
           }
           await setTimeout(attempt * 5000)
         }
+      }
+    },
+    /**
+     * Deletes the branch of a pull request, if it is in this repository and
+     * still at the commit. The repository is set to do that after a merge, but
+     * the branch of #87, which a workflow merged, was still there.
+     */
+    async deleteBranch(number: number, commit: string) {
+      const { head } = await getJson<PullRequest>(`pulls/${number}`)
+      if (head.repo?.full_name !== repository) {
+        return
+      }
+      const path = `heads/${head.ref.split("/").map(encodeURIComponent).join("/")}`
+      const { object } = await getJson<{ object: { sha: string } }>(
+        `git/ref/${path}`,
+      )
+      if (object.sha === commit) {
+        await request(`git/refs/${path}`, { method: "DELETE" })
       }
     },
     close: (number: number) =>

@@ -62,6 +62,8 @@ export async function finish(
   await github
     .comment(number, commentOnAccepted(record, related))
     .catch(console.error)
+  // The pull request keeps the commits, also the one with the SoundFont
+  await github.deleteBranch(number, commit).catch(console.error)
   return true
 }
 

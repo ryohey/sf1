@@ -9,7 +9,12 @@ import {
   verifySubmission,
 } from "../src/accept.ts"
 import { readTypedPath } from "../src/ask.ts"
-import type { GitHub, PullRequest, TreeEntry } from "../src/ci/github.ts"
+import {
+  createGitHub,
+  type GitHub,
+  type PullRequest,
+  type TreeEntry,
+} from "../src/ci/github.ts"
 import { finish } from "../src/ci/merge.ts"
 import type { SelectedPullRequest } from "../src/ci/result.ts"
 import { selectSubmission } from "../src/ci/select.ts"
@@ -74,7 +79,11 @@ const gitHubOf = (dir: string, base: string) =>
         draft: false,
         user: alice,
         author_association: "NONE",
-        head: { sha: git(dir, "rev-parse", "HEAD").toString().trim() },
+        head: {
+          sha: git(dir, "rev-parse", "HEAD").toString().trim(),
+          ref: "submit",
+          repo: null,
+        },
         base: { ref: "main" },
         labels: [],
       },
@@ -152,6 +161,7 @@ async function finishWith(
   record: FontRecord,
   isPublished = true,
   squash: () => Promise<void> = async () => {},
+  deleteBranch: () => Promise<void> = async () => {},
 ) {
   const calls: string[] = []
   const log =
@@ -166,6 +176,7 @@ async function finishWith(
       comment: log("comment"),
       close: log("close"),
       squash: log("squash", squash),
+      deleteBranch: log("delete branch", deleteBranch),
     } as unknown as GitHub,
     pullRequest,
     { status: "accepted", record, related: [] },
@@ -180,6 +191,54 @@ test("merges the commit that was verified, with a label for the daily limit", as
   expect(calls[0]).toBe("label submission")
   expect(calls[1]).toMatch(/^squash f{40} Add test@[0-9a-f]{12} \(#1\)$/)
   expect(calls[2]).toMatch(/^comment Published/)
+  expect(calls[3]).toMatch(/^delete branch f{40}$/)
+})
+
+test("is merged even if the branch cannot be deleted", async () => {
+  const error = vi.spyOn(console, "error").mockImplementation(() => {})
+  const { isMerged } = await finishWith(prepared.record, true, undefined, () =>
+    Promise.reject(new Error("422")),
+  )
+  error.mockRestore()
+  expect(isMerged).toBe(true)
+})
+
+test("deletes only a branch of the registry that is at the merged commit", async () => {
+  const deletedWith = async (repo: string | null, sha: string) => {
+    const deleted: string[] = []
+    vi.stubGlobal("fetch", async (url: string, init: RequestInit) => {
+      if (init.method === "DELETE") {
+        deleted.push(url)
+        return new Response(null, { status: 204 })
+      }
+      return Response.json(
+        url.endsWith("/pulls/1")
+          ? {
+              head: {
+                sha: pullRequest.commit,
+                ref: "a/b#c",
+                repo: repo === null ? null : { full_name: repo },
+              },
+            }
+          : { object: { sha } },
+      )
+    })
+    try {
+      await createGitHub("sf1/registry", "token").deleteBranch(
+        1,
+        pullRequest.commit,
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
+    return deleted
+  }
+  expect(await deletedWith("sf1/registry", pullRequest.commit)).toEqual([
+    "https://api.github.com/repos/sf1/registry/git/refs/heads/a/b%23c",
+  ])
+  expect(await deletedWith("sf1/registry", "0".repeat(40))).toEqual([])
+  expect(await deletedWith("alice/registry", pullRequest.commit)).toEqual([])
+  expect(await deletedWith(null, pullRequest.commit)).toEqual([])
 })
 
 test("does not merge what was not published", async () => {
